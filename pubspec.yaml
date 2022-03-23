@@ -1,0 +1,62 @@
+name: beauty_salon
+description: A new Flutter project.
+
+publish_to: "none"
+version: 1.0.6+8
+
+environment:
+  sdk: ">=2.10.0 <3.0.0"
+
+
+dependencies:
+  flutter:
+    sdk: flutter
+  provider:
+  shared_preferences:
+  flutter_staggered_animations:
+  font_awesome_flutter:
+  dio:
+  animations: ^2.0.2
+  flutter_image_compress:
+  progress_dialog: ^1.2.0
+  awesome_dialog: ^2.1.2
+  connectivity: ^3.0.6
+  flutter_launcher_icons:
+  cupertino_icons: ^1.0.0
+  intl:
+  url_launcher:
+  lottie:
+  path_provider:
+  flutter_spinkit:
+  fluttertoast: ^8.0.7
+  sizer:
+  photo_view:
+  flutter_phone_direct_caller:
+  multi_image_picker2:
+  image_cropper: ^1.4.1
+  image_picker:
+  flutter_svg:
+
+
+
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/images/
+    - assets/icon/
+    - assets/langs/ar.json
+    - assets/langs/en.json
+    - assets/lolitJson/
+
+  fonts:
+    - family: DINNextLTW232
+      fonts:
+        - asset: assets/fonts/DINNextLTW232Medium.ttf
+    - family: DINNextLTW232Bold
+      fonts:
+        - asset: assets/fonts/DINNextLTW232Bold.ttf
+    - family: DINNextLTW232Regular
+      fonts:
+        - asset: assets/fonts/DINNextLTW232Regular.ttf

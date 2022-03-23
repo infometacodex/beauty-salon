@@ -1,0 +1,138 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.example.beauty_salon"
+4    android:versionCode="8"
+5    android:versionName="1.0.6" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="16"
+9        android:targetSdkVersion="31" />
+10    <!--
+11         Flutter needs it to communicate with the running application
+12         to allow setting breakpoints, to provide hot reload, etc.
+13    -->
+14    <uses-permission android:name="android.permission.INTERNET" />
+14-->/Users/mohamed/Desktop/MyData/alatheer company/my work/beauty salon/android/app/src/debug/AndroidManifest.xml:6:5-66
+14-->/Users/mohamed/Desktop/MyData/alatheer company/my work/beauty salon/android/app/src/debug/AndroidManifest.xml:6:22-64
+15    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+15-->[:connectivity] /Users/mohamed/Desktop/MyData/alatheer company/my work/beauty salon/build/connectivity/intermediates/library_manifest/debug/AndroidManifest.xml:7:5-79
+15-->[:connectivity] /Users/mohamed/Desktop/MyData/alatheer company/my work/beauty salon/build/connectivity/intermediates/library_manifest/debug/AndroidManifest.xml:7:22-76
+16    <uses-permission android:name="android.permission.CALL_PHONE" />
+16-->[:flutter_phone_direct_caller] /Users/mohamed/Desktop/MyData/alatheer company/my work/beauty salon/build/flutter_phone_direct_caller/intermediates/library_manifest/debug/AndroidManifest.xml:9:5-69
+16-->[:flutter_phone_direct_caller] /Users/mohamed/Desktop/MyData/alatheer company/my work/beauty salon/build/flutter_phone_direct_caller/intermediates/library_manifest/debug/AndroidManifest.xml:9:22-66
+17
+18    <uses-feature
+18-->[:flutter_phone_direct_caller] /Users/mohamed/Desktop/MyData/alatheer company/my work/beauty salon/build/flutter_phone_direct_caller/intermediates/library_manifest/debug/AndroidManifest.xml:11:5-13:36
+19        android:name="android.hardware.telephony"
+19-->[:flutter_phone_direct_caller] /Users/mohamed/Desktop/MyData/alatheer company/my work/beauty salon/build/flutter_phone_direct_caller/intermediates/library_manifest/debug/AndroidManifest.xml:12:9-50
+20        android:required="false" />
+20-->[:flutter_phone_direct_caller] /Users/mohamed/Desktop/MyData/alatheer company/my work/beauty salon/build/flutter_phone_direct_caller/intermediates/library_manifest/debug/AndroidManifest.xml:13:9-33
+21
+22    <application
+23        android:name="android.app.Application"
+24        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+24-->[androidx.core:core:1.6.0] /Users/mohamed/.gradle/caches/transforms-2/files-2.1/122df2e57d294d1a53db26bbc3b813c1/core-1.6.0/AndroidManifest.xml:24:18-86
+25        android:debuggable="true"
+26        android:icon="@mipmap/ic_launcher"
+27        android:label="beauty_salon" >
+28        <activity
+29            android:name="com.example.beauty_salon.MainActivity"
+30            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+31            android:exported="true"
+32            android:hardwareAccelerated="true"
+33            android:launchMode="singleTop"
+34            android:theme="@style/LaunchTheme"
+35            android:windowSoftInputMode="adjustResize" >
+36
+37            <!--
+38                 Specifies an Android theme to apply to this Activity as soon as
+39                 the Android process has started. This theme is visible to the user
+40                 while the Flutter UI initializes. After that, this theme continues
+41                 to determine the Window background behind the Flutter UI.
+42            -->
+43            <meta-data
+44                android:name="io.flutter.embedding.android.NormalTheme"
+45                android:resource="@style/NormalTheme" />
+46
+47            <intent-filter>
+48                <action android:name="android.intent.action.MAIN" />
+49
+50                <category android:name="android.intent.category.LAUNCHER" />
+51            </intent-filter>
+52        </activity>
+53        <!--
+54             Don't delete the meta-data below.
+55             This is used by the Flutter tool to generate GeneratedPluginRegistrant.java
+56        -->
+57        <meta-data
+58            android:name="flutterEmbedding"
+59            android:value="2" />
+60
+61        <provider
+61-->[:image_picker] /Users/mohamed/Desktop/MyData/alatheer company/my work/beauty salon/build/image_picker/intermediates/library_manifest/debug/AndroidManifest.xml:8:9-16:20
+62            android:name="io.flutter.plugins.imagepicker.ImagePickerFileProvider"
+62-->[:image_picker] /Users/mohamed/Desktop/MyData/alatheer company/my work/beauty salon/build/image_picker/intermediates/library_manifest/debug/AndroidManifest.xml:9:13-82
+63            android:authorities="com.example.beauty_salon.flutter.image_provider"
+63-->[:image_picker] /Users/mohamed/Desktop/MyData/alatheer company/my work/beauty salon/build/image_picker/intermediates/library_manifest/debug/AndroidManifest.xml:10:13-74
+64            android:exported="false"
+64-->[:image_picker] /Users/mohamed/Desktop/MyData/alatheer company/my work/beauty salon/build/image_picker/intermediates/library_manifest/debug/AndroidManifest.xml:11:13-37
+65            android:grantUriPermissions="true" >
+65-->[:image_picker] /Users/mohamed/Desktop/MyData/alatheer company/my work/beauty salon/build/image_picker/intermediates/library_manifest/debug/AndroidManifest.xml:12:13-47
+66            <meta-data
+66-->[:image_picker] /Users/mohamed/Desktop/MyData/alatheer company/my work/beauty salon/build/image_picker/intermediates/library_manifest/debug/AndroidManifest.xml:13:13-15:75
+67                android:name="android.support.FILE_PROVIDER_PATHS"
+67-->[:image_picker] /Users/mohamed/Desktop/MyData/alatheer company/my work/beauty salon/build/image_picker/intermediates/library_manifest/debug/AndroidManifest.xml:14:17-67
+68                android:resource="@xml/flutter_image_picker_file_paths" />
+68-->[:image_picker] /Users/mohamed/Desktop/MyData/alatheer company/my work/beauty salon/build/image_picker/intermediates/library_manifest/debug/AndroidManifest.xml:15:17-72
+69        </provider>
+70
+71        <activity
+71-->[:url_launcher_android] /Users/mohamed/Desktop/MyData/alatheer company/my work/beauty salon/build/url_launcher_android/intermediates/library_manifest/debug/AndroidManifest.xml:8:9-11:74
+72            android:name="io.flutter.plugins.urllauncher.WebViewActivity"
+72-->[:url_launcher_android] /Users/mohamed/Desktop/MyData/alatheer company/my work/beauty salon/build/url_launcher_android/intermediates/library_manifest/debug/AndroidManifest.xml:9:13-74
+73            android:exported="false"
+73-->[:url_launcher_android] /Users/mohamed/Desktop/MyData/alatheer company/my work/beauty salon/build/url_launcher_android/intermediates/library_manifest/debug/AndroidManifest.xml:10:13-37
+74            android:theme="@android:style/Theme.NoTitleBar.Fullscreen" />
+74-->[:url_launcher_android] /Users/mohamed/Desktop/MyData/alatheer company/my work/beauty salon/build/url_launcher_android/intermediates/library_manifest/debug/AndroidManifest.xml:11:13-71
+75
+76        <provider
+76-->[com.sangcomz:FishBun:0.11.2] /Users/mohamed/.gradle/caches/transforms-2/files-2.1/d19340af098f452af07b5ca045ba3409/jetified-FishBun-0.11.2/AndroidManifest.xml:12:9-20:20
+77            android:name="com.sangcomz.fishbun.FishBunFileProvider"
+77-->[com.sangcomz:FishBun:0.11.2] /Users/mohamed/.gradle/caches/transforms-2/files-2.1/d19340af098f452af07b5ca045ba3409/jetified-FishBun-0.11.2/AndroidManifest.xml:13:13-68
+78            android:authorities="com.example.beauty_salon.fishbunfileprovider"
+78-->[com.sangcomz:FishBun:0.11.2] /Users/mohamed/.gradle/caches/transforms-2/files-2.1/d19340af098f452af07b5ca045ba3409/jetified-FishBun-0.11.2/AndroidManifest.xml:14:13-71
+79            android:exported="false"
+79-->[com.sangcomz:FishBun:0.11.2] /Users/mohamed/.gradle/caches/transforms-2/files-2.1/d19340af098f452af07b5ca045ba3409/jetified-FishBun-0.11.2/AndroidManifest.xml:15:13-37
+80            android:grantUriPermissions="true" >
+80-->[com.sangcomz:FishBun:0.11.2] /Users/mohamed/.gradle/caches/transforms-2/files-2.1/d19340af098f452af07b5ca045ba3409/jetified-FishBun-0.11.2/AndroidManifest.xml:16:13-47
+81            <meta-data
+81-->[:image_picker] /Users/mohamed/Desktop/MyData/alatheer company/my work/beauty salon/build/image_picker/intermediates/library_manifest/debug/AndroidManifest.xml:13:13-15:75
+82                android:name="android.support.FILE_PROVIDER_PATHS"
+82-->[:image_picker] /Users/mohamed/Desktop/MyData/alatheer company/my work/beauty salon/build/image_picker/intermediates/library_manifest/debug/AndroidManifest.xml:14:17-67
+83                android:resource="@xml/provider_paths" />
+83-->[:image_picker] /Users/mohamed/Desktop/MyData/alatheer company/my work/beauty salon/build/image_picker/intermediates/library_manifest/debug/AndroidManifest.xml:15:17-72
+84        </provider>
+85
+86        <activity
+86-->[com.sangcomz:FishBun:0.11.2] /Users/mohamed/.gradle/caches/transforms-2/files-2.1/d19340af098f452af07b5ca045ba3409/jetified-FishBun-0.11.2/AndroidManifest.xml:22:9-25:51
+87            android:name="com.sangcomz.fishbun.ui.album.AlbumActivity"
+87-->[com.sangcomz:FishBun:0.11.2] /Users/mohamed/.gradle/caches/transforms-2/files-2.1/d19340af098f452af07b5ca045ba3409/jetified-FishBun-0.11.2/AndroidManifest.xml:23:13-71
+88            android:label="@string/album"
+88-->[com.sangcomz:FishBun:0.11.2] /Users/mohamed/.gradle/caches/transforms-2/files-2.1/d19340af098f452af07b5ca045ba3409/jetified-FishBun-0.11.2/AndroidManifest.xml:24:13-42
+89            android:theme="@style/FishBunTheme" />
+89-->[com.sangcomz:FishBun:0.11.2] /Users/mohamed/.gradle/caches/transforms-2/files-2.1/d19340af098f452af07b5ca045ba3409/jetified-FishBun-0.11.2/AndroidManifest.xml:25:13-48
+90        <activity
+90-->[com.sangcomz:FishBun:0.11.2] /Users/mohamed/.gradle/caches/transforms-2/files-2.1/d19340af098f452af07b5ca045ba3409/jetified-FishBun-0.11.2/AndroidManifest.xml:26:9-28:51
+91            android:name="com.sangcomz.fishbun.ui.picker.PickerActivity"
+91-->[com.sangcomz:FishBun:0.11.2] /Users/mohamed/.gradle/caches/transforms-2/files-2.1/d19340af098f452af07b5ca045ba3409/jetified-FishBun-0.11.2/AndroidManifest.xml:27:13-73
+92            android:theme="@style/FishBunTheme" />
+92-->[com.sangcomz:FishBun:0.11.2] /Users/mohamed/.gradle/caches/transforms-2/files-2.1/d19340af098f452af07b5ca045ba3409/jetified-FishBun-0.11.2/AndroidManifest.xml:28:13-48
+93        <activity
+93-->[com.sangcomz:FishBun:0.11.2] /Users/mohamed/.gradle/caches/transforms-2/files-2.1/d19340af098f452af07b5ca045ba3409/jetified-FishBun-0.11.2/AndroidManifest.xml:29:9-31:54
+94            android:name="com.sangcomz.fishbun.ui.detail.DetailActivity"
+94-->[com.sangcomz:FishBun:0.11.2] /Users/mohamed/.gradle/caches/transforms-2/files-2.1/d19340af098f452af07b5ca045ba3409/jetified-FishBun-0.11.2/AndroidManifest.xml:30:13-73
+95            android:theme="@style/DetailViewTheme" />
+95-->[com.sangcomz:FishBun:0.11.2] /Users/mohamed/.gradle/caches/transforms-2/files-2.1/d19340af098f452af07b5ca045ba3409/jetified-FishBun-0.11.2/AndroidManifest.xml:31:13-51
+96    </application>
+97
+98</manifest>

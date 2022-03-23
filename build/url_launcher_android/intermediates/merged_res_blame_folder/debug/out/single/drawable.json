@@ -1,0 +1,18 @@
+[
+    {
+        "merged": "/Users/mohamed/Desktop/MyData/alatheer company/my work/beauty salon/build/url_launcher_android/intermediates/res/merged/debug/drawable/notification_bg_low.xml",
+        "source": "/Users/mohamed/.gradle/caches/transforms-2/files-2.1/122df2e57d294d1a53db26bbc3b813c1/core-1.6.0/res/drawable/notification_bg_low.xml"
+    },
+    {
+        "merged": "/Users/mohamed/Desktop/MyData/alatheer company/my work/beauty salon/build/url_launcher_android/intermediates/res/merged/debug/drawable/notification_icon_background.xml",
+        "source": "/Users/mohamed/.gradle/caches/transforms-2/files-2.1/122df2e57d294d1a53db26bbc3b813c1/core-1.6.0/res/drawable/notification_icon_background.xml"
+    },
+    {
+        "merged": "/Users/mohamed/Desktop/MyData/alatheer company/my work/beauty salon/build/url_launcher_android/intermediates/res/merged/debug/drawable/notification_bg.xml",
+        "source": "/Users/mohamed/.gradle/caches/transforms-2/files-2.1/122df2e57d294d1a53db26bbc3b813c1/core-1.6.0/res/drawable/notification_bg.xml"
+    },
+    {
+        "merged": "/Users/mohamed/Desktop/MyData/alatheer company/my work/beauty salon/build/url_launcher_android/intermediates/res/merged/debug/drawable/notification_tile_bg.xml",
+        "source": "/Users/mohamed/.gradle/caches/transforms-2/files-2.1/122df2e57d294d1a53db26bbc3b813c1/core-1.6.0/res/drawable/notification_tile_bg.xml"
+    }
+]
