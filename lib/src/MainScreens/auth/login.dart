@@ -1,3 +1,5 @@
+import 'package:beauty_salon/src/MainScreens/auth/selectkuafirTypeScreen.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:beauty_salon/src/MainScreens/auth/signUp.dart';
 import 'package:beauty_salon/src/MainScreens/auth/widget/authBody.dart';
@@ -53,50 +55,101 @@ class LoginScreen extends StatelessWidget {
                   RegisterTextField(
                       hint: "البريد الالكترونى",
                       onChange: (v) {},
+                      fillColor: Colors.white,
                       textStyle: TextStyle(color: labColor),
+                      prefixIcon: const Icon(Icons.mail,color: Color(0xff8a8a8a),),
                       type: TextInputType.emailAddress),
                   const SizedBox(height: 20),
-                  RegisterSecureTextField(onChange: (v) {}, label: "كلمة السر"),
+                  RegisterSecureTextField(onChange: (v) {},
+                      fillColor: Colors.white,
+                      textStyle: TextStyle(color: labColor),
+                      label: "كلمة السر"),
                   const SizedBox(height: 20),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: [
-                      CustomBtn(
-                        text: "تسجيل دخول",
-                        onTap: () => push(MainPage()),
-                        txtColor: Theme.of(context).accentColor.withOpacity(1),
-                        color: Colors.white,
-                        padding: EdgeInsets.only(
-                            top: 10, right: 30, left: 30, bottom: 10),
+                  InkWell(
+                    onTap: () => push(ForgetPassword()),
+                    child: const Padding(
+                      padding: EdgeInsets.only(left: 30,right: 30),
+                      child:  Text("هل نسيت كلمة المرور ؟",
+                          style: TextStyle(
+                            fontFamily: 'DINNextLTW23',
+                            color: Color(0xff46095c),
+                            fontSize: 15,
+                            fontWeight: FontWeight.w400,
+                            fontStyle: FontStyle.normal,
+                            letterSpacing: 0.36,
+
+                          )
                       ),
-                      InkWell(
-                        onTap: () => push(ForgetPassword()),
-                        child: Padding(
-                          padding: const EdgeInsets.only(right: 30.0),
-                          child: Text(
-                            "هل نسيت كلمة السر ؟",
-                            textAlign: TextAlign.right,
-                            style: TextStyle(
-                                color: Colors.white,
-                                fontWeight: FontWeight.bold,
-                                fontSize: 13),
+                    ),
+                  ),
+                  const SizedBox(height: 40),
+                  InkWell(
+                    onTap: () => push(selectkuafirTypeScreen()),
+                    child:  Padding(
+                      padding: const EdgeInsets.only(
+                        top: 10, right: 30, left: 30, bottom: 10),
+                      child: Container(
+                          height: 50,
+                          decoration:  BoxDecoration(
+                              borderRadius: BorderRadius.circular(10),
+                              gradient: const LinearGradient(
+                                colors: [
+                                  Color(0xffd6246a),
+                                  Color(0xff46095c) ],
+                                stops: [0, 1],
+                                begin: Alignment(-1.00, -0.09),
+                                end: Alignment(1.00, 0.09),
+                                // angle: 95,
+                                // scale: undefined,
+                              )),
+                        child: const Center(
+                          child:  Text("تسجيل الدخول",
+                              style: TextStyle(
+                                fontFamily: 'DINNextLTW23Medium',
+                                color: Color(0xffffffff),
+                                fontSize: 17,
+                                fontWeight: FontWeight.w500,
+                                fontStyle: FontStyle.normal,
+                              )
                           ),
                         ),
+                      ),
+                    ),
+                  ),
+
+                  const SizedBox(height: 30),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      InkWell(
+                        onTap: () => push(SignUpScreen()),
+                        child: const Text("تسجيل حساب جديد",
+                            style: TextStyle(
+                              fontFamily: 'DINNextLTW23',
+                              color: Color(0xff46095c),
+                              fontSize: 15,
+                              fontWeight: FontWeight.w500,
+                              fontStyle: FontStyle.normal,
+                              letterSpacing: 0.36,
+
+                            )
+                        ),
+                      ),
+                      const SizedBox(width: 20),
+                      const Text("لا يوجد عندك حساب ؟",
+                          style: TextStyle(
+                            fontFamily: 'DINNextLTW23',
+                            color: Color(0xff3a3a3a),
+                            fontSize: 15,
+                            fontWeight: FontWeight.w400,
+                            fontStyle: FontStyle.normal,
+                            letterSpacing: 0.36,
+
+                          )
                       )
                     ],
-                  ),
-                  SizedBox(height: 20),
-                  InkWell(
-                    onTap: () => push(SignUpScreen()),
-                    child: Text(
-                      "انشاء حساب",
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                          color: Colors.white,
-                          fontWeight: FontWeight.bold,
-                          fontSize: 15),
-                    ),
                   )
+
                 ],
               )
             ],

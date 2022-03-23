@@ -8,6 +8,7 @@ class RegisterTextField extends StatefulWidget {
   final double padding;
   final TextStyle hintStyle;
   final TextStyle textStyle;
+  final Icon prefixIcon;
   final Color fillColor;
   final Color borderSideColor;
 
@@ -19,6 +20,7 @@ class RegisterTextField extends StatefulWidget {
       this.padding,
       this.hintStyle,
       this.textStyle,
+      this.prefixIcon,
       this.fillColor,
       this.borderSideColor,
       });
@@ -36,10 +38,10 @@ class _RegisterTextFieldState extends State<RegisterTextField> {
         child: Directionality(
           textDirection: TextDirection.rtl,
           child: TextFormField(
-            style: widget.textStyle ??
-            TextStyle(
-                color: Color.fromRGBO(229, 240, 245, 1)
-            ),
+            // style: widget.textStyle ??
+            // TextStyle(
+            //     color: Color.fromRGBO(229, 240, 245, 1)
+            // ),
             initialValue: widget.init,
             textAlign: TextAlign.right,
             keyboardType:
@@ -53,6 +55,7 @@ class _RegisterTextFieldState extends State<RegisterTextField> {
               return null;
             },
             decoration: InputDecoration(
+              prefixIcon: widget.prefixIcon ?? const Icon(Icons.call,color: Color(0xff8a8a8a)),
               filled: true,
               fillColor: widget.fillColor,
               hintStyle: widget.hintStyle ?? TextStyle(color: Color(0xff8a8a8a),),

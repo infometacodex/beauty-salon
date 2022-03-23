@@ -6,6 +6,7 @@ import 'package:beauty_salon/src/MainWidgets/custom_alert.dart';
 import 'package:beauty_salon/src/MainWidgets/register_text_field.dart';
 import 'package:beauty_salon/src/MainWidgets/route.dart';
 
+import '../../../common.dart';
 import 'login.dart';
 
 class ForgetPassword extends StatelessWidget {
@@ -23,51 +24,83 @@ class ForgetPassword extends StatelessWidget {
             children: [
               CustomMoveList(
                 data: [
-                  SizedBox(height: 20),
+                  const SizedBox(height: 20),
                   Visibility(
                     visible: !isKeyboardShowing,
                     child: Padding(
                       padding: const EdgeInsets.all(8.0),
-                      child: Image.asset("assets/icon/logo.png"),
+                      child: Container(
+                          height: 110,
+                          child: Image.asset("assets/images/logo.png")),
                     ),
                   ),
-                  SizedBox(height: isKeyboardShowing ? 40 : 80),
-                  Text(
+                  SizedBox(height: isKeyboardShowing ? 160 : 40),
+                  const Text(
                     "استعادة كلمه المرور",
                     textAlign: TextAlign.center,
                     style: TextStyle(
-                        fontSize: 23,
-                        color: Colors.white,
+                        fontSize: 19,
+                        fontFamily: 'DINNextLTW232Bold',
+                        color: Color(0xff202020),
                         fontWeight: FontWeight.bold),
                   ),
-                  SizedBox(height: 30),
+                  const SizedBox(height: 30),
                   RegisterTextField(
                       hint: "البريد الالكترونى",
                       onChange: (v) {},
+                      fillColor: Colors.white,
+                      textStyle: TextStyle(color: labColor),
+                      prefixIcon: const Icon(Icons.mail,color: Color(0xff8a8a8a),),
                       type: TextInputType.emailAddress),
-                  SizedBox(height: 20),
-                  CustomBtn(
-                    text: "ارسال",
+                  const SizedBox(height: 20),
+                  InkWell(
                     onTap: () => CustomAlert().toast(
                         title: "تم ارسال كلمه المرور علي بريدك الالكتروني"),
-                    txtColor: Theme.of(context).accentColor.withOpacity(1),
-                    color: Colors.white,
-                    padding: EdgeInsets.only(
-                        top: 10, right: 30, left: 30, bottom: 10),
+                    child:  Padding(
+                      padding: const EdgeInsets.only(
+                          top: 10, right: 30, left: 30, bottom: 10),
+                      child: Container(
+                        height: 50,
+                        decoration:  BoxDecoration(
+                            borderRadius: BorderRadius.circular(10),
+                            gradient: const LinearGradient(
+                              colors: [
+                                Color(0xffd6246a),
+                                Color(0xff46095c) ],
+                              stops: [0, 1],
+                              begin: Alignment(-1.00, -0.09),
+                              end: Alignment(1.00, 0.09),
+                              // angle: 95,
+                              // scale: undefined,
+                            )),
+                        child: const Center(
+                          child:  Text("ارسال",
+                              style: TextStyle(
+                                fontFamily: 'DINNextLTW23Medium',
+                                color: Color(0xffffffff),
+                                fontSize: 17,
+                                fontWeight: FontWeight.w500,
+                                fontStyle: FontStyle.normal,
+                              )
+                          ),
+                        ),
+                      ),
+                    ),
                   ),
-                  SizedBox(height: 20),
+                  const SizedBox(height: 20),
                   InkWell(
                     onTap: () => push(LoginScreen()),
-                    child: Text(
+                    child: const Text(
                       "تسجيل دخول",
                       textAlign: TextAlign.center,
                       style: TextStyle(
-                          color: Colors.white,
-                          fontWeight: FontWeight.bold,
-                          fontSize: 15),
+                          fontSize: 19,
+                          fontFamily: 'DINNextLTW232Bold',
+                          color: Color(0xff202020),
+                          fontWeight: FontWeight.bold),
                     ),
                   ),
-                  SizedBox(height: 20)
+                  const SizedBox(height: 20)
                 ],
               )
             ],

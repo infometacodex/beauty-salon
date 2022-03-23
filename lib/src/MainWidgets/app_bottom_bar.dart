@@ -53,23 +53,23 @@ class _AppBottomBarState extends State<AppBottomBar> {
               label:  "Home",
               icon: Padding(
                   padding: const EdgeInsets.all(8.0),
-                  child: SvgPicture.asset("assets/images/Icon awesome-home.svg", color: disActiveColor)),
+                  child: SvgPicture.asset("assets/icon/Glyph.svg", color: disActiveColor)),
               activeIcon: Padding(
                 padding: const EdgeInsets.all(8.0),
-                child: SvgPicture.asset("assets/images/Icon awesome-home.svg",
+                child: SvgPicture.asset("assets/icon/Glyph.svg",
                     color: activeColor),
               ),
             ),
             BottomNavigationBarItem(
-              label: "Favourite",
+              label: "Notifications",
               icon: Padding(
                 padding: const EdgeInsets.all(8.0),
-                child: SvgPicture.asset("assets/images/Icon material-favorite-border.svg", color: disActiveColor),
+                child: SvgPicture.asset("assets/icon/not.svg", color: disActiveColor),
               ),
               activeIcon: Padding(
                 padding: const EdgeInsets.all(8.0),
                 child: SvgPicture.asset(
-                  "assets/images/Icon material-favorite-border.svg",
+                  "assets/icon/not.svg",
                   color: activeColor,
                 ),
               ),
@@ -85,26 +85,26 @@ class _AppBottomBarState extends State<AppBottomBar> {
               label: "Messeges",
               icon: Padding(
                 padding: const EdgeInsets.all(8.0),
-                child: SvgPicture.asset("assets/images/Icon feather-bell.svg", color: disActiveColor),
+                child: SvgPicture.asset("assets/icon/Messeges.svg", color: disActiveColor),
               ),
               activeIcon: Padding(
                 padding: const EdgeInsets.all(8.0),
                 child: SvgPicture.asset(
-                  "assets/images/Icon feather-bell.svg",
+                  "assets/icon/Messeges.svg",
                   color: activeColor,
                 ),
               ),
             ),
             BottomNavigationBarItem(
-              label: "Profile",
+              label: "Offers",
               icon: Padding(
                 padding: const EdgeInsets.all(8.0),
-                child: SvgPicture.asset("assets/images/Icon ionic-md-person.svg", color: disActiveColor),
+                child: SvgPicture.asset("assets/icon/Offers.svg", color: disActiveColor),
               ),
               activeIcon: Padding(
                 padding: const EdgeInsets.all(8.0),
                 child: SvgPicture.asset(
-                  "assets/images/Icon ionic-md-person.svg",
+                  "assets/icon/Offers.svg",
                   color: activeColor,
                 ),
               ),

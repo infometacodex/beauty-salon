@@ -49,18 +49,19 @@ class _RegisterSecureTextFieldState extends State<RegisterSecureTextField> {
             return null;
           },
           decoration: InputDecoration(
+            prefixIcon: const Icon(Icons.lock_outline),
             hintText: widget.label,
             suffixIcon: IconButton(
-              icon: Icon(see ? Icons.visibility_off : Icons.visibility,color: Colors.white,),
+              icon: Icon(see ? Icons.visibility_off : Icons.visibility,color: Color(0xff8a8a8a),),
               onPressed: () => setState(() => see = !see),
             ),
             contentPadding: EdgeInsets.only(top: 14, right: 10),
             filled: true,
             fillColor: widget.fillColor,
-            hintStyle: widget.hintStyle ?? TextStyle(color: Color.fromRGBO(229, 240, 245, 1)),
+            hintStyle: widget.hintStyle ?? TextStyle(color: Color(0xff8a8a8a)),
             border: InputBorder.none,
             focusedBorder: OutlineInputBorder(
-              borderSide: BorderSide(color: widget.borderSideColor ?? Color.fromRGBO(229, 240, 245, 1)),
+              borderSide: BorderSide(color: widget.borderSideColor ?? Color(0xff8a8a8a)),
               borderRadius: BorderRadius.circular(10.0),
             ),
             errorBorder: UnderlineInputBorder(
@@ -68,15 +69,15 @@ class _RegisterSecureTextFieldState extends State<RegisterSecureTextField> {
               borderRadius: BorderRadius.circular(10.0),
             ),
             focusedErrorBorder: UnderlineInputBorder(
-              borderSide: BorderSide(color: widget.borderSideColor ?? Color.fromRGBO(229, 240, 245, 1)),
+              borderSide: BorderSide(color: widget.borderSideColor ?? Color(0xff8a8a8a)),
               borderRadius: BorderRadius.circular(10.0),
             ),
             disabledBorder: UnderlineInputBorder(
-              borderSide: BorderSide(color: widget.borderSideColor ?? Color.fromRGBO(229, 240, 245, 1)),
+              borderSide: BorderSide(color: widget.borderSideColor ?? Color(0xff8a8a8a)),
               borderRadius: BorderRadius.circular(10.0),
             ),
             enabledBorder: OutlineInputBorder(
-              borderSide: BorderSide(color: widget.borderSideColor ?? Color.fromRGBO(229, 240, 245, 1)),
+              borderSide: BorderSide(color: widget.borderSideColor ?? Color(0xff8a8a8a)),
               borderRadius: BorderRadius.circular(10.0),
             ),
           ),

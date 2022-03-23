@@ -8,6 +8,8 @@ import 'package:beauty_salon/src/MainWidgets/register_text_field.dart';
 import 'package:beauty_salon/src/MainWidgets/route.dart';
 import 'package:beauty_salon/src/MainWidgets/customMove.dart';
 import 'package:beauty_salon/src/MainWidgets/terms_dialog.dart';
+import 'package:flutter/widgets.dart';
+import '../../../common.dart';
 import '../mainPage.dart';
 import 'widget/authBody.dart';
 
@@ -20,50 +22,78 @@ class _SignUpScreenState extends State<SignUpScreen> {
   bool _accept = false;
   @override
   Widget build(BuildContext context) {
-    bool isKeyboardShowing = MediaQuery.of(context).viewInsets.vertical > 0;
+    // bool isKeyboardShowing = MediaQuery.of(context).viewInsets.vertical > 0;
     return AuthBody(
       resize: true,
       authChild: SingleChildScrollView(
         child: Column(
-          mainAxisAlignment: !isKeyboardShowing
-              ? MainAxisAlignment.center
-              : MainAxisAlignment.start,
+          // mainAxisAlignment: !isKeyboardShowing
+          //     ? MainAxisAlignment.center
+          //     : MainAxisAlignment.start,
           children: [
             CustomMoveList(data: [
-              SizedBox(height: 30),
+              const SizedBox(height: 150),
+              const Text("تسجيل حساب جديد",
+                  style: TextStyle(
+                    fontFamily: 'DINNextLTW232Bold',
+                    color: Color(0xff202020),
+                    fontSize: 22,
+                    fontWeight: FontWeight.w500,
+                    fontStyle: FontStyle.normal,
+                    letterSpacing: 0.528,
+                  ),
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 50),
               Visibility(
-                visible: !isKeyboardShowing,
+                // visible: !isKeyboardShowing,
                 child: Padding(
                   padding: const EdgeInsets.all(8.0),
-                  child: Image.asset("assets/icon/logo.png"),
+                  child: Container(
+                      height: 110,
+                      child: Image.asset("assets/images/logo.png")),
                 ),
               ),
-              SizedBox(height: isKeyboardShowing ? 40 : 60),
-              Text(
-                "انشاء حساب",
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                    fontSize: 23,
-                    color: Colors.white,
-                    fontWeight: FontWeight.bold),
-              ),
-              SizedBox(height: 30),
+              // SizedBox(height: isKeyboardShowing ? 140 : 10),
+              const SizedBox(height: 30),
               RegisterTextField(
-                  hint: "الاسم", onChange: (v) {}, type: TextInputType.text),
-              SizedBox(height: 20),
+                  hint: "الاسم",
+                  onChange: (v) {},
+                  fillColor: Colors.white,
+                  textStyle: TextStyle(color: labColor),
+                  prefixIcon: const Icon(Icons.person,color: Color(0xff8a8a8a),),
+                  type: TextInputType.text),
+              const  SizedBox(height: 20),
+              RegisterTextField(
+                  hint: "رقم الجوال",
+                  onChange: (v) {},
+                  fillColor: Colors.white,
+                  textStyle: TextStyle(color: labColor),
+                  prefixIcon: const Icon(Icons.phone_in_talk,color: Color(0xff8a8a8a),),
+                  type: TextInputType.phone),
+              const SizedBox(height: 20),
               RegisterTextField(
                   hint: "البريد الالكترونى",
                   onChange: (v) {},
+                  fillColor: Colors.white,
+                  textStyle: TextStyle(color: labColor),
+                  prefixIcon: const Icon(Icons.mail,color: Color(0xff8a8a8a),),
                   type: TextInputType.emailAddress),
-              SizedBox(height: 20),
-              RegisterTextField(
-                  hint: "الهاتف", onChange: (v) {}, type: TextInputType.phone),
-              SizedBox(height: 20),
-              RegisterSecureTextField(onChange: (v) {}, label: "كلمة السر"),
-              SizedBox(height: 20),
+              const SizedBox(height: 20),
               RegisterSecureTextField(
-                  onChange: (v) {}, label: "تأكيد كلمة السر"),
-              SizedBox(height: 10),
+                  onChange: (v) {},
+                  label: "كلمة السر",
+                fillColor: Colors.white,
+                textStyle: TextStyle(color: labColor),
+              ),
+              const SizedBox(height: 20),
+              RegisterSecureTextField(
+                  onChange: (v) {},
+                  label: "تأكيد كلمة السر",
+                fillColor: Colors.white,
+                textStyle: TextStyle(color: labColor),
+              ),
+              const SizedBox(height: 10),
               Theme(
                 data: ThemeData(
                     unselectedWidgetColor: Color.fromRGBO(142, 185, 35, 1)),
