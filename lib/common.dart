@@ -38,4 +38,5 @@ final backgroundColor = Color(0xffe1ebf3);
 final labColor = Color(0xff696969);
 final accentColor = Color(0xff46095C);
 final disActiveColor = Color(0xff757575);
-final activeColor = Color(0xff429AE0);
+final activeColor = Color(0xff46095C);
+// final activeColor = Color(0xff429AE0);

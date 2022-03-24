@@ -21,30 +21,35 @@ class _AppBottomBarState extends State<AppBottomBar> {
           topRight: Radius.circular(0), topLeft: Radius.circular(0)),
       child: BottomNavigationBar(
           selectedLabelStyle: TextStyle(
-            fontFamily: 'NotoSansBold',
-            color: Color(0xff000000),
-            fontSize: 11,
-            fontWeight: FontWeight.w600,
+            fontFamily: 'DINNextLTW23',
+            color: Color(0xff46095c),
+            fontSize: 13,
+            fontWeight: FontWeight.w400,
             fontStyle: FontStyle.normal,
+            letterSpacing: -0.312,
+
           ),
           unselectedLabelStyle: TextStyle(
-            fontFamily: 'NotoSansBold',
-            color: Color(0xff000000),
-            fontSize: 11,
-            fontWeight: FontWeight.w600,
-            fontStyle: FontStyle.normal,
-          ),
-          unselectedIconTheme: IconThemeData(color: Colors.black),
-          unselectedItemColor: Colors.black,
+        fontFamily: 'DINNextLTW23',
+        color: Color(0xff999999),
+        fontSize: 13,
+        fontWeight: FontWeight.w400,
+        fontStyle: FontStyle.normal,
+        letterSpacing: -0.312,
+
+      ),
+          unselectedIconTheme: IconThemeData(color: Color(0xff999999)),
+          unselectedItemColor: Color(0xff999999),
+          selectedItemColor: Color(0xff46095c),
           type: BottomNavigationBarType.fixed,
           backgroundColor: Colors.white,
           currentIndex: widget.inx,
           elevation: 100,
           onTap: (index) {
-            // if (index == 4) {
-            //   Scaffold.of(context).openEndDrawer();
-            //   return;
-            // }
+            if (index == 4) {
+              Scaffold.of(context).openEndDrawer();
+              return;
+            }
             setState(() => widget.inx = index);
             widget.onTap(index);
           },
@@ -75,7 +80,7 @@ class _AppBottomBarState extends State<AppBottomBar> {
               ),
             ),
             BottomNavigationBarItem(
-              label: "Cart",
+              label: "",
               icon: Padding(
                 padding: const EdgeInsets.all(8.0),
                 child: Icon(null),

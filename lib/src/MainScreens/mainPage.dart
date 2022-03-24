@@ -17,14 +17,14 @@ class MainPage extends StatefulWidget {
 
 class _MainPageState extends State<MainPage>
     with SingleTickerProviderStateMixin {
-  var _bottomNavIndex = 4;
+  var _bottomNavIndex = 0;
 
   List<Widget> widgets = [
-    MoreScreen(),
-    ProfileScreen(),
-    ChanceScreen(),
+    HomeScreen(),
     FavoriteScreen(),
-    HomeScreen()
+    ChanceScreen(),
+    ProfileScreen(),
+    MoreScreen(),
   ];
 
   void selectedpage() {
@@ -40,12 +40,51 @@ class _MainPageState extends State<MainPage>
       resizeToAvoidBottomInset: false,
       endDrawer: Drawer(child: DrawerScreen()),
       body: widgets[_bottomNavIndex],
-      floatingActionButton: InkWell(
-        onTap: () => setState(() => _bottomNavIndex = 2),
-        child: Container(
-          height: 50,
-          width: 50,
-          child: SvgPicture.asset("assets/icon/homeAction.svg"),
+      floatingActionButton: Padding(
+        padding: const EdgeInsets.only(top: 30),
+        child: InkWell(
+          onTap: () => setState(() => _bottomNavIndex = 2),
+          child:  Container(
+              width: 70,
+              height: 70,
+              decoration:const BoxDecoration(
+                  gradient: LinearGradient(
+                    colors: [
+                      Color(0xffd6246a),
+                      Color(0xff46095c) ],
+                    stops: [
+                      0,
+                      1
+                    ],
+                    begin: Alignment(-0.75, -0.66),
+                    end: Alignment(0.75, 0.66),
+                  ),
+                  shape: BoxShape.circle
+              ),
+            child:  Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Container(
+                  height: 25,
+                  width: 40,
+                  child: SvgPicture.asset("assets/icon/Mask00.svg"),
+                ),
+                const Text("طلب حلاق",
+                    style: TextStyle(
+                      fontFamily: 'DINNextLTW23',
+                      color: Color(0xffffffff),
+                      fontSize: 10,
+                      fontWeight: FontWeight.w400,
+                      fontStyle: FontStyle.normal,
+                      letterSpacing: -0.312
+                    ),
+                  textAlign: TextAlign.center,
+                )
+              ],
+            ),
+          )
+
         ),
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,

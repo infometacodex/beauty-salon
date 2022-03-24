@@ -1,9 +1,4 @@
-import 'package:beauty_salon/src/MainScreens/home/widget/homeHoryCard.dart';
-import 'package:beauty_salon/src/MainWidgets/networkImage.dart';
-import 'package:beauty_salon/src/MainWidgets/route.dart';
 import 'package:flutter/material.dart';
-import 'createProduct.dart';
-import 'widget/homeCategories.dart';
 import 'widget/homeSearchWidget.dart';
 import 'widget/homeVerticalCard.dart';
 
@@ -16,100 +11,153 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return SafeArea(
-      child: Scaffold(
-        backgroundColor: Color.fromRGBO(229, 240, 245, 1),
-        resizeToAvoidBottomInset: false,
-        floatingActionButton: FloatingActionButton(
-            backgroundColor: Theme.of(context).primaryColor,
-            onPressed: () => push(CreateProduct()),
-            child: Icon(Icons.add, color: Colors.white)),
-        body: Padding(
-          padding: const EdgeInsets.only(right: 15.0, left: 15, top: 10),
-          child: ListView(
-            children: [
-              Column(
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(100),
-                        child: Container(
-                            height: 50,
-                            width: 50,
-                            decoration: BoxDecoration(
-                                color: Colors.black,
-                                borderRadius: BorderRadius.circular(100)),
-                            child: CustomImageNetwork(
-                                image:
-                                    "https://upload.wikimedia.org/wikipedia/commons/a/a0/Andrzej_Person_Kancelaria_Senatu.jpg")),
-                      ),
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        children: [
-                          Text("ابحث عن عقار",
-                              textAlign: TextAlign.right,
-                              style: TextStyle(
-                                  color: Theme.of(context).accentColor,
-                                  fontSize: 20,
-                                  fontWeight: FontWeight.bold)),
-                          Text(
-                            "او اضف العقار الخاص بك",
-                            textAlign: TextAlign.right,
-                            style: TextStyle(
-                                fontSize: 20,
-                                color: Theme.of(context).primaryColor),
-                          ),
-                        ],
-                      ),
-                    ],
+        top: false,
+        child: Scaffold(
+          appBar: PreferredSize(
+            preferredSize: Size.fromHeight(105.0),
+            child: Stack(
+              children: [
+                Container(
+                  child: Image.asset(
+                    "assets/images/Rectangle 3703.png",
+                    fit: BoxFit.fill,
                   ),
-                  SizedBox(height: 20),
-                  HomeSearchWidget()
-                ],
-              ),
-              SizedBox(height: 10),
-              HmeCategories(),
-              SizedBox(height: 10),
-              Text(
-                "الأكثر مشاهدة",
-                textAlign: TextAlign.end,
-                style: TextStyle(
-                    fontSize: 17,
-                    color: Theme.of(context).accentColor,
-                    fontWeight: FontWeight.bold),
-              ),
-              SizedBox(height: 10),
-              ListView.builder(
-                  shrinkWrap: true,
-                  physics: NeverScrollableScrollPhysics(),
-                  itemCount: 2,
-                  itemBuilder: (c, index) => Padding(
-                        padding: const EdgeInsets.only(top: 10.0),
-                        child: HomeHoriCard(),
+                ),
+                const Positioned.fill(
+              child: Padding(
+                padding:  EdgeInsets.only(left: 20,right: 20,bottom: 30),
+                child: Align(
+                    alignment: Alignment.bottomCenter,
+                    child:  Text("الرئيسية",
+                      style: TextStyle(
+                        fontFamily: 'DINNextLTW232',
+                        color: Color(0xffffffff),
+                        fontSize: 20,
+                        fontWeight: FontWeight.w500,
+                        fontStyle: FontStyle.normal,
+                        letterSpacing: 0.528,
+                      ),
+                      textAlign: TextAlign.center,
+                    )
+                ),
+              )),
+                Padding(
+                  padding: EdgeInsets.only(left: 20,right: 20,bottom: 25),
+                  child: Positioned.fill(
+                      child: Align(
+                        alignment: Alignment.bottomLeft,
+                        child: InkWell(
+                          onTap: (){Scaffold.of(context).openEndDrawer();},
+                          child: Container(
+                              width: 40,
+                              height: 40,
+                            child: Image.asset(
+                              "assets/images/Group 717.png",
+                              fit: BoxFit.fill,
+                            ),
+                          ),
+                        ),
+
                       )),
-              SizedBox(height: 10),
-              Text(
-                "المضاف حديثا",
-                textAlign: TextAlign.end,
-                style: TextStyle(
-                    fontSize: 17,
-                    color: Theme.of(context).accentColor,
-                    fontWeight: FontWeight.bold),
-              ),
-              SizedBox(height: 10),
-              Container(
-                height: 250,
-                child: ListView.builder(
-                    reverse: true,
-                    shrinkWrap: true,
-                    scrollDirection: Axis.horizontal,
-                    itemCount: 5,
-                    itemBuilder: (c, index) => HomeVerticalCard()),
-              ),
-              SizedBox(height: 60)
-            ],
+                ),
+              ],
+            )
           ),
+        body: ListView(
+          children: [
+            Padding(
+              padding: const EdgeInsets.all(18.0),
+              child: HomeSearchWidget(),
+            ),
+            SizedBox(height: 10),
+            Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  const Text("الأعلى تقييما",
+                      style: TextStyle(
+                        fontFamily: 'DINNextLTW232',
+                        color: Color(0xff202020),
+                        fontSize: 20,
+                        fontWeight: FontWeight.w300,
+                        fontStyle: FontStyle.normal,
+                        letterSpacing: 0.528,
+
+                      )
+                  ),
+                   InkWell(
+                     onTap: (){
+
+                     },
+                     child:const Text("مشاهدة الكل",
+                        style: TextStyle(
+                          fontFamily: 'DINNextLTW23',
+                          color: Color(0xff46095c),
+                          fontSize: 15,
+                          fontWeight: FontWeight.w500,
+                          fontStyle: FontStyle.normal,
+                          letterSpacing: 0.36,
+                        )
+                  ),
+                   ),
+              ],),
+            ),
+            SizedBox(height: 10),
+            Container(
+              height: 250,
+              child: ListView.builder(
+                  reverse: true,
+                  shrinkWrap: true,
+                  scrollDirection: Axis.horizontal,
+                  itemCount: 5,
+                  itemBuilder: (c, index) => HomeVerticalCard()),
+            ),
+            SizedBox(height: 10),
+            Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  const Text("الأعلى تقييما",
+                      style: TextStyle(
+                        fontFamily: 'DINNextLTW232',
+                        color: Color(0xff202020),
+                        fontSize: 20,
+                        fontWeight: FontWeight.w300,
+                        fontStyle: FontStyle.normal,
+                        letterSpacing: 0.528,
+
+                      )
+                  ),
+                  InkWell(
+                    onTap: (){
+
+                    },
+                    child:const Text("مشاهدة الكل",
+                        style: TextStyle(
+                          fontFamily: 'DINNextLTW23',
+                          color: Color(0xff46095c),
+                          fontSize: 15,
+                          fontWeight: FontWeight.w500,
+                          fontStyle: FontStyle.normal,
+                          letterSpacing: 0.36,
+                        )
+                    ),
+                  ),
+                ],),
+            ),
+            Container(
+              height: 250,
+              child: ListView.builder(
+                  reverse: true,
+                  shrinkWrap: true,
+                  scrollDirection: Axis.horizontal,
+                  itemCount: 5,
+                  itemBuilder: (c, index) => HomeVerticalCard()),
+            ),
+            SizedBox(height: 40),
+          ],
         ),
       ),
     );

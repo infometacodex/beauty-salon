@@ -1,4 +1,3 @@
-import 'package:beauty_salon/src/MainScreens/home/prodcutDetails.dart';
 import 'package:beauty_salon/src/MainWidgets/networkImage.dart';
 import 'package:beauty_salon/src/MainWidgets/route.dart';
 import 'package:flutter/material.dart';
@@ -9,7 +8,7 @@ class HomeVerticalCard extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.all(8.0),
       child: InkWell(
-        onTap: ()=>push(ProductDetails()),
+        // onTap: ()=>push(ProductDetails()),
         child: Container(
           decoration: BoxDecoration(
               color: Colors.white, borderRadius: BorderRadius.circular(10)),

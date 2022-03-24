@@ -1,4 +1,3 @@
-import 'package:beauty_salon/src/MainScreens/home/widget/homeHoryCard.dart';
 import 'package:beauty_salon/src/MainWidgets/defaultAppbar.dart';
 import 'package:flutter/material.dart';
 
@@ -79,7 +78,7 @@ class _CategoryDetailsState extends State<CategoryDetails> {
                   itemCount: 10,
                   itemBuilder: (c, index) => Padding(
                         padding: const EdgeInsets.only(top: 8.0),
-                        child: HomeHoriCard(),
+                        // child: HomeHoriCard(),
                       )),
             ),
           ],

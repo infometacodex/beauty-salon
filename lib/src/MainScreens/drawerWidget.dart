@@ -9,7 +9,6 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'auth/login.dart';
 import 'chance/buildingChance.dart';
-import 'home/createProduct.dart';
 import 'home/widget/search.dart';
 import 'profile/internal/aboutUS.dart';
 import 'profile/internal/contactUs.dart';
@@ -83,7 +82,7 @@ class _DrawerScreenState extends State<DrawerScreen> {
                     Navigator.pop(context);
                     SearchBottomSheet().show(context: context);
                   }),
-                  drawerItem("اضافة عقار", Icons.add, ()=>push(CreateProduct())),
+                  drawerItem("اضافة عقار", Icons.add, ()=>null),
                   drawerItem("فرصة", null, () => push(BuildingChance())),
                   drawerItem("تواصل معانا", Icons.question_answer,
                       () => push(ContactUs())),
