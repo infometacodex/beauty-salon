@@ -5,8 +5,8 @@ import 'Home/homeScreen.dart';
 import 'Profile/profileScreen.dart';
 import 'chance/chanceScreen.dart';
 import 'drawerWidget.dart';
-import 'favorite/favoriteScreen.dart';
 import 'more/moreScreen.dart';
+import 'notifaction/notifactionScreen.dart';
 
 class MainPage extends StatefulWidget {
   final int index;
@@ -21,7 +21,7 @@ class _MainPageState extends State<MainPage>
 
   List<Widget> widgets = [
     HomeScreen(),
-    FavoriteScreen(),
+    NotifactionScreen(),
     ChanceScreen(),
     ProfileScreen(),
     MoreScreen(),

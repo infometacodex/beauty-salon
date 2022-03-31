@@ -9,7 +9,6 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'auth/login.dart';
 import 'chance/buildingChance.dart';
-import 'home/widget/search.dart';
 import 'profile/internal/aboutUS.dart';
 import 'profile/internal/contactUs.dart';
 import 'profile/internal/editProfile.dart';
@@ -23,92 +22,101 @@ class DrawerScreen extends StatefulWidget {
 class _DrawerScreenState extends State<DrawerScreen> {
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Stack(
-        children: [
-          Image.asset(
-            "assets/images/background.png",
-            fit: BoxFit.fill,
-            width: MediaQuery.of(context).size.width,
-            height: MediaQuery.of(context).size.height,
-          ),
-          BackdropFilter(
-            filter: ImageFilter.blur(
-              sigmaX: 5.0,
-              sigmaY: 5.0,
-            ),
-            child: Container(
-              width: MediaQuery.of(context).size.width,
-              height: MediaQuery.of(context).size.height,
-              decoration: BoxDecoration(
-                  color: Theme.of(context).accentColor.withOpacity(0.7)),
-            ),
-          ),
-          Column(
-            mainAxisAlignment: MainAxisAlignment.start,
+    return Column(
+      children: [
+    Stack(
+    children: [
+    Image.asset(
+      "assets/images/Drawer.png",
+      fit: BoxFit.fill,
+      width: MediaQuery.of(context).size.width,
+      height: MediaQuery.of(context).size.height/2.3,
+    ),
+      Container(
+        height: MediaQuery.of(context).size.height/2.3,
+        width: MediaQuery.of(context).size.width,
+
+        child: Padding(
+          padding: const EdgeInsets.only(top: 100),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              SizedBox(height: 50),
-              ClipRRect(
-                borderRadius: BorderRadius.circular(100),
-                child: Container(
-                    height: 70,
-                    width: 70,
-                    decoration: BoxDecoration(
-                        color: Colors.black,
-                        borderRadius: BorderRadius.circular(100)),
-                    child: CustomImageNetwork(
-                        image:
-                            "https://upload.wikimedia.org/wikipedia/commons/a/a0/Andrzej_Person_Kancelaria_Senatu.jpg")),
+              Container(
+                height: 150,
+                width: 150,
+                decoration: BoxDecoration(
+                    color: Colors.black,
+                    border: Border.all(color: Colors.white,width: 3),
+                    borderRadius: BorderRadius.circular(125)),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(125),
+
+                  child: CustomImageNetwork(
+                      image:
+                      "https://upload.wikimedia.org/wikipedia/commons/a/a0/Andrzej_Person_Kancelaria_Senatu.jpg"),
+                ),
               ),
-              SizedBox(height: 7),
+              SizedBox(height: 17),
               Text(
                 "${NetworkUtil.userModel.data[0].fullName}",
-                style: TextStyle(
-                    color: Colors.white,
+                  style: TextStyle(
+                    fontFamily: 'DINNextLTW232',
+                    color: Color(0xffffffff),
                     fontSize: 18,
-                    fontWeight: FontWeight.bold),
+                    fontWeight: FontWeight.w700,
+                    fontStyle: FontStyle.normal,
+                    letterSpacing: 0.432,
+
+                  )
               ),
-              SizedBox(height: 40),
+            ],
+          ),
+        )
+      )
+    ],
+    ),
+        Expanded(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
               Expanded(
                   child: ListView(
-                physics: ScrollPhysics(),
-                shrinkWrap: true,
-                children: [
-                  drawerItem(
-                      "الصفحة الشخصية", Icons.person, () => push(EditProfile()),
-                      visable:
-                          NetworkUtil.userModel.data[0].accessToken != null),
-                  drawerItem("بحث متقدم", Icons.search, () {
-                    Navigator.pop(context);
-                    SearchBottomSheet().show(context: context);
-                  }),
-                  drawerItem("اضافة عقار", Icons.add, ()=>null),
-                  drawerItem("فرصة", null, () => push(BuildingChance())),
-                  drawerItem("تواصل معانا", Icons.question_answer,
-                      () => push(ContactUs())),
-                  drawerItem("من نحن", FontAwesomeIcons.question,
-                      () => push(AboutUs())),
-                  drawerItem(
-                      "الشروط والاحكام", Icons.security, () => push(Terms())),
-                  drawerItem("تسجيل الخروج", FontAwesomeIcons.signInAlt,
-                      () async {
-                    SharedPreferences _pref =
-                        await SharedPreferences.getInstance();
-                    _pref.clear();
-                    pushAndRemoveUntil(LoginScreen());
-                  },
-                      visable:
-                          NetworkUtil.userModel.data[0].accessToken != null),
-                  drawerItem("تسجيل الدخول", FontAwesomeIcons.signInAlt,
-                      () => pushAndRemoveUntil(LoginScreen()),
-                      visable:
+                    // physics: ScrollPhysics(),
+                    shrinkWrap: true,
+                    children: [
+                      drawerItem(
+                          "الصفحة الشخصي", Icons.person, () => push(EditProfile()),
+                          visable:
                           NetworkUtil.userModel.data[0].accessToken == null),
-                ],
-              ))
+                      // drawerItem(
+                      //     "الصفحة الشخصية", Icons.person, () => push(EditProfile()),
+                      //     visable:
+                      //     NetworkUtil.userModel.data[0].accessToken != null),
+                      drawerItem("الطلبات", Icons.article_outlined, () {
+                        // Navigator.pop(context);
+                        // SearchBottomSheet().show(context: context);
+                      }),
+                      drawerItem("الحجوزات", null, ()=>null),
+                      drawerItem("اتصل بنا", Icons.question_answer,
+                              () => push(ContactUs())),
+                      drawerItem("من نحن", FontAwesomeIcons.question,
+                              () => push(AboutUs())),
+                      drawerItem("تسجيل الخروج", FontAwesomeIcons.signInAlt,
+                              () async {
+                            SharedPreferences _pref =
+                            await SharedPreferences.getInstance();
+                            _pref.clear();
+                            pushAndRemoveUntil(LoginScreen());
+                          },
+                          visable:
+                          NetworkUtil.userModel.data[0].accessToken == null),
+                    ],
+                  ))
             ],
-          )
-        ],
-      ),
+          ),
+        )
+      ],
     );
   }
 
@@ -117,7 +125,7 @@ class _DrawerScreenState extends State<DrawerScreen> {
       Visibility(
         visible: visable ?? true,
         child: Padding(
-          padding: const EdgeInsets.all(8.0),
+          padding: const EdgeInsets.all(18.0),
           child: InkWell(
             onTap: onTap,
             child: Row(
@@ -125,14 +133,24 @@ class _DrawerScreenState extends State<DrawerScreen> {
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
                 Text(title,
-                    style: TextStyle(color: Colors.white, fontSize: 18)),
+                    style: TextStyle(
+                      fontFamily: 'DINNextLTW232',
+                      color: Color(0xff3a3a3a),
+                      fontSize: 15,
+                      fontWeight: FontWeight.w500,
+                      fontStyle: FontStyle.normal,
+                      letterSpacing: 0.36,
+
+                    )),
                 SizedBox(width: 10),
                 icon != null
-                    ? Icon(icon, color: Colors.white)
-                    : SvgPicture.asset(
-                        "assets/icon/homeAction.svg",
-                        height: 30,
-                      ),
+                    ? Icon(icon, color: Color(0xff3a3a3a),)
+                    : Image.asset("assets/images/calendar.png",
+                  height: 30,)
+                // SvgPicture.asset(
+                //         "assets/images/calendar.png",
+                //         height: 30,
+                //       ),
               ],
             ),
           ),

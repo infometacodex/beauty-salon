@@ -1,4 +1,4 @@
-#Thu Mar 24 13:55:43 EET 2022
+#Thu Mar 31 16:40:21 EET 2022
 base.1=/Users/mohamed/Desktop/MyData/alatheer company/my work/beauty salon/build/app/intermediates/dex/debug/mergeDexDebug/classes2.dex
 path.1=classes2.dex
 base.0=/Users/mohamed/Desktop/MyData/alatheer company/my work/beauty salon/build/app/intermediates/dex/debug/mergeDexDebug/classes.dex

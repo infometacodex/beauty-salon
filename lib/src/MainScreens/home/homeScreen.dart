@@ -1,6 +1,8 @@
+import 'package:beauty_salon/src/MainScreens/home/widget/HomeOfferCard.dart';
+import 'package:beauty_salon/src/MainWidgets/defaultAppbar.dart';
 import 'package:flutter/material.dart';
 import 'widget/homeSearchWidget.dart';
-import 'widget/homeVerticalCard.dart';
+import 'widget/HomeTopRatedCard.dart';
 
 class HomeScreen extends StatefulWidget {
   @override
@@ -75,12 +77,12 @@ class _HomeScreenState extends State<HomeScreen> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text("الأعلى تقييما",
+                  const Text("Top Rated",
                       style: TextStyle(
                         fontFamily: 'DINNextLTW232',
                         color: Color(0xff202020),
-                        fontSize: 20,
-                        fontWeight: FontWeight.w300,
+                        fontSize: 18,
+                        fontWeight: FontWeight.w700,
                         fontStyle: FontStyle.normal,
                         letterSpacing: 0.528,
 
@@ -90,16 +92,17 @@ class _HomeScreenState extends State<HomeScreen> {
                      onTap: (){
 
                      },
-                     child:const Text("مشاهدة الكل",
-                        style: TextStyle(
-                          fontFamily: 'DINNextLTW23',
-                          color: Color(0xff46095c),
-                          fontSize: 15,
-                          fontWeight: FontWeight.w500,
-                          fontStyle: FontStyle.normal,
-                          letterSpacing: 0.36,
-                        )
-                  ),
+                     child:const Text("view all",
+                       style: TextStyle(
+                         fontFamily: 'DINNextLTW232',
+                         color: Color(0xff46095c),
+                         fontSize: 15,
+                         fontWeight: FontWeight.w500,
+                         fontStyle: FontStyle.normal,
+                         letterSpacing: 0.36,
+
+                       )
+                   )
                    ),
               ],),
             ),
@@ -111,7 +114,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   shrinkWrap: true,
                   scrollDirection: Axis.horizontal,
                   itemCount: 5,
-                  itemBuilder: (c, index) => HomeVerticalCard()),
+                  itemBuilder: (c, index) => HomeTopRatedCard()),
             ),
             SizedBox(height: 10),
             Padding(
@@ -119,12 +122,12 @@ class _HomeScreenState extends State<HomeScreen> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text("الأعلى تقييما",
+                  const Text("Offers and discounts",
                       style: TextStyle(
                         fontFamily: 'DINNextLTW232',
                         color: Color(0xff202020),
-                        fontSize: 20,
-                        fontWeight: FontWeight.w300,
+                        fontSize: 18,
+                        fontWeight: FontWeight.w700,
                         fontStyle: FontStyle.normal,
                         letterSpacing: 0.528,
 
@@ -134,27 +137,28 @@ class _HomeScreenState extends State<HomeScreen> {
                     onTap: (){
 
                     },
-                    child:const Text("مشاهدة الكل",
+                    child:const Text("view all",
                         style: TextStyle(
-                          fontFamily: 'DINNextLTW23',
+                          fontFamily: 'DINNextLTW232',
                           color: Color(0xff46095c),
                           fontSize: 15,
                           fontWeight: FontWeight.w500,
                           fontStyle: FontStyle.normal,
                           letterSpacing: 0.36,
+
                         )
-                    ),
+                    )
                   ),
                 ],),
             ),
             Container(
-              height: 250,
+              height: 150,
               child: ListView.builder(
                   reverse: true,
                   shrinkWrap: true,
                   scrollDirection: Axis.horizontal,
                   itemCount: 5,
-                  itemBuilder: (c, index) => HomeVerticalCard()),
+                  itemBuilder: (c, index) => HomeOfferCard()),
             ),
             SizedBox(height: 40),
           ],

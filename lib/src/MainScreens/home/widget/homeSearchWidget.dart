@@ -1,9 +1,5 @@
-import 'package:beauty_salon/src/MainScreens/home/widget/search.dart';
-import 'package:beauty_salon/src/MainWidgets/customBtn.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-
-import 'filterBtn.dart';
 
 class HomeSearchWidget extends StatefulWidget {
   @override
@@ -47,7 +43,7 @@ class _HomeSearchWidgetState extends State<HomeSearchWidget> {
                 borderSide: BorderSide(color: Colors.white),
                 borderRadius: BorderRadius.circular(10.0),
               ),
-              hintText: "ابحث",
+              hintText: "Looking for a barber",
               hintStyle: TextStyle(color: Colors.grey),
               contentPadding: EdgeInsets.only(top: 0, right: 10),
             ),
@@ -57,18 +53,18 @@ class _HomeSearchWidgetState extends State<HomeSearchWidget> {
     );
   }
 
-  final List<Filter> filters = [
-    Filter(id: 0, title: "الأكثر مشاهدة"),
-    Filter(id: 1, title: "الاحدث"),
-    Filter(id: 2, title: "السعر من الأقل الى الاعلى"),
-    Filter(id: 3, title: "السعر من الاعلى الى الاقل"),
-    Filter(id: 4, title: "المساحة من الأقل الى الاعلى"),
-    Filter(id: 5, title: "المساحة من الاعلى الى الاقل"),
-  ];
-}
-
-class Filter {
-  int id;
-  String title;
-  Filter({this.id, this.title});
+//   final List<Filter> filters = [
+//     Filter(id: 0, title: "الأكثر مشاهدة"),
+//     Filter(id: 1, title: "الاحدث"),
+//     Filter(id: 2, title: "السعر من الأقل الى الاعلى"),
+//     Filter(id: 3, title: "السعر من الاعلى الى الاقل"),
+//     Filter(id: 4, title: "المساحة من الأقل الى الاعلى"),
+//     Filter(id: 5, title: "المساحة من الاعلى الى الاقل"),
+//   ];
+// }
+//
+// class Filter {
+//   int id;
+//   String title;
+//   Filter({this.id, this.title});
 }

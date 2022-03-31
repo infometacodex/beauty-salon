@@ -53,10 +53,10 @@ flutter:
   fonts:
     - family: DINNextLTW232
       fonts:
-        - asset: assets/fonts/DINNextLTW232Medium.ttf
+        - asset: assets/fonts/din-next-lt-w23-medium.ttf
     - family: DINNextLTW232Bold
       fonts:
-        - asset: assets/fonts/DINNextLTW232Bold.ttf
+        - asset: assets/fonts/din-next-lt-w23-bold.ttf
     - family: DINNextLTW232Regular
       fonts:
-        - asset: assets/fonts/DINNextLTW232Regular.ttf
+        - asset: assets/fonts/din-next-lt-w23-regular.ttf

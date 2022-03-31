@@ -352,7 +352,7 @@
 //                 height: 30,
 //                 width: 30,
 //                 child: Center(
-//                   child: Icon(Icons.favorite,
+//                   child: Icon(Icons.notifaction,
 //                       color: Theme.of(context).primaryColor),
 //                 ),
 //               )),
