@@ -30,8 +30,8 @@ class ForgetPassword extends StatelessWidget {
                     child: Padding(
                       padding: const EdgeInsets.all(8.0),
                       child: Container(
-                          height: 110,
-                          child: Image.asset("assets/images/mailIllustration.png")),
+                          height: 240,
+                          child: Image.asset("assets/images/mailIllustration.png",fit: BoxFit.fill,)),
                     ),
                   ),
                   SizedBox(height: isKeyboardShowing ? 160 : 40),
