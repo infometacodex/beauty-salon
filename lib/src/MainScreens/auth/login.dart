@@ -32,9 +32,9 @@ class LoginScreen extends StatelessWidget {
                   const Text("تسجيل الدخول",
                       textAlign: TextAlign.center,
                       style: TextStyle(
-                        fontFamily: 'DINNextLTW232Medium',
+                        fontFamily: 'DINNextLTW232',
                         color: Color(0xff202020),
-                        fontSize: 22,
+                        fontSize: 20,
                         fontWeight: FontWeight.w700,
                         fontStyle: FontStyle.normal,
                         letterSpacing: 0.528,
@@ -55,14 +55,26 @@ class LoginScreen extends StatelessWidget {
                   RegisterTextField(
                       hint: "البريد الالكترونى",
                       onChange: (v) {},
+                      textStyle: const TextStyle(
+                        fontFamily: 'DINNextLTW232',
+                        color: Color(0xff8a8a8a),
+                        fontSize: 15,
+                        fontWeight: FontWeight.w400,
+                        fontStyle: FontStyle.normal,
+                      ),
                       fillColor: Colors.white,
-                      textStyle: TextStyle(color: labColor),
                       prefixIcon: const Icon(Icons.mail,color: Color(0xff8a8a8a),),
                       type: TextInputType.emailAddress),
                   const SizedBox(height: 20),
                   RegisterSecureTextField(onChange: (v) {},
                       fillColor: Colors.white,
-                      textStyle: TextStyle(color: labColor),
+                      textStyle: const TextStyle(
+                        fontFamily: 'DINNextLTW232',
+                        color: Color(0xff8a8a8a),
+                        fontSize: 15,
+                        fontWeight: FontWeight.w400,
+                        fontStyle: FontStyle.normal,
+                      ),
                       label: "كلمة السر"),
                   const SizedBox(height: 20),
                   InkWell(
@@ -71,7 +83,7 @@ class LoginScreen extends StatelessWidget {
                       padding: EdgeInsets.only(left: 30,right: 30),
                       child:  Text("هل نسيت كلمة المرور ؟",
                           style: TextStyle(
-                            fontFamily: 'DINNextLTW23',
+                            fontFamily: 'DINNextLTW232',
                             color: Color(0xff46095c),
                             fontSize: 15,
                             fontWeight: FontWeight.w400,
@@ -105,7 +117,7 @@ class LoginScreen extends StatelessWidget {
                         child: const Center(
                           child:  Text("تسجيل الدخول",
                               style: TextStyle(
-                                fontFamily: 'DINNextLTW23Medium',
+                                fontFamily: 'DINNextLTW232',
                                 color: Color(0xffffffff),
                                 fontSize: 17,
                                 fontWeight: FontWeight.w500,
@@ -125,7 +137,7 @@ class LoginScreen extends StatelessWidget {
                         onTap: () => push(SignUpScreen()),
                         child: const Text("تسجيل حساب جديد",
                             style: TextStyle(
-                              fontFamily: 'DINNextLTW23',
+                              fontFamily: 'DINNextLTW232',
                               color: Color(0xff46095c),
                               fontSize: 15,
                               fontWeight: FontWeight.w500,
@@ -138,7 +150,7 @@ class LoginScreen extends StatelessWidget {
                       const SizedBox(width: 20),
                       const Text("لا يوجد عندك حساب ؟",
                           style: TextStyle(
-                            fontFamily: 'DINNextLTW23',
+                            fontFamily: 'DINNextLTW232',
                             color: Color(0xff3a3a3a),
                             fontSize: 15,
                             fontWeight: FontWeight.w400,

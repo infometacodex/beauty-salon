@@ -38,10 +38,10 @@ class _RegisterTextFieldState extends State<RegisterTextField> {
         child: Directionality(
           textDirection: TextDirection.rtl,
           child: TextFormField(
-            // style: widget.textStyle ??
-            // TextStyle(
-            //     color: Color.fromRGBO(229, 240, 245, 1)
-            // ),
+            style: widget.textStyle ??
+            TextStyle(
+                color: Color.fromRGBO(229, 240, 245, 1)
+            ),
             initialValue: widget.init,
             textAlign: TextAlign.right,
             keyboardType:

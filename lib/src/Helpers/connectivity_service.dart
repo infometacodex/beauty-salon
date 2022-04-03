@@ -11,7 +11,7 @@ class ConnectivityService {
   ConnectivityService() {
     // Subscribe to the connectivity Chanaged Steam
     Connectivity().onConnectivityChanged.listen((ConnectivityResult result) {
-      // Use Connectivity() here to gather more info if you need t
+      // Use Connectivity() here to gather Offers info if you need t
       //  DataConnectionChecker().onStatusChange.listen((event) { });
       connectionStatusController.add(_getStatusFromResult(result));
     });

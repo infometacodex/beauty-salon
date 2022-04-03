@@ -43,13 +43,13 @@ class _HomeScreenState extends State<HomeScreen> {
                     )
                 ),
               )),
-                Padding(
-                  padding: EdgeInsets.only(left: 20,right: 20,bottom: 25),
-                  child: Positioned.fill(
-                      child: Align(
-                        alignment: Alignment.bottomLeft,
-                        child: InkWell(
-                          onTap: (){Scaffold.of(context).openEndDrawer();},
+                Positioned.fill(
+                    child: Align(
+                      alignment: Alignment.bottomLeft,
+                      child: InkWell(
+                        onTap: (){Scaffold.of(context).openEndDrawer();},
+                        child: Padding(
+                          padding: EdgeInsets.only(left: 20,right: 20,bottom: 25),
                           child: Container(
                               width: 40,
                               height: 40,
@@ -59,9 +59,9 @@ class _HomeScreenState extends State<HomeScreen> {
                             ),
                           ),
                         ),
+                      ),
 
-                      )),
-                ),
+                    )),
               ],
             )
           ),

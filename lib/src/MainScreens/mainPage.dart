@@ -1,11 +1,11 @@
+import 'package:beauty_salon/src/MainScreens/ChatRoom/ChatRoomScreen.dart';
 import 'package:beauty_salon/src/MainWidgets/app_bottom_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'Home/homeScreen.dart';
-import 'Profile/profileScreen.dart';
+import 'Offers/OffersScreen.dart';
 import 'chance/chanceScreen.dart';
-import 'drawerWidget.dart';
-import 'more/moreScreen.dart';
+import 'DrawerScreen/drawerWidget.dart';
 import 'notifaction/notifactionScreen.dart';
 
 class MainPage extends StatefulWidget {
@@ -23,8 +23,8 @@ class _MainPageState extends State<MainPage>
     HomeScreen(),
     NotifactionScreen(),
     ChanceScreen(),
-    ProfileScreen(),
-    MoreScreen(),
+    ChatRoomScreen(),
+    OffersScreen(),
   ];
 
   void selectedpage() {

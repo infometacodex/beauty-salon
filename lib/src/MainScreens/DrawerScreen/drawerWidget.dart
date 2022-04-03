@@ -4,15 +4,12 @@ import 'package:beauty_salon/src/MainWidgets/networkImage.dart';
 import 'package:beauty_salon/src/MainWidgets/route.dart';
 import 'package:beauty_salon/src/Repository/networkUtlis.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'auth/login.dart';
-import 'chance/buildingChance.dart';
-import 'profile/internal/aboutUS.dart';
-import 'profile/internal/contactUs.dart';
-import 'profile/internal/editProfile.dart';
-import 'profile/internal/terms.dart';
+import '../auth/login.dart';
+import 'aboutUS.dart';
+import 'contactUs.dart';
+import 'edite Profile/editProfile.dart';
 
 class DrawerScreen extends StatefulWidget {
   @override

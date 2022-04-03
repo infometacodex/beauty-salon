@@ -15,7 +15,8 @@ class _NotifactionScreenState extends State<NotifactionScreen> {
     return Scaffold(
       appBar: PreferredSize(
           preferredSize: Size.fromHeight(105.0),
-          child: Stack(
+          child:
+        Stack(
             children: [
               Container(
                 child: Image.asset(
@@ -41,13 +42,13 @@ class _NotifactionScreenState extends State<NotifactionScreen> {
                         )
                     ),
                   )),
-              Padding(
-                padding: EdgeInsets.only(left: 20,right: 20,bottom: 25),
-                child: Positioned.fill(
-                    child: Align(
-                      alignment: Alignment.bottomLeft,
-                      child: InkWell(
-                        onTap: (){Scaffold.of(context).openEndDrawer();},
+              Positioned.fill(
+                  child: Align(
+                    alignment: Alignment.bottomLeft,
+                    child: InkWell(
+                      onTap: (){Scaffold.of(context).openEndDrawer();},
+                      child: Padding(
+                        padding: EdgeInsets.only(left: 20,right: 20,bottom: 25),
                         child: Container(
                           width: 40,
                           height: 40,
@@ -57,80 +58,79 @@ class _NotifactionScreenState extends State<NotifactionScreen> {
                           ),
                         ),
                       ),
+                    ),
 
-                    )),
-              ),
+                  )),
             ],
           )
       ),
       body: SafeArea(
-          child:Stack(
-              children:[
-                Padding(
-                    padding: const EdgeInsets.only(left: 8,right: 8,top: 8,bottom: 30),
-                    child:  ListView.builder(
-                        addAutomaticKeepAlives: true,
-                        itemCount: 10,
-                        itemBuilder: (c, index) => Padding(
-                            padding: const EdgeInsets.only(right: 15.0, left: 15, top: 10),
-                            child:  Container(
-                              // width: 151,
-                              // height: 207,
-                              decoration:  BoxDecoration(
-                                color: Color(0xffffffff),
-                                borderRadius: BorderRadius.circular(20),
-                                boxShadow: const[BoxShadow(
-                                  color: Color(0x0c060dd9),
-                                  offset: Offset(0,5),
-                                  blurRadius: 8,) ],),
-                              child:  Padding(
-                                padding: const EdgeInsets.all(8.0),
-                                child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.end,
+          child:Padding(
+              padding: const EdgeInsets.only(left: 8,right: 8,top: 8,bottom: 30),
+              child:  ListView.builder(
+                  addAutomaticKeepAlives: true,
+                  itemCount: 10,
+                  itemBuilder: (c, index) => Padding(
+                      padding: const EdgeInsets.only(right: 15.0, left: 15, top: 10),
+                      child:  Container(
+                        // width: 151,
+                        // height: 207,
+                        decoration:  BoxDecoration(
+                          color: Color(0xffffffff),
+                          borderRadius: BorderRadius.circular(20),
+                          boxShadow: const[BoxShadow(
+                            color: Color(0x0c060dd9),
+                            offset: Offset(0,5),
+                            blurRadius: 8,) ],),
+                        child:  Padding(
+                          padding: const EdgeInsets.all(8.0),
+                          child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.end,
+                              children: [
+                                Row(
+                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                     children: [
-                                      Row(
-                                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                          children: [
-                                            Text(
-                                              "${DateTime.now().day} / ${DateTime.now().month}/ ${DateTime.now().year}",
-                                              style: TextStyle(color: Colors.grey),
-                                            ),
-                                          ]),
-                                      Padding(
-                                        padding: const EdgeInsets.all(8.0),
-                                        child: Container(
-                                            width: MediaQuery.of(context).size.width - 60,
-                                            child: Text(
-                                              content,
-                                              textAlign: TextAlign.end,style: TextStyle(
-                                              fontFamily: 'DINNextLTW232',
-                                              color: Color(0xff3a3a3a),
-                                              fontSize: 15,
-                                              fontWeight: FontWeight.w400,
-                                              fontStyle: FontStyle.normal,
-                                              letterSpacing: 0.36,
-
-                                            )
-                                            )),
+                                      Text(
+                                        "${DateTime.now().day} / ${DateTime.now().month}/ ${DateTime.now().year}",
+                                        style: TextStyle(color: Colors.grey),
                                       ),
-                                      // Divider()
                                     ]),
-                              ),
-                            )
-                        ))
-                ),
-                Align(
-                  alignment: Alignment.bottomCenter,
-                  child:Container(
-                    height: 30,
-                    width: MediaQuery.of(context).size.width,
-                    decoration: BoxDecoration(
-                        image: DecorationImage(image: AssetImage("assets/images/white.png"),fit: BoxFit.fill)
-                    ),
-                  ),
-                ),//want to fixed widget when keyboard will appear
+                                 Padding(
+                                   padding: const EdgeInsets.all(8.0),
+                                   child: Text("عنوان الإشعار المرسل",
+                                      style: TextStyle(
+                                        fontFamily: 'DINNextLTW232',
+                                        color: Color(0xff46095c),
+                                        fontSize: 18,
+                                        fontWeight: FontWeight.w500,
+                                        fontStyle: FontStyle.normal,
+                                        letterSpacing: 0.432,
 
-              ]
+                                      )
+                                ),
+                                 ),
+                                Padding(
+                                  padding: const EdgeInsets.all(8.0),
+                                  child: Container(
+                                      width: MediaQuery.of(context).size.width - 60,
+                                      child: Text(
+                                        content,
+                                        textAlign: TextAlign.end,style: TextStyle(
+                                        fontFamily: 'DINNextLTW232',
+                                        color: Color(0xff3a3a3a),
+                                        fontSize: 15,
+                                        fontWeight: FontWeight.w400,
+                                        fontStyle: FontStyle.normal,
+                                        letterSpacing: 0.36,
+
+                                      )
+                                      )),
+                                ),
+                                // Divider()
+                              ]),
+                        ),
+                      )
+                  ))
           )
       )
     );

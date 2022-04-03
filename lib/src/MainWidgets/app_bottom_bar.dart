@@ -46,10 +46,10 @@ class _AppBottomBarState extends State<AppBottomBar> {
           currentIndex: widget.inx,
           elevation: 100,
           onTap: (index) {
-            if (index == 4) {
-              Scaffold.of(context).openEndDrawer();
-              return;
-            }
+            // if (index == 4) {
+            //   Scaffold.of(context).openEndDrawer();
+            //   return;
+            // }
             setState(() => widget.inx = index);
             widget.onTap(index);
           },
