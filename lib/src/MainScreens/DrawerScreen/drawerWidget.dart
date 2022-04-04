@@ -10,6 +10,7 @@ import '../auth/login.dart';
 import 'aboutUS.dart';
 import 'contactUs.dart';
 import 'edite Profile/editProfile.dart';
+import 'my orders screens/MyOrdersScreens.dart';
 
 class DrawerScreen extends StatefulWidget {
   @override
@@ -90,10 +91,7 @@ class _DrawerScreenState extends State<DrawerScreen> {
                       //     "الصفحة الشخصية", Icons.person, () => push(EditProfile()),
                       //     visable:
                       //     NetworkUtil.userModel.data[0].accessToken != null),
-                      drawerItem("الطلبات", Icons.article_outlined, () {
-                        // Navigator.pop(context);
-                        // SearchBottomSheet().show(context: context);
-                      }),
+                      drawerItem("الطلبات", Icons.article_outlined, () {push(MyOrdersScreens());}),
                       drawerItem("الحجوزات", null, ()=>null),
                       drawerItem("اتصل بنا", Icons.question_answer,
                               () => push(ContactUs())),

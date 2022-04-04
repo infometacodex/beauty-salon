@@ -1,4 +1,0 @@
-io/flutter/plugins/GeneratedPluginRegistrant.java
- io.flutter.plugins.GeneratedPluginRegistrant
-com/example/beauty_salon/BuildConfig.java
- com.example.beauty_salon.BuildConfig

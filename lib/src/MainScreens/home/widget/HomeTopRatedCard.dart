@@ -1,4 +1,6 @@
 
+import 'package:beauty_salon/src/MainScreens/Single%20Salon%20Screens/SingleSalonScreen.dart';
+import 'package:beauty_salon/src/MainWidgets/route.dart';
 import 'package:flutter/material.dart';
 
 
@@ -8,7 +10,7 @@ class HomeTopRatedCard extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.all(8.0),
       child: InkWell(
-        // onTap: ()=>push(ProductDetails()),
+        onTap: ()=>push( SingleSalonScreen()),
         child: Container(
             width: 270,
            decoration:  BoxDecoration(

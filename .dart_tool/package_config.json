@@ -104,6 +104,12 @@
       "languageVersion": "2.12"
     },
     {
+      "name": "dotted_border",
+      "rootUri": "file:///Users/mohamed/Developer/flutter/.pub-cache/hosted/pub.dartlang.org/dotted_border-2.0.0+2",
+      "packageUri": "lib/",
+      "languageVersion": "2.12"
+    },
+    {
       "name": "ffi",
       "rootUri": "file:///Users/mohamed/Developer/flutter/.pub-cache/hosted/pub.dartlang.org/ffi-1.1.2",
       "packageUri": "lib/",
@@ -446,6 +452,12 @@
       "languageVersion": "2.12"
     },
     {
+      "name": "smooth_star_rating",
+      "rootUri": "file:///Users/mohamed/Developer/flutter/.pub-cache/hosted/pub.dartlang.org/smooth_star_rating-1.1.1",
+      "packageUri": "lib/",
+      "languageVersion": "2.7"
+    },
+    {
       "name": "source_span",
       "rootUri": "file:///Users/mohamed/Developer/flutter/.pub-cache/hosted/pub.dartlang.org/source_span-1.8.2",
       "packageUri": "lib/",
@@ -560,7 +572,7 @@
       "languageVersion": "2.10"
     }
   ],
-  "generated": "2022-03-31T14:39:30.499798Z",
+  "generated": "2022-04-04T13:04:58.959910Z",
   "generator": "pub",
   "generatorVersion": "2.15.1"
 }
