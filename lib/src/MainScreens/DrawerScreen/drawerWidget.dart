@@ -10,6 +10,7 @@ import '../auth/login.dart';
 import 'aboutUS.dart';
 import 'contactUs.dart';
 import 'edite Profile/editProfile.dart';
+import 'my Reservations screens/MyReservationsScreens.dart';
 import 'my orders screens/MyOrdersScreens.dart';
 
 class DrawerScreen extends StatefulWidget {
@@ -92,7 +93,7 @@ class _DrawerScreenState extends State<DrawerScreen> {
                       //     visable:
                       //     NetworkUtil.userModel.data[0].accessToken != null),
                       drawerItem("الطلبات", Icons.article_outlined, () {push(MyOrdersScreens());}),
-                      drawerItem("الحجوزات", null, ()=>null),
+                      drawerItem("الحجوزات", null, ()=>push(MyReservationsScreens())),
                       drawerItem("اتصل بنا", Icons.question_answer,
                               () => push(ContactUs())),
                       drawerItem("من نحن", FontAwesomeIcons.question,
