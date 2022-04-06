@@ -1,5 +1,4 @@
 import 'package:beauty_salon/src/MainScreens/home/widget/HomeOfferCard.dart';
-import 'package:beauty_salon/src/MainWidgets/defaultAppbar.dart';
 import 'package:flutter/material.dart';
 import 'widget/homeSearchWidget.dart';
 import 'widget/HomeTopRatedCard.dart';

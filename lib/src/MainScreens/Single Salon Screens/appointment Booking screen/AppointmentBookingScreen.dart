@@ -1,0 +1,300 @@
+import 'package:beauty_salon/src/MainScreens/DrawerScreen/my%20Reservations%20screens/MyReservationsScreens.dart';
+import 'package:beauty_salon/src/MainWidgets/register_text_field.dart';
+import 'package:beauty_salon/src/MainWidgets/route.dart';
+import 'package:beauty_salon/src/MainWidgets/simple_text_field.dart';
+import 'package:beauty_salon/src/Repository/networkUtlis.dart';
+import 'package:flutter/material.dart';
+
+class AppointmentBookingScreen extends StatefulWidget {
+  const AppointmentBookingScreen({Key key}) : super(key: key);
+
+  @override
+  _AppointmentBookingScreenState createState() => _AppointmentBookingScreenState();
+}
+
+class _AppointmentBookingScreenState extends State<AppointmentBookingScreen> {
+  TimeOfDay selectedTime = TimeOfDay.now();
+  DateTime selectedDate = DateTime.now();
+
+  var selectedTimeVall = "موعد الزيارة";
+  var selectedDateVall = "تاريخ الزيارة";
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: PreferredSize(
+          preferredSize: const Size.fromHeight(105.0),
+          child: Stack(
+            children: [
+              Container(
+                child: Image.asset(
+                  "assets/images/Rectangle 3703.png",
+                  fit: BoxFit.fill,
+                ),
+              ),
+              const Positioned.fill(
+                  child: Padding(
+                    padding: EdgeInsets.only(left: 20, right: 20, bottom: 30),
+                    child: Align(
+                        alignment: Alignment.bottomCenter,
+                        child: Text(
+                          "حجز موعد",
+                          style: TextStyle(
+                            fontFamily: 'DINNextLTW232',
+                            color: Color(0xffffffff),
+                            fontSize: 20,
+                            fontWeight: FontWeight.w500,
+                            fontStyle: FontStyle.normal,
+                            letterSpacing: 0.528,
+                          ),
+                          textAlign: TextAlign.center,
+                        )),
+                  )),
+              Positioned.fill(
+                  child: Align(
+                    alignment: Alignment.bottomLeft,
+                    child: InkWell(
+                      onTap: () {
+                        pop();
+                      },
+                      child: Padding(
+                        padding: const EdgeInsets.only(
+                            left: 20, right: 20, bottom: 25),
+                        child: SizedBox(
+                          width: 40,
+                          height: 40,
+                          child: Image.asset(
+                            "assets/images/Group 703.png",
+                            fit: BoxFit.fill,
+                          ),
+                        ),
+                      ),
+                    ),
+                  )),
+            ],
+          )),
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            const SizedBox(height: 20,),
+            const SimpleTextField(
+              fillColor: Colors.white,
+              hint: "اسم الحلاق",
+              type: TextInputType.text,
+              textStyle: TextStyle(
+                fontFamily: 'DINNextLTW232',
+                color: Color(0xff8a8a8a),
+                fontSize: 15,
+                fontWeight: FontWeight.w400,
+                fontStyle: FontStyle.normal,
+              ),
+              // onChange: (v) => editProfile.editName = v,
+            ),
+             Padding(
+               padding: const EdgeInsets.only(left: 30,right: 30,top: 15,bottom: 15),
+               child: Container(
+                  height: 44,
+                  decoration:  BoxDecoration(
+                      color: Color(0xffffffff),
+                      borderRadius: BorderRadius.circular(10),
+                    border: Border.all(color: Color(0xff707070),width: 1)
+                  ),
+                 child: Padding(
+                   padding: const EdgeInsets.only(left: 8,right: 8),
+                   child: InkWell(
+                     onTap: (){
+                       _selectTime(context);
+                     },
+                     child: Row(
+                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                       children: [
+                          Text(selectedTimeVall,
+                             style: TextStyle(
+                               fontFamily: 'DINNextLTW232',
+                               color: Color(0xff8a8a8a),
+                               fontSize: 17,
+                               fontWeight: FontWeight.w400,
+                               fontStyle: FontStyle.normal,
+                             )
+                         ),
+                         Icon(Icons.access_time,color:Color(0xff707070) ,)
+                       ],
+                     ),
+                   ),
+                 ),
+            ),
+             ),
+            Padding(
+              padding: const EdgeInsets.only(left: 30,right: 30,bottom: 15),
+              child: Container(
+                height: 44,
+                decoration:  BoxDecoration(
+                    color: const Color(0xffffffff),
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(color: const Color(0xff707070),width: 1)
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.only(left: 8,right: 8),
+                  child: InkWell(
+                    onTap: (){
+                      _selectDate(context);
+                    },
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(selectedDateVall,
+                            style:const TextStyle(
+                              fontFamily: 'DINNextLTW232',
+                              color: Color(0xff8a8a8a),
+                              fontSize: 17,
+                              fontWeight: FontWeight.w400,
+                              fontStyle: FontStyle.normal,
+                            )
+                        ),
+                        const Icon(Icons.date_range,color:Color(0xff707070) ,)
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            const SimpleTextField(
+              fillColor: Colors.white,
+              hint: "رقم الجوال",
+              type: TextInputType.number,
+              textStyle: TextStyle(
+                fontFamily: 'DINNextLTW232',
+                color: Color(0xff8a8a8a),
+                fontSize: 15,
+                fontWeight: FontWeight.w400,
+                fontStyle: FontStyle.normal,
+              ),
+              // onChange: (v) => editProfile.editName = v,
+            ),
+            Padding(
+              padding: const EdgeInsets.only(top: 15,left: 30,right: 30),
+              child: Container(
+                height: 44,
+                decoration:  BoxDecoration(
+                    border: Border.all(color: Colors.black45),
+                    color: Color(0xffffffff),
+                    borderRadius: BorderRadius.circular(10)
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.only(left: 20,right: 20),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children:const [
+                      Text("عدد الأشخاص",
+                          style: TextStyle(
+                            fontFamily: 'DINNextLTW232',
+                            color: Color(0xff8a8a8a),
+                            fontSize: 17,
+                            fontWeight: FontWeight.w400,
+                            fontStyle: FontStyle.normal,
+                          )
+                      ),
+                      Icon(Icons.arrow_drop_down_sharp),
+
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.only(top: 15,left: 30,right: 30),
+              child: Container(
+                height: 44,
+                decoration:  BoxDecoration(
+                    border: Border.all(color: Colors.black45),
+                    color: Color(0xffffffff),
+                    borderRadius: BorderRadius.circular(10)
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.only(left: 20,right: 20),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children:const [
+                      Text("الخدمة",
+                          style: TextStyle(
+                            fontFamily: 'DINNextLTW232',
+                            color: Color(0xff8a8a8a),
+                            fontSize: 17,
+                            fontWeight: FontWeight.w400,
+                            fontStyle: FontStyle.normal,
+                          )
+                      ),
+                      Icon(Icons.arrow_drop_down_sharp),
+
+                    ],
+                  ),
+                ),
+              ),
+            ),
+             Padding(
+               padding: const EdgeInsets.only(left: 30,right: 30,top: 60),
+               child: InkWell(
+                 onTap: (){
+                   push(MyReservationsScreens());
+                 },
+                 child: Container(
+                    height: 44,
+                    decoration:  BoxDecoration(
+                        borderRadius: BorderRadius.circular(10),
+                        gradient:const LinearGradient(
+                          colors: [
+                            Color(0xffd6246a),
+                            Color(0xff46095c) ],
+                          stops: [0, 1],
+                          begin: Alignment(-1.00, -0.09),
+                          end: Alignment(1.00, 0.09),
+                        )
+                    ),
+                   child:const Center(
+                     child:  Text("إرسال الحجز",
+                         style: TextStyle(
+                           fontFamily: 'DINNextLTW232',
+                           color: Color(0xffffffff),
+                           fontSize: 17,
+                           fontWeight: FontWeight.w500,
+                           fontStyle: FontStyle.normal,
+                         )
+                     ),
+                   ),
+            ),
+               ),
+             )
+          ],
+        ),
+      ),
+    );
+  }
+  Future<void> _selectTime(BuildContext context) async {
+    final TimeOfDay picked_s = await showTimePicker(
+        context: context,
+        initialTime: selectedTime, builder: (BuildContext context, Widget child) {
+      return MediaQuery(
+        data: MediaQuery.of(context).copyWith(alwaysUse24HourFormat: false),
+        child: child,
+      );});
+
+    if (picked_s != null && picked_s != selectedTime )
+      setState(() {
+        selectedTime = picked_s;
+        selectedTimeVall =  "${selectedTime.hour}:${selectedTime.minute} ${selectedTime.period.name}";
+      });
+  }
+  _selectDate(BuildContext context) async {
+    final DateTime selected = await showDatePicker(
+      context: context,
+      initialDate: selectedDate,
+      firstDate: DateTime(selectedDate.year,selectedDate.month,selectedDate.day),
+      lastDate: DateTime(2099),
+    );
+    if (selected != null && selected != selectedDate)
+      setState(() {
+        selectedDate = selected;
+        selectedDateVall = "${selectedDate.day}/${selectedDate.month}/${selectedDate.year}";
+
+      });
+  }
+}

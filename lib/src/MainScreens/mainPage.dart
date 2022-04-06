@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'Home/homeScreen.dart';
 import 'Offers/OffersScreen.dart';
-import 'chance/chanceScreen.dart';
+import 'Single Salon Screens/Create  new order Screen/CreateNewOrderScreen.dart';
 import 'DrawerScreen/drawerWidget.dart';
 import 'notifaction/notifactionScreen.dart';
 
@@ -22,7 +22,7 @@ class _MainPageState extends State<MainPage>
   List<Widget> widgets = [
     HomeScreen(),
     NotifactionScreen(),
-    ChanceScreen(),
+    CreateNewOrderScreen(fromMain: true,),
     ChatRoomScreen(),
     OffersScreen(),
   ];

@@ -2,6 +2,9 @@ import 'package:beauty_salon/src/MainWidgets/route.dart';
 import 'package:flutter/material.dart';
 import 'package:smooth_star_rating/smooth_star_rating.dart';
 
+import 'Create  new order Screen/CreateNewOrderScreen.dart';
+import 'appointment Booking screen/AppointmentBookingScreen.dart';
+
 class SingleSalonScreen extends StatefulWidget {
   const SingleSalonScreen({Key key}) : super(key: key);
 
@@ -31,7 +34,7 @@ class _SingleSalonScreenState extends State<SingleSalonScreen> {
                   child: Align(
                       alignment: Alignment.bottomCenter,
                       child: Text(
-                        "نسيت كلمة المرور",
+                        "صالون السعادة",
                         style: TextStyle(
                           fontFamily: 'DINNextLTW232',
                           color: Color(0xffffffff),
@@ -270,43 +273,193 @@ class _SingleSalonScreenState extends State<SingleSalonScreen> {
                       letterSpacing: 0.528,
                     )),
               ),
-              MediaQuery.removePadding(
-                context: context,
-                removeTop: true,
-                child: GridView.builder(
-                    shrinkWrap: true,
-                    primary: false,
-                    physics: const NeverScrollableScrollPhysics(),
-                    padding: const EdgeInsets.all(20),
-                    gridDelegate:
-                        const SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: 3,
-                    ),
-                    itemCount: 6,
-                    itemBuilder: (BuildContext context, int index) {
-                      return  Padding(
-                        padding: const EdgeInsets.all(8.0),
+              Padding(
+                padding: const   EdgeInsets.only(left: 20, right: 20),
+                child: GridView(
+                  shrinkWrap: true,
+                  primary: false,
+                  physics: const NeverScrollableScrollPhysics(),
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 3,
+                    mainAxisExtent: 150.0,
+                  ),
+                  children: List<Widget>.generate(6, (int i) {
+                    return Builder(builder: (BuildContext context) {
+                      // Text('$i'),
+                      return Padding(
+                        padding: const EdgeInsets.all(4.0),
                         child: Container(
-                            width: 104,
-                            height: 400,
-                            decoration: new BoxDecoration(
-                              color: Color(0xffffffff),
-                              borderRadius: BorderRadius.circular(10),
-                              boxShadow: [BoxShadow(
+                          decoration: BoxDecoration(
+                            color: const Color(0xffffffff),
+                            borderRadius: BorderRadius.circular(10),
+                            boxShadow: const [
+                              BoxShadow(
                                   color: Color(0x14000000),
-                                  offset: Offset(0,3),
+                                  offset: Offset(0, 3),
                                   blurRadius: 6,
-                                  spreadRadius: 0
+                                  spreadRadius: 0)
+                            ],
+                          ),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              SizedBox(
+                                height: 60,
+                                child: Image.asset("assets/images/grooming.png"),
+                              ),
+                              const SizedBox(height: 7,),
+                              const Text("قص شعر",
+                                  style: TextStyle(
+                                    fontFamily: 'DINNextLTW232',
+                                    color: Color(0xff3a3a3a),
+                                    fontSize: 15,
+                                    fontWeight: FontWeight.w400,
+                                    fontStyle: FontStyle.normal,
+                                    letterSpacing: 0.36,
+                                  )
+                              ),
+                              const SizedBox(height: 7,),
+                              const Text("‏15 ريال",
+                                  style: TextStyle(
+                                    fontFamily: 'DINNextLTW23',
+                                    color: Color(0xffd6246a),
+                                    fontSize: 15,
+                                    fontWeight: FontWeight.w500,
+                                    fontStyle: FontStyle.normal,
+                                    letterSpacing: 0.36,
 
-                              ) ],
-
-                            )
+                                  )
+                              )
+                            ],
+                          )
                         ),
                       );
-                    }),
+                    });
+                  }),
+                ),
               ),
-
-
+              const Divider(
+                color: Color(0xffe9e8e8),
+                height: 1,
+              ),
+              const Padding(
+                padding:
+                EdgeInsets.only(left: 30, right: 30, top: 20, bottom: 20),
+                child: Text("معرض الصور",
+                    style: TextStyle(
+                      fontFamily: 'DINNextLTW232',
+                      color: Color(0xff202020),
+                      fontSize: 20,
+                      fontWeight: FontWeight.w700,
+                      fontStyle: FontStyle.normal,
+                      letterSpacing: 0.528,
+                    )),
+              ),
+              Padding(
+                padding: const EdgeInsets.only(left: 20, right: 20),
+                child: GridView(
+                  shrinkWrap: true,
+                  primary: false,
+                  physics: const NeverScrollableScrollPhysics(),
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 3,
+                    mainAxisExtent: 150.0,
+                  ),
+                  children: List<Widget>.generate(6, (int i) {
+                    return Builder(builder: (BuildContext context) {
+                      // Text('$i'),
+                      return Padding(
+                        padding: const EdgeInsets.all(4.0),
+                        child: Container(
+                            decoration: BoxDecoration(
+                              color: const Color(0xffffffff),
+                              borderRadius: BorderRadius.circular(10),
+                              boxShadow: const [
+                                BoxShadow(
+                                    color: Color(0x14000000),
+                                    offset: Offset(0, 3),
+                                    blurRadius: 6,
+                                    spreadRadius: 0)
+                              ],
+                            ),
+                            child: Image.asset("assets/images/1.png",fit: BoxFit.fill,),
+                        ),
+                      );
+                    });
+                  }),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.only(top: 35,bottom: 30,left: 20,right: 20),
+                child: InkWell(
+                  onTap: (){
+                    push(CreateNewOrderScreen(fromMain: false,));
+                  },
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                    Container(
+                      width: 165,
+                      height: 38,
+                      decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(10),
+                          gradient: const LinearGradient(
+                            colors: [
+                              Color(0xffd6246a),
+                              Color(0xff46095c)
+                            ],
+                            stops: [0, 1],
+                            begin: Alignment(-0.99, -0.10),
+                            end: Alignment(0.99, 0.10),
+                            // angle: 96,
+                            // scale: undefined,
+                          )),
+                      child: const Center(
+                        child: Text("طلب زيارة للمنزل",
+                            style: TextStyle(
+                              fontFamily: 'DINNextLTW232',
+                              color: Color(0xffffffff),
+                              fontSize: 13,
+                              fontWeight: FontWeight.w500,
+                              fontStyle: FontStyle.normal,
+                            )),
+                      ),
+                    ),
+                    InkWell(
+                      onTap: (){
+                        push(AppointmentBookingScreen());
+                      },
+                      child: Container(
+                        width: 165,
+                        height: 38,
+                        decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(10),
+                            gradient: const LinearGradient(
+                              colors: [
+                                Color(0xffd6246a),
+                                Color(0xff46095c)
+                              ],
+                              stops: [0, 1],
+                              begin: Alignment(-0.99, -0.10),
+                              end: Alignment(0.99, 0.10),
+                              // angle: 96,
+                              // scale: undefined,
+                            )),
+                        child: const Center(
+                          child: Text("حجز موعد بالمحل",
+                              style: TextStyle(
+                                fontFamily: 'DINNextLTW232',
+                                color: Color(0xffffffff),
+                                fontSize: 13,
+                                fontWeight: FontWeight.w500,
+                                fontStyle: FontStyle.normal,
+                              )),
+                        ),
+                      ),
+                    )
+                  ],),
+                ),
+              )
             ],
           ),
         ]));
