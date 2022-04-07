@@ -1,5 +1,6 @@
 import 'package:beauty_salon/src/MainScreens/DrawerScreen/my%20Reservations%20screens/widget/MyReservationCard.dart';
 import 'package:beauty_salon/src/MainWidgets/route.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 
@@ -24,14 +25,13 @@ class _MyReservationsScreensState extends State<MyReservationsScreens> {
                   fit: BoxFit.fill,
                 ),
               ),
-              const Positioned.fill(
+               Positioned.fill(
                   child: Padding(
-                    padding: EdgeInsets.only(left: 20, right: 20, bottom: 30),
+                    padding:const EdgeInsets.only(left: 20, right: 20, bottom: 30),
                     child: Align(
                         alignment: Alignment.bottomCenter,
-                        child: Text(
-                          "الحجوزات",
-                          style: TextStyle(
+                        child: Text(tr("Reservations"),
+                          style:const TextStyle(
                             fontFamily: 'DINNextLTW232',
                             color: Color(0xffffffff),
                             fontSize: 20,
@@ -80,9 +80,9 @@ class _MyReservationsScreensState extends State<MyReservationsScreens> {
                  padding: const EdgeInsets.only(left: 20,right: 20),
                  child: Row(
                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                   children:const [
-                     Text("الحالة",
-                         style: TextStyle(
+                   children: [
+                     Text(tr("status"),
+                         style:const TextStyle(
                            fontFamily: 'DINNextLTW232',
                            color: Color(0xff8a8a8a),
                            fontSize: 17,
@@ -90,7 +90,7 @@ class _MyReservationsScreensState extends State<MyReservationsScreens> {
                            fontStyle: FontStyle.normal,
                          )
                      ),
-                     Icon(Icons.arrow_drop_down_sharp),
+                     const Icon(Icons.arrow_drop_down_sharp),
 
                    ],
                  ),

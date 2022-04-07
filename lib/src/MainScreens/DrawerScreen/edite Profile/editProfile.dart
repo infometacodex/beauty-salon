@@ -7,6 +7,7 @@ import 'package:beauty_salon/src/MainWidgets/register_text_field.dart';
 import 'package:beauty_salon/src/MainWidgets/route.dart';
 import 'package:beauty_salon/src/Repository/networkUtlis.dart';
 import 'package:beauty_salon/src/provider/auth/authProvider.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'editPassword.dart';
@@ -53,13 +54,13 @@ class _EditProfileState extends State<EditProfile>
                     fit: BoxFit.fill,
                   ),
                 ),
-                const Positioned.fill(
+                 Positioned.fill(
                     child: Padding(
-                      padding:  EdgeInsets.only(left: 20,right: 20,bottom: 30),
+                      padding: const EdgeInsets.only(left: 20,right: 20,bottom: 30),
                       child: Align(
                           alignment: Alignment.bottomCenter,
-                          child:  Text("الملف الشخصي",
-                            style: TextStyle(
+                          child:  Text(tr("Profile personly"),
+                            style:const TextStyle(
                               fontFamily: 'DINNextLTW232',
                               color: Color(0xffffffff),
                               fontSize: 20,
@@ -157,7 +158,7 @@ class _EditProfileState extends State<EditProfile>
                   RegisterTextField(
                     init: "${NetworkUtil.userModel.data[0].fullName}",
                     prefixIcon:const Icon(Icons.person,color: Color(0xff8a8a8a),),
-                    hint: "اسم المستخدم",
+                    hint: tr("User Name"),
                     type: TextInputType.text,
                     textStyle: const TextStyle(
                       fontFamily: 'DINNextLTW232',
@@ -176,7 +177,7 @@ class _EditProfileState extends State<EditProfile>
                   //   onChange: (v) => editProfile.editEmail = v,
                   // ),
                   RegisterTextField(
-                    hint: 'رقم الجوال',
+                    hint: tr("phone number"),
                     init: "${NetworkUtil.userModel.data[0].phone}",
                     onChange: (v) => editProfile.newPhone = v,
                     textStyle: const TextStyle(
@@ -215,9 +216,9 @@ class _EditProfileState extends State<EditProfile>
                                 // scale: undefined,
                               )
                           ),
-                         child: const Center(
-                           child:  Text("تعديل بيانات المستخدم",
-                               style: TextStyle(
+                         child:  Center(
+                           child:  Text(tr("Edit user Profile"),
+                               style:const TextStyle(
                                  fontFamily: 'DINNextLTW232',
                                  color: Color(0xffffffff),
                                  fontSize: 15,

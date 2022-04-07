@@ -88,18 +88,18 @@ class _DrawerScreenState extends State<DrawerScreen> {
                     shrinkWrap: true,
                     children: [
                       drawerItem(
-                          "الصفحة الشخصي", Icons.person, () => push(EditProfile()),
+                          tr("personal page"), Icons.person, () => push(EditProfile()),
                           visable:
                           NetworkUtil.userModel.data[0].accessToken == null),
                       // drawerItem(
                       //     "الصفحة الشخصية", Icons.person, () => push(EditProfile()),
                       //     visable:
                       //     NetworkUtil.userModel.data[0].accessToken != null),
-                      drawerItem("الطلبات", Icons.article_outlined, () {push(MyOrdersScreens());}),
-                      drawerItem("الحجوزات", null, ()=>push(MyReservationsScreens())),
-                      drawerItem("اتصل بنا", Icons.question_answer,
+                      drawerItem(tr("Orders"), Icons.article_outlined, () {push(MyOrdersScreens());}),
+                      drawerItem(tr("Reservations"), null, ()=>push(MyReservationsScreens())),
+                      drawerItem(tr("contact us"), Icons.question_answer,
                               () => push(ContactUs())),
-                      drawerItem("من نحن", FontAwesomeIcons.question,
+                      drawerItem(tr("who are we"), FontAwesomeIcons.question,
                               () => push(AboutUs())),
                       drawerItem(
                           tr("change the language"), Icons.language, () {
@@ -118,7 +118,7 @@ class _DrawerScreenState extends State<DrawerScreen> {
 
                         }
                       }),
-                      drawerItem("تسجيل الخروج", FontAwesomeIcons.signInAlt,
+                      drawerItem(tr("sign out"), FontAwesomeIcons.signInAlt,
                               () async {
                             SharedPreferences _pref =
                             await SharedPreferences.getInstance();

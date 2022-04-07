@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
@@ -34,8 +35,8 @@ class _selectkuafirTypeScreenState extends State<selectkuafirTypeScreen> {
                     child: Image.asset("assets/images/logo.png")),
               ),
             const SizedBox(height: 50),
-            const Text("أهلا بك ، عن ماذا تبحث ؟",
-                style: TextStyle(
+             Text(tr("Welcome, what are you looking for?"),
+                style:const TextStyle(
                   fontFamily: 'DINNextLTW232',
                   color: Color(0xff202020),
                   fontSize: 18,
@@ -81,8 +82,8 @@ class _selectkuafirTypeScreenState extends State<selectkuafirTypeScreen> {
                                       child: Image.asset("assets/images/scissors-icon.png")),
                                 ),
                                 const SizedBox(height: 10),
-                                const  Text("محلات حلاقة",
-                                    style: TextStyle(
+                                  Text(tr("barber shops"),
+                                    style:const TextStyle(
                                       fontFamily: 'DINNextLTW232',
                                       color: Color(0xff3a3a3a),
                                       fontSize: 18,
@@ -123,8 +124,8 @@ class _selectkuafirTypeScreenState extends State<selectkuafirTypeScreen> {
                                  child: Image.asset("assets/images/hair-dryer-icon.png")),
                            ),
                            const SizedBox(height: 10),
-                           const  Text("مشاغل نسائية",
-                               style: TextStyle(
+                             Text(tr("Women's Work"),
+                               style:const TextStyle(
                                  fontFamily: 'DINNextLTW232',
                                  color: Color(0xff3a3a3a),
                                  fontSize: 18,

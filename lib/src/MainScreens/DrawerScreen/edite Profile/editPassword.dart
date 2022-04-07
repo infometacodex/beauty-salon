@@ -1,6 +1,7 @@
 import 'package:beauty_salon/src/MainWidgets/customBtn.dart';
 import 'package:beauty_salon/src/MainWidgets/register_secure_text_field.dart';
 import 'package:beauty_salon/src/provider/auth/authProvider.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -26,7 +27,7 @@ class _EditPasswordState extends State<EditPassword> {
               physics: ScrollPhysics(),
               children: <Widget>[
                 RegisterSecureTextField(
-                  label: "كلمة المرور",
+                  label: tr("password"),
                   textStyle: const TextStyle(
                     fontFamily: 'DINNextLTW232',
                     color: Color(0xff8a8a8a),
@@ -38,7 +39,7 @@ class _EditPasswordState extends State<EditPassword> {
                 ),
                 const SizedBox(height: 20),
                 RegisterSecureTextField(
-                  label: 'كلمة المرور الجديده',
+                  label: tr("new password"),
                   textStyle:const TextStyle(
                     fontFamily: 'DINNextLTW232',
                     color: Color(0xff8a8a8a),
@@ -50,7 +51,7 @@ class _EditPasswordState extends State<EditPassword> {
                 ),
                 const SizedBox(height: 20),
                 RegisterSecureTextField(
-                  label: 'تاكيد كلمة المرور الجديده',
+                  label: tr("Confirm the new password"),
                     textStyle:const TextStyle(
                   fontFamily: 'DINNextLTW232',
                   color: Color(0xff8a8a8a),
@@ -88,9 +89,9 @@ class _EditPasswordState extends State<EditPassword> {
                             // scale: undefined,
                           )
                       ),
-                      child:const Center(
-                        child:  Text("حفظ كلمة المرور الجديدة",
-                            style: TextStyle(
+                      child: Center(
+                        child:  Text(tr("Save new password"),
+                            style:const TextStyle(
                               fontFamily: 'DINNextLTW232',
                               color: Color(0xffffffff),
                               fontSize: 15,

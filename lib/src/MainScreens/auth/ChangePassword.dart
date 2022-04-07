@@ -1,4 +1,5 @@
 import 'package:beauty_salon/src/MainWidgets/register_secure_text_field.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:beauty_salon/src/MainWidgets/customMove.dart';
 import 'package:beauty_salon/src/MainWidgets/custom_alert.dart';
@@ -21,13 +22,13 @@ class ChangePassword extends StatelessWidget {
                   fit: BoxFit.fill,
                 ),
               ),
-              const Positioned.fill(
+               Positioned.fill(
                   child: Padding(
-                    padding:  EdgeInsets.only(left: 20,right: 20,bottom: 30),
+                    padding:const  EdgeInsets.only(left: 20,right: 20,bottom: 30),
                     child: Align(
                         alignment: Alignment.bottomCenter,
-                        child:  Text("نسيت كلمة المرور",
-                          style: TextStyle(
+                        child:  Text(tr("Forgot your passwordd"),
+                          style:const TextStyle(
                             fontFamily: 'DINNextLTW232',
                             color: Color(0xffffffff),
                             fontSize: 20,
@@ -78,8 +79,8 @@ class ChangePassword extends StatelessWidget {
                     child: Image.asset("assets/images/forgotPassword.png",fit: BoxFit.fill,)),
               ),
               SizedBox(height: isKeyboardShowing ? 50 : 40),
-              const  Text("تم التأكد من ملكيتك للحساب",
-                style: TextStyle(
+                Text(tr("Your account has been verified"),
+                style:const TextStyle(
                   fontFamily: 'DINNextLTW232',
                   color: Color(0xff202020),
                   fontSize: 15,
@@ -90,8 +91,8 @@ class ChangePassword extends StatelessWidget {
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 10),
-              const Text("من فضلك ادخل كلمة المرور الجديدة",
-                style: TextStyle(
+               Text(tr("Please enter the new password"),
+                style:const TextStyle(
                   fontFamily: 'DINNextLTW232',
                   color: Color(0xff202020),
                   fontSize: 15,
@@ -111,7 +112,7 @@ class ChangePassword extends StatelessWidget {
                     fontWeight: FontWeight.w400,
                     fontStyle: FontStyle.normal,
                   ),
-                  label: "كلمة المرور الجديدة"),
+                  label: tr("new password")),
               const SizedBox(height: 20),
               RegisterSecureTextField(onChange: (v) {},
                   fillColor: Colors.white,
@@ -122,7 +123,7 @@ class ChangePassword extends StatelessWidget {
                     fontWeight: FontWeight.w400,
                     fontStyle: FontStyle.normal,
                   ),
-                  label: "تأكيد كلمة المرور الجديدة"),
+                  label: tr("Confirm the new passwordd")),
               const SizedBox(height: 20),
               InkWell(
                 onTap: () => CustomAlert().toast(
@@ -144,9 +145,9 @@ class ChangePassword extends StatelessWidget {
                           // angle: 95,
                           // scale: undefined,
                         )),
-                    child: const Center(
-                      child:  Text("حفظ كلمة المرور الجديدة",
-                          style: TextStyle(
+                    child:  Center(
+                      child:  Text(tr("Save new password"),
+                          style:const TextStyle(
                             fontFamily: 'DINNextLTW232',
                             color: Color(0xffffffff),
                             fontSize: 17,

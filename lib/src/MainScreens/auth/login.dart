@@ -1,4 +1,5 @@
 import 'package:beauty_salon/src/MainScreens/auth/selectkuafirTypeScreen.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:beauty_salon/src/MainScreens/auth/signUp.dart';
@@ -29,9 +30,9 @@ class LoginScreen extends StatelessWidget {
               CustomMoveList(
                 data: [
                   SizedBox(height: isKeyboardShowing ? 140 : 10),
-                  const Text("تسجيل الدخول",
+                   Text(tr("login"),
                       textAlign: TextAlign.center,
-                      style: TextStyle(
+                      style:const TextStyle(
                         fontFamily: 'DINNextLTW232',
                         color: Color(0xff202020),
                         fontSize: 20,
@@ -53,7 +54,7 @@ class LoginScreen extends StatelessWidget {
 
                   const SizedBox(height: 30),
                   RegisterTextField(
-                      hint: "البريد الالكترونى",
+                      hint: tr("E-mail"),
                       onChange: (v) {},
                       textStyle: const TextStyle(
                         fontFamily: 'DINNextLTW232',
@@ -75,14 +76,14 @@ class LoginScreen extends StatelessWidget {
                         fontWeight: FontWeight.w400,
                         fontStyle: FontStyle.normal,
                       ),
-                      label: "كلمة السر"),
+                      label: tr("password")),
                   const SizedBox(height: 20),
                   InkWell(
                     onTap: () => push(ForgetPassword()),
-                    child: const Padding(
-                      padding: EdgeInsets.only(left: 30,right: 30),
-                      child:  Text("هل نسيت كلمة المرور ؟",
-                          style: TextStyle(
+                    child:  Padding(
+                      padding:const EdgeInsets.only(left: 30,right: 30),
+                      child:  Text(tr("Forgot your password"),
+                          style:const TextStyle(
                             fontFamily: 'DINNextLTW232',
                             color: Color(0xff46095c),
                             fontSize: 15,
@@ -114,9 +115,9 @@ class LoginScreen extends StatelessWidget {
                                 // angle: 95,
                                 // scale: undefined,
                               )),
-                        child: const Center(
-                          child:  Text("تسجيل الدخول",
-                              style: TextStyle(
+                        child:  Center(
+                          child:  Text(tr("login"),
+                              style:const TextStyle(
                                 fontFamily: 'DINNextLTW232',
                                 color: Color(0xffffffff),
                                 fontSize: 17,
@@ -135,8 +136,8 @@ class LoginScreen extends StatelessWidget {
                     children: [
                       InkWell(
                         onTap: () => push(SignUpScreen()),
-                        child: const Text("تسجيل حساب جديد",
-                            style: TextStyle(
+                        child:  Text(tr("Register a new account"),
+                            style:const TextStyle(
                               fontFamily: 'DINNextLTW232',
                               color: Color(0xff46095c),
                               fontSize: 15,
@@ -148,8 +149,8 @@ class LoginScreen extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(width: 20),
-                      const Text("لا يوجد عندك حساب ؟",
-                          style: TextStyle(
+                       Text(tr("You don't have an account?"),
+                          style:const TextStyle(
                             fontFamily: 'DINNextLTW232',
                             color: Color(0xff3a3a3a),
                             fontSize: 15,

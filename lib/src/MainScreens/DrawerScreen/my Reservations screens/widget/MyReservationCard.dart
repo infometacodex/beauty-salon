@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:rflutter_alert/rflutter_alert.dart';
@@ -29,9 +30,9 @@ class MyReservationCard extends StatelessWidget {
                 padding: const EdgeInsets.all(12),
                 child: Column(children: [
                   Row(
-                    children: const [
-                      Text("Reservation number : ",
-                          style: TextStyle(
+                    children:  [
+                      Text(tr("Reservation number"),
+                          style:const TextStyle(
                             fontFamily: 'DINNextLTW232',
                             color: Color(0xff707070),
                             fontSize: 15,
@@ -39,7 +40,7 @@ class MyReservationCard extends StatelessWidget {
                             fontStyle: FontStyle.normal,
                             letterSpacing: 0.36,
                           )),
-                      Text("132",
+                      const Text("132",
                           style: TextStyle(
                             fontFamily: 'DINNextLTW232',
                             color: Color(0xff46095c),
@@ -54,9 +55,9 @@ class MyReservationCard extends StatelessWidget {
                     height: 7,
                   ),
                   Row(
-                    children: const [
-                      Text("Reservation status : ",
-                          style: TextStyle(
+                    children:  [
+                      Text(tr("Reservation status"),
+                          style:const TextStyle(
                             fontFamily: 'DINNextLTW232',
                             color: Color(0xff707070),
                             fontSize: 15,
@@ -64,7 +65,7 @@ class MyReservationCard extends StatelessWidget {
                             fontStyle: FontStyle.normal,
                             letterSpacing: 0.36,
                           )),
-                      Text("acceptable",
+                      const Text("acceptable",
                           style: TextStyle(
                             fontFamily: 'DINNextLTW232',
                             color: Colors.green, //Color(0xff46095c)
@@ -79,9 +80,9 @@ class MyReservationCard extends StatelessWidget {
                     height: 7,
                   ),
                   Row(
-                    children: const [
-                      Text("Shop Name : ",
-                          style: TextStyle(
+                    children:  [
+                      Text(tr("Shop Name"),
+                          style:const TextStyle(
                             fontFamily: 'DINNextLTW232',
                             color: Color(0xff707070),
                             fontSize: 15,
@@ -89,7 +90,7 @@ class MyReservationCard extends StatelessWidget {
                             fontStyle: FontStyle.normal,
                             letterSpacing: 0.36,
                           )),
-                      Text("salun alsaeada",
+                      const Text("salun alsaeada",
                           style: TextStyle(
                             fontFamily: 'DINNextLTW232',
                             color: Color(0xff46095c),
@@ -104,9 +105,9 @@ class MyReservationCard extends StatelessWidget {
                     height: 7,
                   ),
                   Row(
-                    children: const [
-                      Text("booking date : ",
-                          style: TextStyle(
+                    children:  [
+                      Text(tr("booking date"),
+                          style:const TextStyle(
                             fontFamily: 'DINNextLTW232',
                             color: Color(0xff707070),
                             fontSize: 15,
@@ -114,7 +115,7 @@ class MyReservationCard extends StatelessWidget {
                             fontStyle: FontStyle.normal,
                             letterSpacing: 0.36,
                           )),
-                      Text("2020/12/10",
+                      const Text("2020/12/10",
                           style: TextStyle(
                             fontFamily: 'DINNextLTW232',
                             color: Color(0xff46095c),
@@ -129,9 +130,9 @@ class MyReservationCard extends StatelessWidget {
                     height: 7,
                   ),
                   Row(
-                    children: const [
-                      Text("booking Time : ",
-                          style: TextStyle(
+                    children:  [
+                      Text(tr("booking Time"),
+                          style:const TextStyle(
                             fontFamily: 'DINNextLTW232',
                             color: Color(0xff707070),
                             fontSize: 15,
@@ -139,7 +140,7 @@ class MyReservationCard extends StatelessWidget {
                             fontStyle: FontStyle.normal,
                             letterSpacing: 0.36,
                           )),
-                      Text("‏10:00 AM",
+                      const Text("‏10:00 AM",
                           style: TextStyle(
                             fontFamily: 'DINNextLTW232',
                             color: Color(0xff3a3a3a),
@@ -173,9 +174,9 @@ class MyReservationCard extends StatelessWidget {
                                   end: Alignment(0.99, 0.16),
                                 )
                             ),
-                          child:const Center(
-                            child: Text("إلغاء الحجز",
-                                style: TextStyle(
+                          child: Center(
+                            child: Text(tr("Cancel Reservation"),
+                                style:const TextStyle(
                                   fontFamily: 'DINNextLTW232',
                                   color: Color(0xffffffff),
                                   fontSize: 15,
@@ -219,16 +220,16 @@ class MyReservationCard extends StatelessWidget {
           )),
         ),
       ),
-      title: "تفاصيل الحجز",
+      title: tr("Reservation Details"),
       content: Column(
         children: <Widget>[
           const SizedBox(
             height: 10,
           ),
           Row(
-            children: const [
-              Text("Reservation status : ",
-                  style: TextStyle(
+            children:  [
+              Text(tr("Reservation status"),
+                  style:const TextStyle(
                     fontFamily: 'DINNextLTW232',
                     color: Color(0xff707070),
                     fontSize: 15,
@@ -236,7 +237,7 @@ class MyReservationCard extends StatelessWidget {
                     fontStyle: FontStyle.normal,
                     letterSpacing: 0.36,
                   )),
-              Text("acceptable",
+              const Text("acceptable",
                   style: TextStyle(
                     fontFamily: 'DINNextLTW232',
                     color: Colors.green, //Color(0xff46095c)
@@ -252,7 +253,7 @@ class MyReservationCard extends StatelessWidget {
           ),
           Row(
             children: const [
-              Text("Reservation number : ",
+              Text("Reservation number",
                   style: TextStyle(
                     fontFamily: 'DINNextLTW232',
                     color: Color(0xff707070),
@@ -277,9 +278,9 @@ class MyReservationCard extends StatelessWidget {
             height: 7,
           ),
           Row(
-            children: const [
-              Text("Shop Name : ",
-                  style: TextStyle(
+            children:  [
+              Text(tr("Shop Name"),
+                  style:const TextStyle(
                     fontFamily: 'DINNextLTW232',
                     color: Color(0xff707070),
                     fontSize: 15,
@@ -287,7 +288,7 @@ class MyReservationCard extends StatelessWidget {
                     fontStyle: FontStyle.normal,
                     letterSpacing: 0.36,
                   )),
-              Text("salun alsaeada",
+              const Text("صالون السعادة",
                   style: TextStyle(
                     fontFamily: 'DINNextLTW232',
                     color: Color(0xff3a3a3a),
@@ -302,9 +303,9 @@ class MyReservationCard extends StatelessWidget {
             height: 7,
           ),
           Row(
-            children: const [
-              Text("booking date : ",
-                  style: TextStyle(
+            children:  [
+              Text(tr("booking date"),
+                  style:const TextStyle(
                     fontFamily: 'DINNextLTW232',
                     color: Color(0xff707070),
                     fontSize: 15,
@@ -312,7 +313,7 @@ class MyReservationCard extends StatelessWidget {
                     fontStyle: FontStyle.normal,
                     letterSpacing: 0.36,
                   )),
-              Text("2020/12/10",
+              const Text("2020/12/10",
                   style: TextStyle(
                     fontFamily: 'DINNextLTW232',
                     color: Color(0xff3a3a3a),
@@ -327,9 +328,9 @@ class MyReservationCard extends StatelessWidget {
             height: 7,
           ),
           Row(
-            children: const [
-              Text("booking Time : ",
-                  style: TextStyle(
+            children:  [
+              Text(tr("booking Time"),
+                  style:const TextStyle(
                     fontFamily: 'DINNextLTW232',
                     color: Color(0xff707070),
                     fontSize: 15,
@@ -337,32 +338,7 @@ class MyReservationCard extends StatelessWidget {
                     fontStyle: FontStyle.normal,
                     letterSpacing: 0.36,
                   )),
-              Text("‏10:00 AM",
-                  style: TextStyle(
-                    fontFamily: 'DINNextLTW232',
-                    color: Color(0xff3a3a3a),
-                    fontSize: 15,
-                    fontWeight: FontWeight.w500,
-                    fontStyle: FontStyle.normal,
-                    letterSpacing: 0.36,
-                  ))
-            ],
-          ),
-          const SizedBox(
-            height: 7,
-          ),
-          Row(
-            children: const [
-              Text("Number of people : ",
-                  style: TextStyle(
-                    fontFamily: 'DINNextLTW232',
-                    color: Color(0xff707070),
-                    fontSize: 15,
-                    fontWeight: FontWeight.w400,
-                    fontStyle: FontStyle.normal,
-                    letterSpacing: 0.36,
-                  )),
-              Text("2",
+              const Text("‏10:00 AM",
                   style: TextStyle(
                     fontFamily: 'DINNextLTW232',
                     color: Color(0xff3a3a3a),
@@ -377,9 +353,9 @@ class MyReservationCard extends StatelessWidget {
             height: 7,
           ),
           Row(
-            children: const [
-              Text("Required service : ",
-                  style: TextStyle(
+            children:  [
+              Text(tr("Number of people"),
+                  style:const TextStyle(
                     fontFamily: 'DINNextLTW232',
                     color: Color(0xff707070),
                     fontSize: 15,
@@ -387,7 +363,32 @@ class MyReservationCard extends StatelessWidget {
                     fontStyle: FontStyle.normal,
                     letterSpacing: 0.36,
                   )),
-              Text("Hair cut",
+              const Text("2",
+                  style: TextStyle(
+                    fontFamily: 'DINNextLTW232',
+                    color: Color(0xff3a3a3a),
+                    fontSize: 15,
+                    fontWeight: FontWeight.w500,
+                    fontStyle: FontStyle.normal,
+                    letterSpacing: 0.36,
+                  ))
+            ],
+          ),
+          const SizedBox(
+            height: 7,
+          ),
+          Row(
+            children:  [
+              Text(tr("Required service"),
+                  style:const TextStyle(
+                    fontFamily: 'DINNextLTW232',
+                    color: Color(0xff707070),
+                    fontSize: 15,
+                    fontWeight: FontWeight.w400,
+                    fontStyle: FontStyle.normal,
+                    letterSpacing: 0.36,
+                  )),
+              const Text("قص شعر",
                   style: TextStyle(
                     fontFamily: 'DINNextLTW232',
                     color: Color(0xff3a3a3a),
@@ -420,9 +421,9 @@ class MyReservationCard extends StatelessWidget {
                       end: Alignment(1.00, 0.07),
                     ),
                 ),
-               child:const Center(
-                 child:  Text("إلغاء الحجز",
-                     style: TextStyle(
+               child: Center(
+                 child:  Text(tr("Cancel Reservation"),
+                     style:const TextStyle(
                        fontFamily: 'DINNextLTW232',
                        color: Color(0xffffffff),
                        fontSize: 15,

@@ -6,6 +6,7 @@ import 'package:beauty_salon/src/MainScreens/auth/selectkuafirTypeScreen.dart';
 import 'package:beauty_salon/src/MainWidgets/customMove.dart';
 import 'package:beauty_salon/src/MainWidgets/networkImage.dart';
 import 'package:dotted_border/dotted_border.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:beauty_salon/src/MainScreens/auth/login.dart';
 import 'package:beauty_salon/src/MainWidgets/customBtn.dart';
@@ -58,8 +59,8 @@ class _SignUpScreenState extends State<SignUpScreen>
             //     : MainAxisAlignment.start,
             children: [
               CustomMoveList(data: [
-                const Text("تسجيل حساب جديد",
-                  style: TextStyle(
+                 Text(tr("Register a new account"),
+                  style: const TextStyle(
                     fontFamily: 'DINNextLTW232Bold',
                     color: Color(0xff202020),
                     fontSize: 20,
@@ -75,7 +76,7 @@ class _SignUpScreenState extends State<SignUpScreen>
                   // visible: !isKeyboardShowing,
                   child: Padding(
                     padding: const EdgeInsets.all(8.0),
-                    child: Container(
+                    child: SizedBox(
                         height: 110,
                         child: Image.asset("assets/images/logo.png")),
                   ),
@@ -154,9 +155,9 @@ class _SignUpScreenState extends State<SignUpScreen>
                 children: [
                 DottedBorder(
                 borderType: BorderType.RRect,
-                radius: Radius.circular(20),
-                dashPattern: [10, 10],
-                color: Color(0xff46095c),
+                radius: const Radius.circular(20),
+                dashPattern: const [10, 10],
+                color: const Color(0xff46095c),
                 strokeWidth: 2,
                 child: InkWell(
                   onTap: () => imagePicker.showDialog(context),
@@ -172,7 +173,7 @@ class _SignUpScreenState extends State<SignUpScreen>
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Text("+",
+                         const Text("+",
                             style: TextStyle(
                               fontFamily: 'DINNextLTW232',
                               color: Color(0xff46095c),
@@ -183,8 +184,8 @@ class _SignUpScreenState extends State<SignUpScreen>
                             ),
                             textAlign: TextAlign.center,
                           ),
-                          Text("أضف الصورة الشخصية",
-                            style: TextStyle(
+                          Text(tr("Add a profile picture"),
+                            style:const TextStyle(
                               fontFamily: 'DINNextLTW232',
                               color: Color(0xff46095c),
                               fontSize: 15,
@@ -227,9 +228,9 @@ class _SignUpScreenState extends State<SignUpScreen>
                             // angle: 95,
                             // scale: undefined,
                           )),
-                      child: const Center(
-                        child:  Text("إنشاء حساب",
-                            style: TextStyle(
+                      child:  Center(
+                        child:  Text(tr("Create an account"),
+                            style:const TextStyle(
                               fontFamily: 'DINNextLTW232',
                               color: Color(0xffffffff),
                               fontSize: 17,
@@ -247,8 +248,8 @@ class _SignUpScreenState extends State<SignUpScreen>
                   children: [
                     InkWell(
                       onTap: () => push(LoginScreen()),
-                      child: const Text("تسجيل الدخول",
-                          style: TextStyle(
+                      child:  Text(tr("login"),
+                          style:const TextStyle(
                             fontFamily: 'DINNextLTW232',
                             color: Color(0xff46095c),
                             fontSize: 15,
@@ -260,8 +261,8 @@ class _SignUpScreenState extends State<SignUpScreen>
                       ),
                     ),
                     const SizedBox(width: 20),
-                    const Text("لديك حساب بالفعل ؟",
-                        style: TextStyle(
+                     Text(tr("Already have an account?"),
+                        style:const TextStyle(
                           fontFamily: 'DINNextLTW232',
                           color: Color(0xff3a3a3a),
                           fontSize: 15,

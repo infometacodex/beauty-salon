@@ -1,4 +1,5 @@
 import 'package:beauty_salon/src/MainScreens/auth/ChangePassword.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:beauty_salon/src/MainScreens/auth/widget/authBody.dart';
 import 'package:beauty_salon/src/MainWidgets/customMove.dart';
@@ -22,13 +23,13 @@ class ForgetPassword extends StatelessWidget {
                   fit: BoxFit.fill,
                 ),
               ),
-              const Positioned.fill(
+               Positioned.fill(
                   child: Padding(
-                    padding:  EdgeInsets.only(left: 20,right: 20,bottom: 30),
+                    padding: const EdgeInsets.only(left: 20,right: 20,bottom: 30),
                     child: Align(
                         alignment: Alignment.bottomCenter,
-                        child:  Text("نسيت كلمة المرور",
-                          style: TextStyle(
+                        child:  Text(tr("Forgot your password"),
+                          style:const TextStyle(
                             fontFamily: 'DINNextLTW232',
                             color: Color(0xffffffff),
                             fontSize: 20,
@@ -78,8 +79,8 @@ class ForgetPassword extends StatelessWidget {
                     child: Image.asset("assets/images/mailIllustration.png",fit: BoxFit.fill,)),
               ),
               SizedBox(height: isKeyboardShowing ? 50 : 40),
-              const  Text("ادخل بريدك الإلكتروني",
-                style: TextStyle(
+                Text(tr("Enter your email address"),
+                style:const TextStyle(
                   fontFamily: 'DINNextLTW232',
                   color: Color(0xff202020),
                   fontSize: 15,
@@ -90,8 +91,8 @@ class ForgetPassword extends StatelessWidget {
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 10),
-              const Text("لنساعدك على تغيير كلمة المرور",
-                style: TextStyle(
+               Text(tr("Let's help you change your password"),
+                style:const TextStyle(
                   fontFamily: 'DINNextLTW232',
                   color: Color(0xff202020),
                   fontSize: 15,
@@ -103,7 +104,7 @@ class ForgetPassword extends StatelessWidget {
               ),
               const SizedBox(height: 30),
               RegisterTextField(
-                  hint: "البريد الالكترونى",
+                  hint: tr("E-mail"),
                   onChange: (v) {},
                   fillColor: Colors.white,
                   textStyle: const TextStyle(
@@ -137,9 +138,9 @@ class ForgetPassword extends StatelessWidget {
                           // angle: 95,
                           // scale: undefined,
                         )),
-                    child: const Center(
-                      child:  Text("حفظ كلمة المرور الجديدة",
-                          style: TextStyle(
+                    child:  Center(
+                      child:  Text(tr("Save new password"),
+                          style:const TextStyle(
                             fontFamily: 'DINNextLTW232',
                             color: Color(0xffffffff),
                             fontSize: 17,

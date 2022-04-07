@@ -1,4 +1,5 @@
 import 'package:beauty_salon/src/MainWidgets/networkImage.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class ChatRoomScreen extends StatefulWidget {
@@ -20,13 +21,13 @@ class _ChatRoomScreenState extends State<ChatRoomScreen> {
                     fit: BoxFit.fill,
                   ),
                 ),
-                const Positioned.fill(
+                 Positioned.fill(
                     child: Padding(
-                      padding: EdgeInsets.only(left: 20, right: 20, bottom: 30),
+                      padding:const EdgeInsets.only(left: 20, right: 20, bottom: 30),
                       child: Align(
                           alignment: Alignment.bottomCenter,
-                          child: Text("مراسلاتي",
-                            style: TextStyle(
+                          child: Text(tr("My Correspondence"),
+                            style:const TextStyle(
                               fontFamily: 'DINNextLTW232',
                               color: Color(0xffffffff),
                               fontSize: 20,
@@ -94,7 +95,7 @@ class _ChatRoomScreenState extends State<ChatRoomScreen> {
                                     Column(
                                       crossAxisAlignment: CrossAxisAlignment.start,
                                       children: const [
-                                         Text("salun alsaeada",
+                                         Text("صالون السعادة",
                                             style: TextStyle(
                                               fontFamily: 'DINNextLTW232',
                                               color: Color(0xff46095c),
@@ -106,7 +107,7 @@ class _ChatRoomScreenState extends State<ChatRoomScreen> {
                                             ),
                                         ),
                                          SizedBox(height: 7,),
-                                         Text("This text is an example of of a ....",
+                                         Text("هذا النص هو مثال على ....",
                                             style: TextStyle(
                                               fontFamily: 'DINNextLTW232',
                                               color: Color(0xff3a3a3a),

@@ -1,6 +1,7 @@
 import 'package:beauty_salon/src/MainScreens/DrawerScreen/my%20orders%20screens/widget/MyOrdersCard.dart';
 import 'package:beauty_salon/src/MainWidgets/networkImage.dart';
 import 'package:beauty_salon/src/MainWidgets/route.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 
@@ -25,14 +26,14 @@ class _MyOrdersScreensState extends State<MyOrdersScreens> {
                   fit: BoxFit.fill,
                 ),
               ),
-              const Positioned.fill(
+               Positioned.fill(
                   child: Padding(
                     padding: EdgeInsets.only(left: 20, right: 20, bottom: 30),
                     child: Align(
                         alignment: Alignment.bottomCenter,
                         child: Text(
-                          "الطلبات",
-                          style: TextStyle(
+                          tr("Orders"),
+                          style:const TextStyle(
                             fontFamily: 'DINNextLTW232',
                             color: Color(0xffffffff),
                             fontSize: 20,
@@ -81,9 +82,9 @@ class _MyOrdersScreensState extends State<MyOrdersScreens> {
                  padding: const EdgeInsets.only(left: 20,right: 20),
                  child: Row(
                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                   children:const [
-                     Text("الحالة",
-                         style: TextStyle(
+                   children: [
+                     Text(tr("status"),
+                         style:const TextStyle(
                            fontFamily: 'DINNextLTW232',
                            color: Color(0xff8a8a8a),
                            fontSize: 17,
@@ -91,7 +92,7 @@ class _MyOrdersScreensState extends State<MyOrdersScreens> {
                            fontStyle: FontStyle.normal,
                          )
                      ),
-                     Icon(Icons.arrow_drop_down_sharp),
+                     const Icon(Icons.arrow_drop_down_sharp),
 
                    ],
                  ),
