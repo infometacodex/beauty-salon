@@ -1,6 +1,8 @@
-import 'package:beauty_salon/src/Repository/appLocalization.dart';
+import 'package:easy_localization/src/public_ext.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+
+import '../app.dart';
 
 class CustomOptionCard {
   Widget optionCard({String label, String icon, Function onTap}) {
@@ -51,7 +53,7 @@ class CustomOptionCard {
 
   Widget optionCard2({String txt, IconData icon, Function onTap, Color color}) {
     return Directionality(
-      textDirection: localization.currentLanguage.toString() == "en"
+      textDirection: appContext.locale.languageCode.toString() == "en"
           ? TextDirection.ltr
           : TextDirection.rtl,
       child: Column(
@@ -67,7 +69,7 @@ class CustomOptionCard {
                     color: color == null ? Colors.black : color, fontSize: 17),
               ),
               trailing: Directionality(
-                textDirection: localization.currentLanguage.toString() == "en"
+                textDirection: appContext.locale.languageCode.toString() == "en"
                     ? TextDirection.rtl
                     : TextDirection.ltr,
                 child: Icon(

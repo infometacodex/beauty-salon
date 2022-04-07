@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'package:beauty_salon/src/Helpers/image_picker_dialog.dart';
-import 'package:beauty_salon/src/Repository/appLocalization.dart';
+import 'package:beauty_salon/src/app.dart';
+import 'package:easy_localization/src/public_ext.dart';
 import 'package:flutter/material.dart';
 
 
@@ -83,7 +84,7 @@ class _DetailsTextFieldState extends State<DetailsTextField> {
           Padding(
             padding: const EdgeInsets.only(top: 10),
             child: Directionality(
-              textDirection: localization.currentLanguage == "ar"
+              textDirection: appContext.locale.languageCode == "ar"
                   ? TextDirection.rtl
                   : TextDirection.ltr,
               child: TextFormField(
@@ -91,7 +92,7 @@ class _DetailsTextFieldState extends State<DetailsTextField> {
                 onChanged: widget.onChange,
                 maxLines: 4,
                 initialValue: widget.init,
-                textAlign: localization.currentLanguage == "ar"
+                textAlign: appContext.locale.languageCode == "ar"
                     ? TextAlign.right
                     : TextAlign.left,
                 validator: (value) {

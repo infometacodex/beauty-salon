@@ -80,6 +80,12 @@
       "languageVersion": "2.12"
     },
     {
+      "name": "country_code_picker",
+      "rootUri": "file:///Users/mohamed/Developer/flutter/.pub-cache/hosted/pub.dartlang.org/country_code_picker-2.0.2",
+      "packageUri": "lib/",
+      "languageVersion": "2.12"
+    },
+    {
       "name": "cross_file",
       "rootUri": "file:///Users/mohamed/Developer/flutter/.pub-cache/hosted/pub.dartlang.org/cross_file-0.3.2",
       "packageUri": "lib/",
@@ -106,6 +112,18 @@
     {
       "name": "dotted_border",
       "rootUri": "file:///Users/mohamed/Developer/flutter/.pub-cache/hosted/pub.dartlang.org/dotted_border-2.0.0+2",
+      "packageUri": "lib/",
+      "languageVersion": "2.12"
+    },
+    {
+      "name": "easy_localization",
+      "rootUri": "file:///Users/mohamed/Developer/flutter/.pub-cache/hosted/pub.dartlang.org/easy_localization-3.0.0",
+      "packageUri": "lib/",
+      "languageVersion": "2.12"
+    },
+    {
+      "name": "easy_logger",
+      "rootUri": "file:///Users/mohamed/Developer/flutter/.pub-cache/hosted/pub.dartlang.org/easy_logger-0.0.2",
       "packageUri": "lib/",
       "languageVersion": "2.12"
     },
@@ -148,6 +166,12 @@
     {
       "name": "flutter_lints",
       "rootUri": "file:///Users/mohamed/Developer/flutter/.pub-cache/hosted/pub.dartlang.org/flutter_lints-1.0.4",
+      "packageUri": "lib/",
+      "languageVersion": "2.12"
+    },
+    {
+      "name": "flutter_localizations",
+      "rootUri": "file:///Users/mohamed/Developer/flutter/packages/flutter_localizations",
       "packageUri": "lib/",
       "languageVersion": "2.12"
     },
@@ -272,6 +296,12 @@
       "languageVersion": "2.12"
     },
     {
+      "name": "modal_bottom_sheet",
+      "rootUri": "file:///Users/mohamed/Developer/flutter/.pub-cache/hosted/pub.dartlang.org/modal_bottom_sheet-2.0.1",
+      "packageUri": "lib/",
+      "languageVersion": "2.12"
+    },
+    {
       "name": "multi_image_picker2",
       "rootUri": "file:///Users/mohamed/Developer/flutter/.pub-cache/hosted/pub.dartlang.org/multi_image_picker2-5.0.02",
       "packageUri": "lib/",
@@ -285,7 +315,7 @@
     },
     {
       "name": "path",
-      "rootUri": "file:///Users/mohamed/Developer/flutter/.pub-cache/hosted/pub.dartlang.org/path-1.8.1",
+      "rootUri": "file:///Users/mohamed/Developer/flutter/.pub-cache/hosted/pub.dartlang.org/path-1.8.0",
       "packageUri": "lib/",
       "languageVersion": "2.12"
     },
@@ -494,6 +524,12 @@
       "languageVersion": "2.12"
     },
     {
+      "name": "universal_platform",
+      "rootUri": "file:///Users/mohamed/Developer/flutter/.pub-cache/hosted/pub.dartlang.org/universal_platform-1.0.0+1",
+      "packageUri": "lib/",
+      "languageVersion": "2.12"
+    },
+    {
       "name": "url_launcher",
       "rootUri": "file:///Users/mohamed/Developer/flutter/.pub-cache/hosted/pub.dartlang.org/url_launcher-6.0.20",
       "packageUri": "lib/",
@@ -578,7 +614,7 @@
       "languageVersion": "2.10"
     }
   ],
-  "generated": "2022-04-07T10:08:25.429580Z",
+  "generated": "2022-04-07T10:13:13.154388Z",
   "generator": "pub",
   "generatorVersion": "2.15.1"
 }

@@ -1,5 +1,7 @@
-import 'package:beauty_salon/src/Repository/appLocalization.dart';
+import 'package:easy_localization/src/public_ext.dart';
 import 'package:flutter/material.dart';
+
+import '../app.dart';
 
 class LocationTextField extends StatefulWidget {
   final Function onChange;
@@ -16,14 +18,14 @@ class _LocationTextFieldState extends State<LocationTextField> {
     return Padding(
         padding: const EdgeInsets.only(right: 10, left: 10),
         child: Directionality(
-          textDirection: localization.currentLanguage == "ar"
+          textDirection: appContext.locale.languageCode == "ar"
               ? TextDirection.rtl
               : TextDirection.ltr,
           child: TextField(
             minLines: 2,
             onChanged: widget.onChange,
             maxLines: 2,
-            textAlign: localization.currentLanguage == "ar"
+            textAlign: appContext.locale.languageCode == "ar"
                 ? TextAlign.right
                 : TextAlign.left,
             keyboardType: TextInputType.text,

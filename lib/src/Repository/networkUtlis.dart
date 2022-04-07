@@ -8,7 +8,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../common.dart';
 import '../../main.dart';
-import 'appLocalization.dart';
 
 class NetworkUtil with ChangeNotifier {
   static NetworkUtil _instance = new NetworkUtil.internal();
@@ -16,6 +15,8 @@ class NetworkUtil with ChangeNotifier {
   CancelToken cancelToken = CancelToken();
   factory NetworkUtil() => _instance;
   static UserModle userModel;
+  static bool selectedLang ;
+
   Dio dio = Dio();
   Future<Response> get(String url, {Map headers}) async {
     var response;

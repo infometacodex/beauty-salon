@@ -2,10 +2,13 @@ import 'dart:ui';
 
 import 'package:beauty_salon/src/MainWidgets/networkImage.dart';
 import 'package:beauty_salon/src/MainWidgets/route.dart';
+import 'package:beauty_salon/src/Repository/lang/language_screen.dart';
 import 'package:beauty_salon/src/Repository/networkUtlis.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../../app.dart';
 import '../auth/login.dart';
 import 'aboutUS.dart';
 import 'contactUs.dart';
@@ -98,6 +101,23 @@ class _DrawerScreenState extends State<DrawerScreen> {
                               () => push(ContactUs())),
                       drawerItem("من نحن", FontAwesomeIcons.question,
                               () => push(AboutUs())),
+                      drawerItem(
+                          tr("change the language"), Icons.language, () {
+                        // push(LanguageScreen());
+                        if (appContext.locale.languageCode == "en"){
+                          supportedLocales[1].languageCode;
+                          context.locale = Locale("ar");
+                          saveSelectLangVaue("ar");
+                          // push(MainPage());
+
+                        }else{
+                          supportedLocales[0].languageCode;
+                          context.locale = Locale("en");
+                          saveSelectLangVaue("en");
+                          // push(MainPage());
+
+                        }
+                      }),
                       drawerItem("تسجيل الخروج", FontAwesomeIcons.signInAlt,
                               () async {
                             SharedPreferences _pref =
@@ -115,7 +135,10 @@ class _DrawerScreenState extends State<DrawerScreen> {
       ],
     );
   }
-
+  saveSelectLangVaue(String lang) async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    prefs.setString("selectLang", lang);
+  }
   Widget drawerItem(String title, IconData icon, Function onTap,
           {bool visable}) =>
       Visibility(
