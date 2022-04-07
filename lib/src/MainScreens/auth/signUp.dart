@@ -246,7 +246,7 @@ class _SignUpScreenState extends State<SignUpScreen>
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     InkWell(
-                      onTap: () => push(SignUpScreen()),
+                      onTap: () => push(LoginScreen()),
                       child: const Text("تسجيل الدخول",
                           style: TextStyle(
                             fontFamily: 'DINNextLTW232',

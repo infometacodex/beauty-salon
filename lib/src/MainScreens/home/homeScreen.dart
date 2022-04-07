@@ -1,5 +1,8 @@
 import 'package:beauty_salon/src/MainScreens/home/widget/HomeOfferCard.dart';
+import 'package:beauty_salon/src/MainScreens/search%20screen/SearchScreen.dart';
+import 'package:beauty_salon/src/MainWidgets/route.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'widget/homeSearchWidget.dart';
 import 'widget/HomeTopRatedCard.dart';
 
@@ -26,7 +29,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
                 const Positioned.fill(
               child: Padding(
-                padding:  EdgeInsets.only(left: 20,right: 20,bottom: 30),
+                padding:  EdgeInsets.only(left: 15,right: 15,bottom: 30),
                 child: Align(
                     alignment: Alignment.bottomCenter,
                     child:  Text("الرئيسية",
@@ -48,7 +51,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       child: InkWell(
                         onTap: (){Scaffold.of(context).openEndDrawer();},
                         child: Padding(
-                          padding: EdgeInsets.only(left: 20,right: 20,bottom: 25),
+                          padding: EdgeInsets.only(left: 15,right: 15,bottom: 25),
                           child: Container(
                               width: 40,
                               height: 40,
@@ -67,12 +70,44 @@ class _HomeScreenState extends State<HomeScreen> {
         body: ListView(
           children: [
             Padding(
-              padding: const EdgeInsets.all(18.0),
-              child: HomeSearchWidget(),
+              padding: const EdgeInsets.all(15.0),
+              child:  InkWell(
+                onTap: (){
+                  push(SearchScreen());
+                },
+                child: Container(
+                    height: 44,
+                    decoration:  BoxDecoration(
+                        color:const Color(0x0c000000),
+                        borderRadius: BorderRadius.circular(10)
+                    ),
+                  child: Padding(
+                    padding: const EdgeInsets.only(left: 10,right: 10),
+                    child: Row(
+                      children: [
+                        Container(
+                          height: 20,width: 20,
+                          child: SvgPicture.asset("assets/icon/search.svg"),
+                        ),
+                         SizedBox(width: 15,),
+                         Text("Search for a barber",
+                            style: TextStyle(
+                              fontFamily: 'DINNextLTW232',
+                              color: Color(0xff8a8a8a),
+                              fontSize: 14,
+                              fontWeight: FontWeight.w400,
+                              fontStyle: FontStyle.normal,
+                            )
+                        )
+                      ],
+                    ),
+                  ),
+                ),
+              ),
             ),
             SizedBox(height: 10),
             Padding(
-              padding: const EdgeInsets.all(8.0),
+              padding: const EdgeInsets.only(top: 8,bottom: 8,left: 15,right: 15),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -106,18 +141,21 @@ class _HomeScreenState extends State<HomeScreen> {
               ],),
             ),
             SizedBox(height: 10),
-            Container(
-              height: 250,
-              child: ListView.builder(
-                  reverse: true,
-                  shrinkWrap: true,
-                  scrollDirection: Axis.horizontal,
-                  itemCount: 5,
-                  itemBuilder: (c, index) => HomeTopRatedCard()),
+            Padding(
+              padding: const EdgeInsets.only(left: 15,right: 15),
+              child: Container(
+                height: 250,
+                child: ListView.builder(
+                    reverse: true,
+                    shrinkWrap: true,
+                    scrollDirection: Axis.horizontal,
+                    itemCount: 5,
+                    itemBuilder: (c, index) => HomeTopRatedCard()),
+              ),
             ),
             SizedBox(height: 10),
             Padding(
-              padding: const EdgeInsets.all(8.0),
+              padding: const EdgeInsets.only(top: 8,bottom: 8,left: 15,right: 15),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -150,14 +188,17 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                 ],),
             ),
-            Container(
-              height: 150,
-              child: ListView.builder(
-                  reverse: true,
-                  shrinkWrap: true,
-                  scrollDirection: Axis.horizontal,
-                  itemCount: 5,
-                  itemBuilder: (c, index) => HomeOfferCard()),
+            Padding(
+                padding: const EdgeInsets.only(left: 15,right: 15),
+              child: Container(
+                height: 150,
+                child: ListView.builder(
+                    reverse: true,
+                    shrinkWrap: true,
+                    scrollDirection: Axis.horizontal,
+                    itemCount: 5,
+                    itemBuilder: (c, index) => HomeOfferCard()),
+              ),
             ),
             SizedBox(height: 40),
           ],

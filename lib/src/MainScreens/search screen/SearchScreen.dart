@@ -1,0 +1,156 @@
+import 'package:beauty_salon/src/MainScreens/home/widget/homeSearchWidget.dart';
+import 'package:beauty_salon/src/MainScreens/search%20screen/widget/AltasnifHasabDialog.dart';
+import 'package:beauty_salon/src/MainScreens/search%20screen/widget/SearchCard.dart';
+import 'package:beauty_salon/src/MainScreens/search%20screen/widget/SortByDialog.dart';
+import 'package:beauty_salon/src/MainWidgets/route.dart';
+import 'package:flutter/material.dart';
+
+class SearchScreen extends StatefulWidget {
+  const SearchScreen({Key key}) : super(key: key);
+
+  @override
+  _SearchScreenState createState() => _SearchScreenState();
+}
+
+class _SearchScreenState extends State<SearchScreen> {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: PreferredSize(
+          preferredSize: const Size.fromHeight(105.0),
+          child: Stack(
+            children: [
+              Container(
+                child: Image.asset(
+                  "assets/images/Rectangle 3703.png",
+                  fit: BoxFit.fill,
+                ),
+              ),
+              const Positioned.fill(
+                  child: Padding(
+                padding: EdgeInsets.only(left: 20, right: 20, bottom: 30),
+                child: Align(
+                    alignment: Alignment.bottomCenter,
+                    child: Text(
+                      "All barbers",
+                      style: TextStyle(
+                        fontFamily: 'DINNextLTW232',
+                        color: Color(0xffffffff),
+                        fontSize: 20,
+                        fontWeight: FontWeight.w500,
+                        fontStyle: FontStyle.normal,
+                        letterSpacing: 0.528,
+                      ),
+                      textAlign: TextAlign.center,
+                    )),
+              )),
+              Positioned.fill(
+                  child: Align(
+                alignment: Alignment.bottomLeft,
+                child: InkWell(
+                  onTap: () {
+                    pop();
+                  },
+                  child: Padding(
+                    padding:
+                        const EdgeInsets.only(left: 20, right: 20, bottom: 25),
+                    child: SizedBox(
+                      width: 40,
+                      height: 40,
+                      child: Image.asset(
+                        "assets/images/Group 703.png",
+                        fit: BoxFit.fill,
+                      ),
+                    ),
+                  ),
+                ),
+              )),
+            ],
+          )),
+      body: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.all(18.0),
+            child: HomeSearchWidget(),
+          ),
+          Padding(
+            padding: const EdgeInsets.only(left: 18, right: 18, bottom: 15),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                InkWell(
+                  onTap: () {
+                    showDialog(
+                        context: context,
+                        builder: (_) {
+                          return   AltasnifHasabDialog();
+                        });
+                  },
+                  child: Row(
+                    children: [
+                      const Text("التصنيف حسب",
+                          style: TextStyle(
+                            fontFamily: 'DINNextLTW232',
+                            color: Color(0xff46095c),
+                            fontSize: 15,
+                            fontWeight: FontWeight.w500,
+                            fontStyle: FontStyle.normal,
+                            letterSpacing: 0.432,
+                          )),
+                      const SizedBox(
+                        width: 15,
+                      ),
+                      SizedBox(
+                        width: 25,
+                        height: 25,
+                        child: Image.asset("assets/images/filterIcon.png"),
+                      ),
+                    ],
+                  ),
+                ),
+                InkWell(
+                  onTap: () {
+                    showDialog(
+                        context: context,
+                        builder: (_) {
+                          return SortByDialog();
+                        });
+                  },
+                  child: Row(
+                    children: [
+                      const Text("الترتيب حسب",
+                          style: TextStyle(
+                            fontFamily: 'DINNextLTW232',
+                            color: Color(0xff46095c),
+                            fontSize: 15,
+                            fontWeight: FontWeight.w500,
+                            fontStyle: FontStyle.normal,
+                            letterSpacing: 0.432,
+                          )),
+                      const SizedBox(
+                        width: 15,
+                      ),
+                      SizedBox(
+                        width: 25,
+                        height: 25,
+                        child: Image.asset("assets/images/sortIcon.png"),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Expanded(
+              child: ListView.builder(
+                  addAutomaticKeepAlives: true,
+                  itemCount: 10,
+                  itemBuilder: (c, index) => Padding(
+                      padding:
+                          const EdgeInsets.only(right: 15.0, left: 15, top: 10),
+                      child: SearchCard())))
+        ],
+      ),
+    );
+  }
+}
