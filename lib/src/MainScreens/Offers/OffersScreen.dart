@@ -1,4 +1,5 @@
 import 'package:beauty_salon/src/MainWidgets/networkImage.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class OffersScreen extends StatefulWidget {
@@ -20,13 +21,13 @@ class _OffersScreenState extends State<OffersScreen> {
                     fit: BoxFit.fill,
                   ),
                 ),
-                const Positioned.fill(
+                 Positioned.fill(
                     child: Padding(
                       padding: EdgeInsets.only(left: 20, right: 20, bottom: 30),
                       child: Align(
                           alignment: Alignment.bottomCenter,
-                          child: Text("Offers",
-                            style: TextStyle(
+                          child: Text(tr("Offers"),
+                            style:const TextStyle(
                               fontFamily: 'DINNextLTW232',
                               color: Color(0xffffffff),
                               fontSize: 20,
@@ -94,7 +95,7 @@ class _OffersScreenState extends State<OffersScreen> {
                                     Column(
                                       crossAxisAlignment: CrossAxisAlignment.start,
                                       children:  [
-                                        const Text("salun alsaeada",
+                                        const Text("صالون السعاده",
                                           style: TextStyle(
                                             fontFamily: 'DINNextLTW232',
                                             color: Color(0xff46095c),
@@ -109,7 +110,7 @@ class _OffersScreenState extends State<OffersScreen> {
 
                                         SizedBox(
                                           width: MediaQuery.of(context).size.width *0.6,
-                                          child:const Text("This text is an example of text that can be replaced in the same space. It's done",
+                                          child:const Text("هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة.",
                                               maxLines: 2,
                                               overflow: TextOverflow.ellipsis,
                                               style: TextStyle(
@@ -129,7 +130,7 @@ class _OffersScreenState extends State<OffersScreen> {
                                           child: Row(
                                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                             children:const [
-                                               Text("Show duration: 5 days",
+                                               Text("مدة العرض: 5 أيام",
                                                   style: TextStyle(
                                                     fontFamily: 'DINNextLTW232',
                                                     color: Color(0xff8a8a8a),

@@ -1,5 +1,6 @@
 import 'package:beauty_salon/src/MainScreens/ChatRoom/ChatRoomScreen.dart';
 import 'package:beauty_salon/src/MainWidgets/app_bottom_bar.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'Home/homeScreen.dart';
@@ -70,8 +71,8 @@ class _MainPageState extends State<MainPage>
                   width: 40,
                   child: SvgPicture.asset("assets/icon/Mask00.svg"),
                 ),
-                const Text("طلب حلاق",
-                    style: TextStyle(
+                 Text(tr("Request Barber"),
+                    style:const TextStyle(
                       fontFamily: 'DINNextLTW23',
                       color: Color(0xffffffff),
                       fontSize: 10,

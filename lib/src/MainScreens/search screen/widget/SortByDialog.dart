@@ -1,5 +1,6 @@
 
 import 'package:beauty_salon/src/MainWidgets/route.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class SortByDialog extends StatefulWidget {
@@ -41,8 +42,8 @@ class _SortByDialogState extends State<SortByDialog> {
                   ),
                 ),
                 const SizedBox(width: 50,),
-                const Text("Sort by",
-                    style: TextStyle(
+                 Text(tr("Sort by"),
+                    style:const TextStyle(
                       fontFamily: 'DINNextLTW232',
                       color: Color(0xff202020),
                       fontSize: 20,
@@ -61,8 +62,8 @@ class _SortByDialogState extends State<SortByDialog> {
             Padding(
               padding: const EdgeInsets.only(left: 10,right: 10),
               child: ListTile(
-                title:const Text("Top Rated",
-                    style: TextStyle(
+                title: Text(tr("Top Rated"),
+                    style:const TextStyle(
                       fontFamily: 'DINNextLTW232',
                       color: Color(0xff3a3a3a),
                       fontSize: 15,
@@ -87,8 +88,8 @@ class _SortByDialogState extends State<SortByDialog> {
             Padding(
               padding: const EdgeInsets.only(left: 10,right: 10),
               child: ListTile(
-                title: const Text("closest to me",
-                    style: TextStyle(
+                title:  Text(tr("closest to me"),
+                    style:const TextStyle(
                       fontFamily: 'DINNextLTW232',
                       color: Color(0xff3a3a3a),
                       fontSize: 15,
@@ -134,9 +135,9 @@ class _SortByDialogState extends State<SortByDialog> {
                   end: Alignment(1.00, 0.07),
                 ),
               ),
-              child: const Center(
-                child: Text("Order By",
-                    style: TextStyle(
+              child:  Center(
+                child: Text(tr("Order By"),
+                    style:const TextStyle(
                       fontFamily: 'DINNextLTW232',
                       color: Color(0xffffffff),
                       fontSize: 15,

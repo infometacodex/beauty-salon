@@ -3,6 +3,7 @@ import 'package:beauty_salon/src/MainWidgets/register_text_field.dart';
 import 'package:beauty_salon/src/MainWidgets/route.dart';
 import 'package:beauty_salon/src/MainWidgets/simple_text_field.dart';
 import 'package:beauty_salon/src/Repository/networkUtlis.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class AppointmentBookingScreen extends StatefulWidget {
@@ -16,8 +17,8 @@ class _AppointmentBookingScreenState extends State<AppointmentBookingScreen> {
   TimeOfDay selectedTime = TimeOfDay.now();
   DateTime selectedDate = DateTime.now();
 
-  var selectedTimeVall = "موعد الزيارة";
-  var selectedDateVall = "تاريخ الزيارة";
+  var selectedTimeVall = tr("time to visit");
+  var selectedDateVall = tr("Date of visit2");
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -31,14 +32,14 @@ class _AppointmentBookingScreenState extends State<AppointmentBookingScreen> {
                   fit: BoxFit.fill,
                 ),
               ),
-              const Positioned.fill(
+               Positioned.fill(
                   child: Padding(
-                    padding: EdgeInsets.only(left: 20, right: 20, bottom: 30),
+                    padding:const EdgeInsets.only(left: 20, right: 20, bottom: 30),
                     child: Align(
                         alignment: Alignment.bottomCenter,
                         child: Text(
-                          "حجز موعد",
-                          style: TextStyle(
+                          tr("Appointment Booking"),
+                          style:const TextStyle(
                             fontFamily: 'DINNextLTW232',
                             color: Color(0xffffffff),
                             fontSize: 20,
@@ -76,11 +77,11 @@ class _AppointmentBookingScreenState extends State<AppointmentBookingScreen> {
         child: Column(
           children: [
             const SizedBox(height: 20,),
-            const SimpleTextField(
+             SimpleTextField(
               fillColor: Colors.white,
-              hint: "اسم الحلاق",
+              hint: tr("Barber's name"),
               type: TextInputType.text,
-              textStyle: TextStyle(
+              textStyle:const TextStyle(
                 fontFamily: 'DINNextLTW232',
                 color: Color(0xff8a8a8a),
                 fontSize: 15,
@@ -108,7 +109,7 @@ class _AppointmentBookingScreenState extends State<AppointmentBookingScreen> {
                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
                        children: [
                           Text(selectedTimeVall,
-                             style: TextStyle(
+                             style:const TextStyle(
                                fontFamily: 'DINNextLTW232',
                                color: Color(0xff8a8a8a),
                                fontSize: 17,
@@ -116,7 +117,7 @@ class _AppointmentBookingScreenState extends State<AppointmentBookingScreen> {
                                fontStyle: FontStyle.normal,
                              )
                          ),
-                         Icon(Icons.access_time,color:Color(0xff707070) ,)
+                         const Icon(Icons.access_time,color:Color(0xff707070) ,)
                        ],
                      ),
                    ),
@@ -157,11 +158,11 @@ class _AppointmentBookingScreenState extends State<AppointmentBookingScreen> {
                 ),
               ),
             ),
-            const SimpleTextField(
+             SimpleTextField(
               fillColor: Colors.white,
-              hint: "رقم الجوال",
+              hint: tr("phone number"),
               type: TextInputType.number,
-              textStyle: TextStyle(
+              textStyle:const TextStyle(
                 fontFamily: 'DINNextLTW232',
                 color: Color(0xff8a8a8a),
                 fontSize: 15,
@@ -183,9 +184,9 @@ class _AppointmentBookingScreenState extends State<AppointmentBookingScreen> {
                   padding: const EdgeInsets.only(left: 20,right: 20),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children:const [
-                      Text("عدد الأشخاص",
-                          style: TextStyle(
+                    children: [
+                      Text(tr("The number of people"),
+                          style:const TextStyle(
                             fontFamily: 'DINNextLTW232',
                             color: Color(0xff8a8a8a),
                             fontSize: 17,
@@ -193,7 +194,7 @@ class _AppointmentBookingScreenState extends State<AppointmentBookingScreen> {
                             fontStyle: FontStyle.normal,
                           )
                       ),
-                      Icon(Icons.arrow_drop_down_sharp),
+                      const Icon(Icons.arrow_drop_down_sharp),
 
                     ],
                   ),
@@ -213,9 +214,9 @@ class _AppointmentBookingScreenState extends State<AppointmentBookingScreen> {
                   padding: const EdgeInsets.only(left: 20,right: 20),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children:const [
-                      Text("الخدمة",
-                          style: TextStyle(
+                    children: [
+                      Text(tr("Service"),
+                          style:const TextStyle(
                             fontFamily: 'DINNextLTW232',
                             color: Color(0xff8a8a8a),
                             fontSize: 17,
@@ -223,7 +224,7 @@ class _AppointmentBookingScreenState extends State<AppointmentBookingScreen> {
                             fontStyle: FontStyle.normal,
                           )
                       ),
-                      Icon(Icons.arrow_drop_down_sharp),
+                      const Icon(Icons.arrow_drop_down_sharp),
 
                     ],
                   ),
@@ -249,9 +250,9 @@ class _AppointmentBookingScreenState extends State<AppointmentBookingScreen> {
                           end: Alignment(1.00, 0.09),
                         )
                     ),
-                   child:const Center(
-                     child:  Text("إرسال الحجز",
-                         style: TextStyle(
+                   child: Center(
+                     child:  Text(tr("Submit Reservation"),
+                         style:const TextStyle(
                            fontFamily: 'DINNextLTW232',
                            color: Color(0xffffffff),
                            fontSize: 17,

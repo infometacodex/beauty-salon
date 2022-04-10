@@ -4,12 +4,14 @@ import 'package:beauty_salon/src/MainWidgets/networkImage.dart';
 import 'package:beauty_salon/src/MainWidgets/route.dart';
 import 'package:beauty_salon/src/Repository/lang/language_screen.dart';
 import 'package:beauty_salon/src/Repository/networkUtlis.dart';
+import 'package:beauty_salon/src/splach_page.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../app.dart';
 import '../auth/login.dart';
+import '../mainPage.dart';
 import 'aboutUS.dart';
 import 'contactUs.dart';
 import 'edite Profile/editProfile.dart';
@@ -103,7 +105,8 @@ class _DrawerScreenState extends State<DrawerScreen> {
                               () => push(AboutUs())),
                       drawerItem(
                           tr("change the language"), Icons.language, () {
-                        // push(LanguageScreen());
+                            pop();
+                        push(SplashPage());
                         if (appContext.locale.languageCode == "en"){
                           supportedLocales[1].languageCode;
                           context.locale = Locale("ar");

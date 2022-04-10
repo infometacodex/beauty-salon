@@ -3,6 +3,7 @@ import 'package:beauty_salon/src/MainScreens/search%20screen/widget/AltasnifHasa
 import 'package:beauty_salon/src/MainScreens/search%20screen/widget/SearchCard.dart';
 import 'package:beauty_salon/src/MainScreens/search%20screen/widget/SortByDialog.dart';
 import 'package:beauty_salon/src/MainWidgets/route.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class SearchScreen extends StatefulWidget {
@@ -26,14 +27,13 @@ class _SearchScreenState extends State<SearchScreen> {
                   fit: BoxFit.fill,
                 ),
               ),
-              const Positioned.fill(
+               Positioned.fill(
                   child: Padding(
-                padding: EdgeInsets.only(left: 20, right: 20, bottom: 30),
+                padding:const EdgeInsets.only(left: 20, right: 20, bottom: 30),
                 child: Align(
                     alignment: Alignment.bottomCenter,
-                    child: Text(
-                      "All barbers",
-                      style: TextStyle(
+                    child: Text(tr("All barbers"),
+                      style:const TextStyle(
                         fontFamily: 'DINNextLTW232',
                         color: Color(0xffffffff),
                         fontSize: 20,
@@ -88,8 +88,8 @@ class _SearchScreenState extends State<SearchScreen> {
                   },
                   child: Row(
                     children: [
-                      const Text("التصنيف حسب",
-                          style: TextStyle(
+                       Text(tr("Category by"),
+                          style:const TextStyle(
                             fontFamily: 'DINNextLTW232',
                             color: Color(0xff46095c),
                             fontSize: 15,
@@ -118,8 +118,8 @@ class _SearchScreenState extends State<SearchScreen> {
                   },
                   child: Row(
                     children: [
-                      const Text("الترتيب حسب",
-                          style: TextStyle(
+                       Text(tr("Sort by"),
+                          style:const TextStyle(
                             fontFamily: 'DINNextLTW232',
                             color: Color(0xff46095c),
                             fontSize: 15,

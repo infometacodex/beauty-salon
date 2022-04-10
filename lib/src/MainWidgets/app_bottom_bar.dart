@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
@@ -55,7 +56,7 @@ class _AppBottomBarState extends State<AppBottomBar> {
           },
           items: [
             BottomNavigationBarItem(
-              label:  "Home",
+              label:  tr("Home"),
               icon: Padding(
                   padding: const EdgeInsets.all(8.0),
                   child: SvgPicture.asset("assets/icon/Glyph.svg", color: disActiveColor)),
@@ -66,7 +67,7 @@ class _AppBottomBarState extends State<AppBottomBar> {
               ),
             ),
             BottomNavigationBarItem(
-              label: "Notifications",
+              label: tr("Notifications"),
               icon: Padding(
                 padding: const EdgeInsets.all(8.0),
                 child: SvgPicture.asset("assets/icon/not.svg", color: disActiveColor),
@@ -87,7 +88,7 @@ class _AppBottomBarState extends State<AppBottomBar> {
               ),
             ),
             BottomNavigationBarItem(
-              label: "Messeges",
+              label: tr("Messeges"),
               icon: Padding(
                 padding: const EdgeInsets.all(8.0),
                 child: SvgPicture.asset("assets/icon/Messeges.svg", color: disActiveColor),
@@ -101,7 +102,7 @@ class _AppBottomBarState extends State<AppBottomBar> {
               ),
             ),
             BottomNavigationBarItem(
-              label: "Offers",
+              label: tr("Offers"),
               icon: Padding(
                 padding: const EdgeInsets.all(8.0),
                 child: SvgPicture.asset("assets/icon/Offers.svg", color: disActiveColor),

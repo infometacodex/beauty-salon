@@ -1,4 +1,5 @@
 import 'package:beauty_salon/common.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class NotifactionScreen extends StatefulWidget {
@@ -24,13 +25,13 @@ class _NotifactionScreenState extends State<NotifactionScreen> {
                   fit: BoxFit.fill,
                 ),
               ),
-              const Positioned.fill(
+               Positioned.fill(
                   child: Padding(
-                    padding:  EdgeInsets.only(left: 20,right: 20,bottom: 30),
+                    padding:const  EdgeInsets.only(left: 20,right: 20,bottom: 30),
                     child: Align(
                         alignment: Alignment.bottomCenter,
-                        child:  Text("notifactions",
-                          style: TextStyle(
+                        child:  Text(tr("Notifications"),
+                          style:const TextStyle(
                             fontFamily: 'DINNextLTW232',
                             color: Color(0xffffffff),
                             fontSize: 20,
@@ -85,7 +86,7 @@ class _NotifactionScreenState extends State<NotifactionScreen> {
                         child:  Padding(
                           padding: const EdgeInsets.all(8.0),
                           child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.end,
+                              crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Row(
                                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -115,7 +116,7 @@ class _NotifactionScreenState extends State<NotifactionScreen> {
                                       width: MediaQuery.of(context).size.width - 60,
                                       child: Text(
                                         content,
-                                        textAlign: TextAlign.end,style: TextStyle(
+                                        style: TextStyle(
                                         fontFamily: 'DINNextLTW232',
                                         color: Color(0xff3a3a3a),
                                         fontSize: 15,

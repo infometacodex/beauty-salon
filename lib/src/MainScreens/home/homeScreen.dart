@@ -1,6 +1,7 @@
 import 'package:beauty_salon/src/MainScreens/home/widget/HomeOfferCard.dart';
 import 'package:beauty_salon/src/MainScreens/search%20screen/SearchScreen.dart';
 import 'package:beauty_salon/src/MainWidgets/route.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'widget/homeSearchWidget.dart';
@@ -27,13 +28,13 @@ class _HomeScreenState extends State<HomeScreen> {
                     fit: BoxFit.fill,
                   ),
                 ),
-                const Positioned.fill(
+                 Positioned.fill(
               child: Padding(
-                padding:  EdgeInsets.only(left: 15,right: 15,bottom: 30),
+                padding: const EdgeInsets.only(left: 15,right: 15,bottom: 30),
                 child: Align(
                     alignment: Alignment.bottomCenter,
-                    child:  Text("الرئيسية",
-                      style: TextStyle(
+                    child:  Text(tr("Home"),
+                      style: const TextStyle(
                         fontFamily: 'DINNextLTW232',
                         color: Color(0xffffffff),
                         fontSize: 20,
@@ -51,8 +52,8 @@ class _HomeScreenState extends State<HomeScreen> {
                       child: InkWell(
                         onTap: (){Scaffold.of(context).openEndDrawer();},
                         child: Padding(
-                          padding: EdgeInsets.only(left: 15,right: 15,bottom: 25),
-                          child: Container(
+                          padding:const EdgeInsets.only(left: 15,right: 15,bottom: 25),
+                          child: SizedBox(
                               width: 40,
                               height: 40,
                             child: Image.asset(
@@ -85,13 +86,13 @@ class _HomeScreenState extends State<HomeScreen> {
                     padding: const EdgeInsets.only(left: 10,right: 10),
                     child: Row(
                       children: [
-                        Container(
+                        SizedBox(
                           height: 20,width: 20,
                           child: SvgPicture.asset("assets/icon/search.svg"),
                         ),
-                         SizedBox(width: 15,),
-                         Text("Search for a barber",
-                            style: TextStyle(
+                        const SizedBox(width: 15,),
+                         Text(tr("Search for a barber"),
+                            style:const TextStyle(
                               fontFamily: 'DINNextLTW232',
                               color: Color(0xff8a8a8a),
                               fontSize: 14,
@@ -111,8 +112,8 @@ class _HomeScreenState extends State<HomeScreen> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text("Top Rated",
-                      style: TextStyle(
+                   Text(tr("Top Rated"),
+                      style:const TextStyle(
                         fontFamily: 'DINNextLTW232',
                         color: Color(0xff202020),
                         fontSize: 18,
@@ -126,8 +127,8 @@ class _HomeScreenState extends State<HomeScreen> {
                      onTap: (){
 
                      },
-                     child:const Text("view all",
-                       style: TextStyle(
+                     child: Text(tr("view all"),
+                       style:const TextStyle(
                          fontFamily: 'DINNextLTW232',
                          color: Color(0xff46095c),
                          fontSize: 15,
@@ -140,7 +141,7 @@ class _HomeScreenState extends State<HomeScreen> {
                    ),
               ],),
             ),
-            SizedBox(height: 10),
+            const SizedBox(height: 10),
             Padding(
               padding: const EdgeInsets.only(left: 15,right: 15),
               child: Container(
@@ -153,14 +154,14 @@ class _HomeScreenState extends State<HomeScreen> {
                     itemBuilder: (c, index) => HomeTopRatedCard()),
               ),
             ),
-            SizedBox(height: 10),
+            const SizedBox(height: 10),
             Padding(
               padding: const EdgeInsets.only(top: 8,bottom: 8,left: 15,right: 15),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text("Offers and discounts",
-                      style: TextStyle(
+                   Text(tr("Offers and discounts"),
+                      style:const TextStyle(
                         fontFamily: 'DINNextLTW232',
                         color: Color(0xff202020),
                         fontSize: 18,
@@ -174,8 +175,8 @@ class _HomeScreenState extends State<HomeScreen> {
                     onTap: (){
 
                     },
-                    child:const Text("view all",
-                        style: TextStyle(
+                    child: Text(tr("view all"),
+                        style:const TextStyle(
                           fontFamily: 'DINNextLTW232',
                           color: Color(0xff46095c),
                           fontSize: 15,

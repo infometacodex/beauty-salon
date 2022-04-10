@@ -100,7 +100,7 @@ class HomeTopRatedCard extends StatelessWidget {
                   ],
                 ),
               ),
-              SizedBox(height: 6,),
+              const SizedBox(height: 6,),
               Padding(
                 padding: const EdgeInsets.all(8.0),
                 child: Row(

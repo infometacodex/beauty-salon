@@ -1,4 +1,5 @@
 import 'package:beauty_salon/src/MainWidgets/route.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:smooth_star_rating/smooth_star_rating.dart';
 
@@ -102,8 +103,8 @@ class _SingleSalonScreenState extends State<SingleSalonScreen> {
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.spaceAround,
                         children: [
-                          const Text("يمكنك الآن تقييم الحلاق",
-                              style: TextStyle(
+                           Text(tr("You can rate the barber"),
+                              style:const TextStyle(
                                 fontFamily: 'DINNextLTW232',
                                 color: Color(0xff3a3a3a),
                                 fontSize: 13,
@@ -149,9 +150,9 @@ class _SingleSalonScreenState extends State<SingleSalonScreen> {
                                   // angle: 96,
                                   // scale: undefined,
                                 )),
-                            child: const Center(
-                              child: Text("مراسلة",
-                                  style: TextStyle(
+                            child:  Center(
+                              child: Text(tr("Messaging"),
+                                  style:const TextStyle(
                                     fontFamily: 'DINNextLTW232',
                                     color: Color(0xffffffff),
                                     fontSize: 13,
@@ -170,10 +171,10 @@ class _SingleSalonScreenState extends State<SingleSalonScreen> {
                 color: Color(0xffe9e8e8),
                 height: 1,
               ),
-              const Padding(
-                padding: EdgeInsets.only(left: 30, right: 30, top: 20),
-                child: Text("عنوان المحل",
-                    style: TextStyle(
+               Padding(
+                padding:const EdgeInsets.only(left: 30, right: 30, top: 20),
+                child: Text(tr("shop address"),
+                    style:const TextStyle(
                       fontFamily: 'DINNextLTW232',
                       color: Color(0xff202020),
                       fontSize: 20,
@@ -217,10 +218,10 @@ class _SingleSalonScreenState extends State<SingleSalonScreen> {
                 color: Color(0xffe9e8e8),
                 height: 1,
               ),
-              const Padding(
-                padding: EdgeInsets.only(left: 30, right: 30, top: 20),
-                child: Text("مواعيد العمل",
-                    style: TextStyle(
+               Padding(
+                padding:const EdgeInsets.only(left: 30, right: 30, top: 20),
+                child: Text(tr("times of work"),
+                    style: const TextStyle(
                       fontFamily: 'DINNextLTW232',
                       color: Color(0xff202020),
                       fontSize: 20,
@@ -260,11 +261,11 @@ class _SingleSalonScreenState extends State<SingleSalonScreen> {
                 color: Color(0xffe9e8e8),
                 height: 1,
               ),
-              const Padding(
+               Padding(
                 padding:
-                    EdgeInsets.only(left: 30, right: 30, top: 20, bottom: 20),
-                child: Text("الخدمات",
-                    style: TextStyle(
+                const EdgeInsets.only(left: 30, right: 30, top: 20, bottom: 20),
+                child: Text(tr("Services"),
+                    style:const TextStyle(
                       fontFamily: 'DINNextLTW232',
                       color: Color(0xff202020),
                       fontSize: 20,
@@ -342,11 +343,11 @@ class _SingleSalonScreenState extends State<SingleSalonScreen> {
                 color: Color(0xffe9e8e8),
                 height: 1,
               ),
-              const Padding(
+               Padding(
                 padding:
-                EdgeInsets.only(left: 30, right: 30, top: 20, bottom: 20),
-                child: Text("معرض الصور",
-                    style: TextStyle(
+                const EdgeInsets.only(left: 30, right: 30, top: 20, bottom: 20),
+                child: Text(tr("Photo Gallery"),
+                    style:const TextStyle(
                       fontFamily: 'DINNextLTW232',
                       color: Color(0xff202020),
                       fontSize: 20,
@@ -414,9 +415,9 @@ class _SingleSalonScreenState extends State<SingleSalonScreen> {
                             // angle: 96,
                             // scale: undefined,
                           )),
-                      child: const Center(
-                        child: Text("طلب زيارة للمنزل",
-                            style: TextStyle(
+                      child:  Center(
+                        child: Text(tr("Request a home visit"),
+                            style:const TextStyle(
                               fontFamily: 'DINNextLTW232',
                               color: Color(0xffffffff),
                               fontSize: 13,
@@ -445,9 +446,9 @@ class _SingleSalonScreenState extends State<SingleSalonScreen> {
                               // angle: 96,
                               // scale: undefined,
                             )),
-                        child: const Center(
-                          child: Text("حجز موعد بالمحل",
-                              style: TextStyle(
+                        child:  Center(
+                          child: Text(tr("Book an appointment"),
+                              style:const TextStyle(
                                 fontFamily: 'DINNextLTW232',
                                 color: Color(0xffffffff),
                                 fontSize: 13,

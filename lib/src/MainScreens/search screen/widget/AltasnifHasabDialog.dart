@@ -1,5 +1,6 @@
 
 import 'package:beauty_salon/src/MainWidgets/route.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class AltasnifHasabDialog extends StatefulWidget {
@@ -42,8 +43,8 @@ class _AltasnifHasabDialogState extends State<AltasnifHasabDialog> {
                   ),
                 ),
                 const SizedBox(width: 45,),
-                const Text("Category by",
-                    style: TextStyle(
+                 Text(tr("Category by"),
+                    style:const TextStyle(
                       fontFamily: 'DINNextLTW232',
                       color: Color(0xff202020),
                       fontSize: 20,

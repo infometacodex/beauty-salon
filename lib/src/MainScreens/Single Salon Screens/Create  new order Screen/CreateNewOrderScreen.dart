@@ -2,6 +2,7 @@ import 'dart:ffi';
 
 import 'package:beauty_salon/src/MainWidgets/route.dart';
 import 'package:beauty_salon/src/MainWidgets/simple_text_field.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class CreateNewOrderScreen extends StatefulWidget {
@@ -17,8 +18,8 @@ class _CreateNewOrderScreenState extends State<CreateNewOrderScreen> {
   DateTime selectedDate = DateTime.now();
   bool _accept = false;
 
-  var selectedTimeVall = "موعد الزيارة";
-  var selectedDateVall = "تاريخ الزيارة";
+  var selectedTimeVall = tr("time to visit");
+  var selectedDateVall = tr("Date of visit2");
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -32,14 +33,14 @@ class _CreateNewOrderScreenState extends State<CreateNewOrderScreen> {
                   fit: BoxFit.fill,
                 ),
               ),
-              const Positioned.fill(
+               Positioned.fill(
                   child: Padding(
-                    padding: EdgeInsets.only(left: 20, right: 20, bottom: 30),
+                    padding:const EdgeInsets.only(left: 20, right: 20, bottom: 30),
                     child: Align(
                         alignment: Alignment.bottomCenter,
                         child: Text(
-                          "إنشاء طلب جديد",
-                          style: TextStyle(
+                          tr("Create a new request"),
+                          style:const TextStyle(
                             fontFamily: 'DINNextLTW232',
                             color: Color(0xffffffff),
                             fontSize: 20,
@@ -97,11 +98,11 @@ class _CreateNewOrderScreenState extends State<CreateNewOrderScreen> {
         child: Column(
           children: [
             const SizedBox(height: 20,),
-            const SimpleTextField(
+             SimpleTextField(
               fillColor: Colors.white,
-              hint: "اسم الحلاق",
+              hint: tr("Barber's name"),
               type: TextInputType.text,
-              textStyle: TextStyle(
+              textStyle:const TextStyle(
                 fontFamily: 'DINNextLTW232',
                 color: Color(0xff8a8a8a),
                 fontSize: 15,
@@ -182,11 +183,11 @@ class _CreateNewOrderScreenState extends State<CreateNewOrderScreen> {
                 ],
               ),
             ),
-            const SimpleTextField(
+             SimpleTextField(
               fillColor: Colors.white,
-              hint: "عنوان المنزل",
+              hint: tr("Home Address2"),
               type: TextInputType.text,
-              textStyle: TextStyle(
+              textStyle:const TextStyle(
                 fontFamily: 'DINNextLTW232',
                 color: Color(0xff8a8a8a),
                 fontSize: 15,
@@ -196,11 +197,11 @@ class _CreateNewOrderScreenState extends State<CreateNewOrderScreen> {
               // onChange: (v) => editProfile.editName = v,
             ),
             const SizedBox(height: 15,),
-            const SimpleTextField(
+             SimpleTextField(
               fillColor: Colors.white,
-              hint: "رقم الجوال",
+              hint: tr("phone number"),
               type: TextInputType.number,
-              textStyle: TextStyle(
+              textStyle:const TextStyle(
                 fontFamily: 'DINNextLTW232',
                 color: Color(0xff8a8a8a),
                 fontSize: 15,
@@ -226,9 +227,9 @@ class _CreateNewOrderScreenState extends State<CreateNewOrderScreen> {
                       padding: const EdgeInsets.only(left: 20,right: 20),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children:const [
-                          Text("عدد الأشخاص",
-                              style: TextStyle(
+                        children: [
+                          Text(tr("The number of people"),
+                              style:const TextStyle(
                                 fontFamily: 'DINNextLTW232',
                                 color: Color(0xff8a8a8a),
                                 fontSize: 14,
@@ -236,7 +237,7 @@ class _CreateNewOrderScreenState extends State<CreateNewOrderScreen> {
                                 fontStyle: FontStyle.normal,
                               )
                           ),
-                          Icon(Icons.arrow_drop_down_sharp),
+                          const  Icon(Icons.arrow_drop_down_sharp),
 
                         ],
                       ),
@@ -254,9 +255,9 @@ class _CreateNewOrderScreenState extends State<CreateNewOrderScreen> {
                       padding: const EdgeInsets.only(left: 20,right: 20),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children:const [
-                          Text("الخدمة",
-                              style: TextStyle(
+                        children: [
+                          Text(tr("Service"),
+                              style:const TextStyle(
                                 fontFamily: 'DINNextLTW232',
                                 color: Color(0xff8a8a8a),
                                 fontSize: 14,
@@ -264,7 +265,7 @@ class _CreateNewOrderScreenState extends State<CreateNewOrderScreen> {
                                 fontStyle: FontStyle.normal,
                               )
                           ),
-                          Icon(Icons.arrow_drop_down_sharp),
+                          const Icon(Icons.arrow_drop_down_sharp),
                         ],
                       ),
                     ),
@@ -272,11 +273,11 @@ class _CreateNewOrderScreenState extends State<CreateNewOrderScreen> {
                 ],
               ),
             ),
-            const SimpleTextField(
+             SimpleTextField(
               fillColor: Colors.white,
-              hint: "كود الخصم",
+              hint: tr("discount code"),
               type: TextInputType.number,
-              textStyle: TextStyle(
+              textStyle:const TextStyle(
                 fontFamily: 'DINNextLTW232',
                 color: Color(0xff8a8a8a),
                 fontSize: 15,
@@ -321,7 +322,7 @@ class _CreateNewOrderScreenState extends State<CreateNewOrderScreen> {
                        borderSide: BorderSide( color: Colors.transparent),
                        borderRadius: BorderRadius.circular(10.0),
                      ),
-                     hintText: 'ملاحظات',
+                     hintText: tr("Notes"),
                      border: OutlineInputBorder(
                        borderRadius: BorderRadius.all(Radius.circular(10.0)),
                      ),
@@ -362,9 +363,9 @@ class _CreateNewOrderScreenState extends State<CreateNewOrderScreen> {
               padding: const EdgeInsets.only(left: 30,right: 30,top: 25,bottom: 15),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: const[
-                   Text("إجمالي الرسوم",
-                      style: TextStyle(
+                children: [
+                   Text(tr("total fee"),
+                      style:const TextStyle(
                         fontFamily: 'DINNextLTW232',
                         color: Color(0xff3a3a3a),
                         fontSize: 17,
@@ -408,9 +409,9 @@ class _CreateNewOrderScreenState extends State<CreateNewOrderScreen> {
                         end: Alignment(1.00, 0.09),
                       )
                   ),
-                  child:const Center(
-                    child:  Text("سداد رسوم الزيارة",
-                        style: TextStyle(
+                  child: Center(
+                    child:  Text(tr("Pay the visit fee"),
+                        style:const TextStyle(
                           fontFamily: 'DINNextLTW232',
                           color: Color(0xffffffff),
                           fontSize: 17,

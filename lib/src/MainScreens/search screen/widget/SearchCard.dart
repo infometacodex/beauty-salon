@@ -64,7 +64,7 @@ class SearchCard extends StatelessWidget {
                           )
                         ),
                         const SizedBox(width: 5,),
-                        const Text("mohamed ali",
+                        const Text("محمد علي",
                             style: TextStyle(
                               fontFamily: 'DINNextLTW232',
                               color: Color(0xff46095c),
