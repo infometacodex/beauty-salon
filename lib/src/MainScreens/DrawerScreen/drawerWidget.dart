@@ -63,7 +63,7 @@ class _DrawerScreenState extends State<DrawerScreen> {
               ),
               SizedBox(height: 17),
               Text(
-                "${NetworkUtil.userModel.data[0].fullName}",
+                "${NetworkUtil.userModel.member.userName}",
                   style: TextStyle(
                     fontFamily: 'DINNextLTW232',
                     color: Color(0xffffffff),
@@ -92,7 +92,7 @@ class _DrawerScreenState extends State<DrawerScreen> {
                       drawerItem(
                           tr("personal page"), Icons.person, () => push(EditProfile()),
                           visable:
-                          NetworkUtil.userModel.data[0].accessToken == null),
+                          NetworkUtil.userModel.token == null),
                       // drawerItem(
                       //     "الصفحة الشخصية", Icons.person, () => push(EditProfile()),
                       //     visable:
@@ -129,7 +129,7 @@ class _DrawerScreenState extends State<DrawerScreen> {
                             pushAndRemoveUntil(LoginScreen());
                           },
                           visable:
-                          NetworkUtil.userModel.data[0].accessToken == null),
+                          NetworkUtil.userModel.token == null),
                     ],
                   ))
             ],

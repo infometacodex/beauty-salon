@@ -73,7 +73,7 @@ class _MainPageState extends State<MainPage>
                 ),
                  Text(tr("Request Barber"),
                     style:const TextStyle(
-                      fontFamily: 'DINNextLTW23',
+                      fontFamily: 'DINNextLTW232',
                       color: Color(0xffffffff),
                       fontSize: 10,
                       fontWeight: FontWeight.w400,

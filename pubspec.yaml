@@ -41,6 +41,7 @@ dependencies:
   rflutter_alert: ^2.0.4
   easy_localization: ^3.0.0
   country_code_picker: ^2.0.2
+  animated_splash_screen: ^1.2.0
 
 
 

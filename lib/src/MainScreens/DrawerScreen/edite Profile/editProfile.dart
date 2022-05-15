@@ -156,7 +156,7 @@ class _EditProfileState extends State<EditProfile>
                   ),
                   const SizedBox(height: 20),
                   RegisterTextField(
-                    init: "${NetworkUtil.userModel.data[0].fullName}",
+                    init: "${NetworkUtil.userModel.member.userName}",
                     prefixIcon:const Icon(Icons.person,color: Color(0xff8a8a8a),),
                     hint: tr("User Name"),
                     type: TextInputType.text,
@@ -178,7 +178,7 @@ class _EditProfileState extends State<EditProfile>
                   // ),
                   RegisterTextField(
                     hint: tr("phone number"),
-                    init: "${NetworkUtil.userModel.data[0].phone}",
+                    init: "${NetworkUtil.userModel.member.userPhone}",
                     onChange: (v) => editProfile.newPhone = v,
                     textStyle: const TextStyle(
                       fontFamily: 'DINNextLTW232',

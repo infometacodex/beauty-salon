@@ -1,52 +1,68 @@
-class UserModle {
-  UserModle({this.success, this.code, this.data, this.message});
 
-  bool success;
-  int code;
-  List<User> data;
+class UserModel {
+  UserModel({
+    this.member,
+    this.token,
+    this.success,
+    this.message,
+  });
+
+  Member member;
+  String token;
+  int success;
   String message;
 
-  factory UserModle.fromJson(Map<String, dynamic> json) => UserModle(
+  factory UserModel.fromJson(Map<String, dynamic> json) => UserModel(
+    member: json["member"] == null ? null : Member.fromJson(json["member"]),
+    token: json["token"] == null ? null : json["token"],
     success: json["success"] == null ? null : json["success"],
-    code: json["code"] == null ? null : json["code"],
-    data: json["data"] == null
-        ? null
-        : List<User>.from(json["data"].map((x) => User.fromJson(x))),
     message: json["message"] == null ? null : json["message"],
   );
 
   Map<String, dynamic> toJson() => {
+    "member": member == null ? null : member.toJson(),
+    "token": token == null ? null : token,
     "success": success == null ? null : success,
-    "code": code == null ? null : code,
-    "data": data == null
-        ? null
-        : List<dynamic>.from(data.map((x) => x.toJson())),
     "message": message == null ? null : message,
   };
 }
 
-class User {
-  User({this.id, this.fullName, this.phone, this.email, this.accessToken});
+class Member {
+  Member({
+    this.userId,
+    this.userName,
+    this.userPhone,
+    this.userEmail,
+    this.userCity,
+    this.status,
+    this.mImage,
+  });
 
-  int id;
-  String fullName;
-  String phone;
-  String email;
-  String accessToken;
+  String userId;
+  String userName;
+  String userPhone;
+  String userEmail;
+  dynamic userCity;
+  String status;
+  String mImage;
 
-  factory User.fromJson(Map<String, dynamic> json) => User(
-    id: json["id"] == null ? null : json["id"],
-    fullName: json["full_name"] == null ? null : json["full_name"],
-    phone: json["phone"] == null ? null : json["phone"],
-    email: json["email"] == null ? null : json["email"],
-    accessToken: json["access_token"] == null ? null : json["access_token"],
+  factory Member.fromJson(Map<String, dynamic> json) => Member(
+    userId: json["user_id"] == null ? null : json["user_id"],
+    userName: json["user_name"] == null ? null : json["user_name"],
+    userPhone: json["user_phone"] == null ? null : json["user_phone"],
+    userEmail: json["user_email"] == null ? null : json["user_email"],
+    userCity: json["user_city"],
+    status: json["status"] == null ? null : json["status"],
+    mImage: json["m_image"] == null ? null : json["m_image"],
   );
 
   Map<String, dynamic> toJson() => {
-    "id": id == null ? null : id,
-    "full_name": fullName == null ? null : fullName,
-    "phone": phone == null ? null : phone,
-    "email": email == null ? null : email,
-    "access_token": accessToken == null ? null : accessToken,
+    "user_id": userId == null ? null : userId,
+    "user_name": userName == null ? null : userName,
+    "user_phone": userPhone == null ? null : userPhone,
+    "user_email": userEmail == null ? null : userEmail,
+    "user_city": userCity,
+    "status": status == null ? null : status,
+    "m_image": mImage == null ? null : mImage,
   };
 }

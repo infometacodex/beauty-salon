@@ -22,7 +22,7 @@ class _AppBottomBarState extends State<AppBottomBar> {
           topRight: Radius.circular(0), topLeft: Radius.circular(0)),
       child: BottomNavigationBar(
           selectedLabelStyle: TextStyle(
-            fontFamily: 'DINNextLTW23',
+            fontFamily: 'DINNextLTW232',
             color: Color(0xff46095c),
             fontSize: 13,
             fontWeight: FontWeight.w400,
@@ -31,7 +31,7 @@ class _AppBottomBarState extends State<AppBottomBar> {
 
           ),
           unselectedLabelStyle: TextStyle(
-        fontFamily: 'DINNextLTW23',
+        fontFamily: 'DINNextLTW232',
         color: Color(0xff999999),
         fontSize: 13,
         fontWeight: FontWeight.w400,

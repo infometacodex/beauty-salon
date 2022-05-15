@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'MainScreens/auth/login.dart';
 import 'MainScreens/mainPage.dart';
 import 'Repository/networkUtlis.dart';
+import 'package:animated_splash_screen/animated_splash_screen.dart';
+// import 'package:page_transition/page_transition.dart';
 
 class SplashPage extends StatefulWidget {
   @override
@@ -36,19 +38,11 @@ class _SplashPageState extends State<SplashPage>
   }
 
   Future navigationPage() async {
-    // SharedPreferences Token =await SharedPreferences.getInstance();
 
-   // Navigator.of(context).pushReplacement(MaterialPageRoute(
-   //     builder: (context) =>
-   //     Token.containsKey("token")?MainPage(index: 0):LoginScreen()));
-
-    Navigator.of(context).pushReplacement(MaterialPageRoute(
-        builder: (context) =>
-        NetworkUtil.userModel.data[0].accessToken != null ? MainPage(index: 0):LoginScreen()));
-
-   // Navigator.of(context).pushReplacement(MaterialPageRoute(
-   //     builder: (context) =>
-   //         LoginScreen()));
+    // Navigator.of(context).pushReplacement(MaterialPageRoute(
+    //     builder: (context) =>
+    //     NetworkUtil.userModel.data[0].accessToken != null ? MainPage(index: 0):LoginScreen()));
+    //
 
   }
 
@@ -57,32 +51,15 @@ class _SplashPageState extends State<SplashPage>
   Widget build(BuildContext context) {
     return Scaffold(
       body:
-        Container(
-          width: MediaQuery.of(context).size.width,
-          height: MediaQuery.of(context).size.height,
-          color: Colors.white,
-          child: Stack(
-            children: [
-              Container(
-                width: MediaQuery.of(context).size.width,
-                height: MediaQuery.of(context).size.height,
-                color: Colors.white,
-                child:Center(
-                  child:Padding(
-                    padding: const EdgeInsets.only(left: 30,right: 30),
-                    child: Container(
-                      width: MediaQuery.of(context).size.width,
-                      height: 140,
-                      child:Image.asset(
-                        'assets/images/logo.png',
-                        fit: BoxFit.contain,
-                      ),
-                    ),
-                  ),
-                )
-              ),
-            ],
-          )
+      AnimatedSplashScreen(
+        duration: 3000,
+        splashTransition: SplashTransition.rotationTransition,
+        // pageTransitionType: PageTransitionType.scale,
+        splash:Image.asset(
+          'assets/images/logo.png',
+          fit: BoxFit.contain,
+        ),
+        nextScreen: NetworkUtil.userModel.member.userId == null ? LoginScreen() : MainPage(index: 0),
         )
 
     );

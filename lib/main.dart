@@ -25,26 +25,16 @@ Future<void> main() async {
   } else {
     NetworkUtil.selectedLang = false;
   }
-  // if (data != null) {
-  //   NetworkUtil.userModel = UserModle.fromJson(json.decode(data));
-  //   print(" user data ${NetworkUtil.userModel.data} done");
-  //   // print(" token ${NetworkUtil.userModel.data.token} done");
-  // } else {
-  //   // NetworkUtil.userModel = UserModle(status: false, message: "", data: User(
-  //   //     firstName:"",lastName: "", email:"", phone:"", address:"", active:null, countryId: null, type: null ,token: null,avatar:null
-  //   // ));
-  //
-  // }
+  if (data != null) {
+    NetworkUtil.userModel = UserModel.fromJson(json.decode(data));
+    print(" user data ${NetworkUtil.userModel.member} done");
+    // print(" token ${NetworkUtil.userModel.data.token} done");
+  } else {
+    NetworkUtil.userModel = UserModel(token: null,success: null,message: null,member: Member(userId: null,userCity: null,userEmail: null,userName: null,userPhone: null,status: null));
+  }
 
 
-  NetworkUtil.userModel = UserModle(success: false, data: [
-    User(
-        accessToken: null,
-        email: "ali@gmail.com",
-        fullName: "User",
-        id: 1,
-        phone: "01555515151")
-  ]);
+  // NetworkUtil.userModel = UserModel(message: "",token: "",member: Member());
 
   runApp(
     EasyLocalization(

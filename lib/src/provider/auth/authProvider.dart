@@ -1,5 +1,6 @@
 import 'dart:convert';
-
+import 'dart:io';
+import 'package:beauty_salon/src/MainScreens/auth/selectkuafirTypeScreen.dart';
 import 'package:beauty_salon/src/MainScreens/mainPage.dart';
 import 'package:beauty_salon/src/MainWidgets/custom_alert.dart';
 import 'package:beauty_salon/src/MainWidgets/custom_progress_dialog.dart';
@@ -11,75 +12,97 @@ import 'package:flutter/cupertino.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class AuthProvider extends ChangeNotifier {
-  UserModle userModle;
+  UserModel userModel;
   NetworkUtil _utils = new NetworkUtil();
-  String phone;
-  String password;
-  String fullName;
-  String passwordConfirmation;
+
   String email;
+  String password;
+  String phone;
+  String name;
+  String passwordConfirmation;
+  File image;
 
   login() async {
     CustomProgressDialog().showProgressDialog();
-    Response response = await _utils.post("login",
-        body: FormData.fromMap({"phone": phone, "password": password}));
+    Response response = await _utils.post("login_app",
+        body: FormData.fromMap({"user_email": email, "user_pass": password}));
 
     if (response.statusCode == 200) {
-      userModle = UserModle.fromJson(response.data);
-      if (userModle.success) {
+      userModel = UserModel.fromJson(response.data);
+      if (userModel.success == 1) {
         print("login sucsseful");
         SharedPreferences _prefs = await SharedPreferences.getInstance();
-        _prefs.setString("userData", json.encode(userModle.toJson()));
-        NetworkUtil.userModel = userModle;
+        _prefs.setString("userData", json.encode(userModel.toJson()));
+        NetworkUtil.userModel = userModel;
         print("User Data" + _prefs.get("userData"));
         CustomProgressDialog().hidePr();
-        pushAndRemoveUntil(MainPage());
+        pushAndRemoveUntil(selectkuafirTypeScreen());
       } else {
         print("error login");
-        CustomAlert().toast(title: userModle.message);
+        CustomAlert().toast(title: userModel.message);
         CustomProgressDialog().hidePr();
       }
     } else {
       print("error login");
-      userModle = UserModle.fromJson(response.data);
+      userModel = UserModel.fromJson(response.data);
       CustomProgressDialog().hidePr();
-      CustomAlert().toast(title: userModle.message);
+      CustomAlert().toast(title: userModel.message);
     }
   }
+  forgetPassword() async {
+    CustomProgressDialog().showProgressDialog();
+    Response response = await _utils.post("ForgetPass",
+        body: FormData.fromMap({
+          "user_email": email
+        }));
 
+    if (response.statusCode == 200) {
+      print("change_pass sucsseful");
+      userModel = UserModel.fromJson(response.data);
+      CustomProgressDialog().hidePr();
+      CustomAlert().toast(title: userModel.message);
+    } else {
+      print("change_pass login");
+      userModel = UserModel.fromJson(response.data);
+      CustomProgressDialog().hidePr();
+      CustomAlert().toast(title: userModel.message);
+    }
+  }
   singUp() async {
     CustomProgressDialog().showProgressDialog();
     Response response = await _utils.post("register",
         body: FormData.fromMap({
-          "phone": phone,
-          "password": password,
-          "full_name": fullName,
-          "password_confirmation": passwordConfirmation,
-          "email": email
+          "user_phone": phone,
+          "user_pass": password,
+          "user_name": name,
+          "user_email": email,
+          "m_image":  image == null ? null : await MultipartFile.fromFile(image.path)
         }));
-    userModle = UserModle.fromJson(response.data);
+    userModel = UserModel.fromJson(response.data);
     if (response.statusCode == 200) {
-      if (userModle.success) {
+      if (userModel.success == 1) {
         SharedPreferences _prefs = await SharedPreferences.getInstance();
-        _prefs.setString("userData", json.encode(userModle.toJson()));
-        NetworkUtil.userModel = userModle;
+        _prefs.setString("userData", json.encode(userModel.toJson()));
+        NetworkUtil.userModel = userModel;
         print("User Data" + _prefs.get("userData"));
         CustomProgressDialog().hidePr();
-        pushAndRemoveUntil(MainPage());
+        pushAndRemoveUntil(selectkuafirTypeScreen());
       } else {
         CustomProgressDialog().hidePr();
-        CustomAlert().toast(title: userModle.message);
+        CustomAlert().toast(title: userModel.message);
       }
     } else {
       print("error login");
-      userModle = UserModle.fromJson(response.data);
+      userModel = UserModel.fromJson(response.data);
       CustomProgressDialog().hidePr();
-      CustomAlert().toast(title: userModle.message);
+      CustomAlert().toast(title: userModel.message);
     }
   }
 
-  String editName = NetworkUtil.userModel.data[0].fullName,
-      editEmail = NetworkUtil.userModel.data[0].email;
+
+
+  String editName = NetworkUtil.userModel.member.userName,
+      editEmail = NetworkUtil.userModel.member.userEmail;
   editUserData() async {
     CustomProgressDialog().showProgressDialog();
     Response response = await _utils.post("edit_profile",
@@ -89,8 +112,8 @@ class AuthProvider extends ChangeNotifier {
       print("edit_profile sucsseful");
       CustomProgressDialog().hidePr();
       if (response.data["success"]) {
-        NetworkUtil.userModel.data[0].fullName = editName;
-        NetworkUtil.userModel.data[0].email = editEmail;
+        NetworkUtil.userModel.member.userName = editName;
+        NetworkUtil.userModel.member.userEmail = editEmail;
         SharedPreferences _prefs = await SharedPreferences.getInstance();
         _prefs.setString(
             "userData", json.encode(NetworkUtil.userModel.toJson()));
@@ -114,13 +137,13 @@ class AuthProvider extends ChangeNotifier {
 
     if (response.statusCode == 200) {
       print("change_phone sucsseful");
-      userModle = UserModle.fromJson(response.data);
+      userModel = UserModel.fromJson(response.data);
       CustomProgressDialog().hidePr();
     } else {
       print("change_phone login");
-      userModle = UserModle.fromJson(response.data);
+      userModel = UserModel.fromJson(response.data);
       CustomProgressDialog().hidePr();
-      CustomAlert().toast(title: userModle.message);
+      CustomAlert().toast(title: userModel.message);
     }
   }
 
@@ -136,14 +159,14 @@ class AuthProvider extends ChangeNotifier {
 
     if (response.statusCode == 200) {
       print("change_pass sucsseful");
-      userModle = UserModle.fromJson(response.data);
+      userModel = UserModel.fromJson(response.data);
       CustomProgressDialog().hidePr();
-      CustomAlert().toast(title: userModle.message);
+      CustomAlert().toast(title: userModel.message);
     } else {
       print("change_pass login");
-      userModle = UserModle.fromJson(response.data);
+      userModel = UserModel.fromJson(response.data);
       CustomProgressDialog().hidePr();
-      CustomAlert().toast(title: userModle.message);
+      CustomAlert().toast(title: userModel.message);
     }
   }
 }

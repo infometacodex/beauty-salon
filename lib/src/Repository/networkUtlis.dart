@@ -14,7 +14,7 @@ class NetworkUtil with ChangeNotifier {
   NetworkUtil.internal();
   CancelToken cancelToken = CancelToken();
   factory NetworkUtil() => _instance;
-  static UserModle userModel;
+  static UserModel userModel;
   static bool selectedLang ;
 
   Dio dio = Dio();
@@ -29,7 +29,7 @@ class NetworkUtil with ChangeNotifier {
                     "Accept":"application/json",
                     "content-type":"application/json",
                     "Authorization":
-                        "Bearer ${userModel == null ? null : userModel.data[0].accessToken}",
+                        "Bearer ${userModel == null ? null : userModel.token}",
                     // "Content-Language": localization.currentLanguage.toString(),
                     // "Content-Country": 1,
                     // "x-api-key": "mwDA9w"
@@ -43,7 +43,7 @@ class NetworkUtil with ChangeNotifier {
     return handleResponse(response, navigator.currentContext);
   }
 
-  Future<Response> post(String url,
+  Future<Response>  post(String url,
       {Map headers, FormData body, encoding}) async {
     var response;
     dio.options.baseUrl = AppConfig.MAIN_API_URL;
@@ -57,8 +57,8 @@ class NetworkUtil with ChangeNotifier {
                 {
                   "Accept":"application/json",
                   "content-type":"application/json",
-                  "Authorization":
-                      "Bearer ${userModel == null ? null : userModel.data[0].accessToken}",
+                  // "Authorization":
+                  //     "Bearer ${userModel == null ? null : userModel.token}",
                   // "Content-Language": localization.currentLanguage.toString(),
                   // "Content-Country": 1,
                   // "x-api-key": "mwDA9w"
@@ -93,7 +93,7 @@ class NetworkUtil with ChangeNotifier {
                   "Accept":"application/json",
                   "content-type":"application/json",
                   "Authorization":
-                  "Bearer ${userModel == null ? null : userModel.data[0].accessToken}",
+                  "Bearer ${userModel == null ? null : userModel.token}",
                   // "Content-Language": localization.currentLanguage.toString(),
                   // "Content-Country": 1,
                   // "x-api-key": "mwDA9w"
@@ -129,7 +129,7 @@ class NetworkUtil with ChangeNotifier {
                   "Accept":"application/json",
                   "content-type":"application/json",
                   "Authorization":
-                  "Bearer ${userModel == null ? null : userModel.data[0].accessToken}",
+                  "Bearer ${userModel == null ? null : userModel.token}",
                   // "Content-Language": localization.currentLanguage.toString(),
                   // "Content-Country": 1,
                   // "x-api-key": "mwDA9w"
