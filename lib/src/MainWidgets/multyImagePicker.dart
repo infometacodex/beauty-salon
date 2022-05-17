@@ -31,9 +31,9 @@ class _MultiImagePickerBtnState extends State<MultiImagePickerBtn> {
           onTap: () => ImagePickerDialogBtSheet().show(
               context: context,
               onGet: (f, v) {
-                if (v == 0)
+                if (v == 0) {
                   setState(() => _img.addAll(f));
-                else {
+                } else {
                   setState(() => _img.add(f));
                 }
                 widget.onChangeFile(_img);
@@ -163,7 +163,7 @@ class _MultiImagePickerBtnState extends State<MultiImagePickerBtn> {
                   //     }
                   //   });
                   // }
-
+                  //
                   // widget.onDelete().then((v) {
                   //   if (v == true) {
                   //     setState(() => widget.photos.removeAt(index));
@@ -272,10 +272,10 @@ class ImagePickerDialogBtSheet {
                       txtColor: Colors.white,
                     ),
                   ),
-                  SizedBox(height: 15.0),
+                  const SizedBox(height: 15.0),
                   GestureDetector(
                     onTap: () => Navigator.pop(context),
-                    child: new Padding(
+                    child:  Padding(
                       padding: EdgeInsets.fromLTRB(30.0, 0.0, 30.0, 0.0),
                       child: _roundedButton(
                         label: "Cancel",

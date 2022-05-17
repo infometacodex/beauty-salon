@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 class AppConfig {
 
   static const String MAIN_API_URL = "https://barbers.alatheer.site/Api/";
-  static const String MAIN_Image_URL = "http://ashry.merkateur.net/api/";
+  static const String MAIN_Image_URL = "https://barbers.alatheer.site/uploads/user/";
   //
   // static setHeader() {
   //   Map<String, String> header = {

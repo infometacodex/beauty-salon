@@ -9,6 +9,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../../../common.dart';
 import '../../app.dart';
 import '../auth/login.dart';
 import '../mainPage.dart';
@@ -26,6 +27,8 @@ class DrawerScreen extends StatefulWidget {
 class _DrawerScreenState extends State<DrawerScreen> {
   @override
   Widget build(BuildContext context) {
+    print("jhytr" + NetworkUtil.userModel.member.mImage);
+
     return Column(
       children: [
     Stack(
@@ -56,11 +59,12 @@ class _DrawerScreenState extends State<DrawerScreen> {
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(125),
 
-                  child: CustomImageNetwork(
+                  child:
+                  NetworkUtil.userModel.member.mImage == null ?
+                  const CustomImageNetwork(
                       image:
-                      "https://upload.wikimedia.org/wikipedia/commons/a/a0/Andrzej_Person_Kancelaria_Senatu.jpg"),
-                ),
-              ),
+                      "https://upload.wikimedia.org/wikipedia/commons/a/a0/Andrzej_Person_Kancelaria_Senatu.jpg")
+                :  CustomImageNetwork(image: AppConfig.MAIN_Image_URL + NetworkUtil.userModel.member.mImage))),
               SizedBox(height: 17),
               Text(
                 "${NetworkUtil.userModel.member.userName}",

@@ -17,7 +17,7 @@ class AuthProvider extends ChangeNotifier {
 
   String email;
   String password;
-  String phone;
+  String phone = NetworkUtil.userModel.member.userPhone;
   String name;
   String passwordConfirmation;
   File image;
@@ -98,7 +98,29 @@ class AuthProvider extends ChangeNotifier {
       CustomAlert().toast(title: userModel.message);
     }
   }
+  String oldPassword;
+  changePassword() async {
+    CustomProgressDialog().showProgressDialog();
+    Response response = await _utils.post("update_pass",
+        body: FormData.fromMap({
+          "current_pass": oldPassword,
+          "user_pass": password,
+          "user_id": NetworkUtil.userModel.member.userId
+        }));
 
+    if (response.statusCode == 200) {
+      print("change_pass sucsseful");
+      userModel = UserModel.fromJson(response.data);
+      CustomProgressDialog().hidePr();
+      CustomAlert().toast(title: userModel.message);
+      pushAndRemoveUntil(MainPage(index: 0));
+    } else {
+      print("change_pass login");
+      userModel = UserModel.fromJson(response.data);
+      CustomProgressDialog().hidePr();
+      CustomAlert().toast(title: userModel.message);
+    }
+  }
 
 
   String editName = NetworkUtil.userModel.member.userName,
@@ -106,18 +128,28 @@ class AuthProvider extends ChangeNotifier {
   editUserData() async {
     CustomProgressDialog().showProgressDialog();
     Response response = await _utils.post("edit_profile",
-        body: FormData.fromMap({"full_name": editName, "email": editEmail}));
-
+        body: FormData.fromMap({
+          "user_id": NetworkUtil.userModel.member.userId,
+          "user_email": NetworkUtil.userModel.member.userEmail,
+          "user_name": editName,
+          "user_phone": phone,
+          "m_image":  image == null ? null : await MultipartFile.fromFile(image.path)
+        }));
+    userModel = UserModel.fromJson(response.data);
     if (response.statusCode == 200) {
+
       print("edit_profile sucsseful");
+      print("edit_profile sucsseful" + phone);
       CustomProgressDialog().hidePr();
-      if (response.data["success"]) {
+      if (response.data["success"] == 1) {
         NetworkUtil.userModel.member.userName = editName;
         NetworkUtil.userModel.member.userEmail = editEmail;
+        NetworkUtil.userModel.member.userPhone = phone;
         SharedPreferences _prefs = await SharedPreferences.getInstance();
-        _prefs.setString(
-            "userData", json.encode(NetworkUtil.userModel.toJson()));
+        _prefs.setString("userData", json.encode(userModel.toJson()));
+        NetworkUtil.userModel = userModel;
         print("edit_profile Data" + _prefs.get("userData"));
+        CustomAlert().toast(title: "تم تعديل البيانات بنجاح");
         pushAndRemoveUntil(MainPage(index: 0));
       } else {
         CustomAlert().toast(title: response.data["message"]);
@@ -129,44 +161,23 @@ class AuthProvider extends ChangeNotifier {
     }
   }
 
-  String newPhone;
-  changePhone() async {
-    CustomProgressDialog().showProgressDialog();
-    Response response = await _utils.post("change_phone",
-        body: FormData.fromMap({"current_phone": phone, "phone": newPhone}));
+  // String newPhone;
+  // changePhone() async {
+  //   CustomProgressDialog().showProgressDialog();
+  //   Response response = await _utils.post("change_phone",
+  //       body: FormData.fromMap({"current_phone": phone, "phone": newPhone}));
+  //
+  //   if (response.statusCode == 200) {
+  //     print("change_phone sucsseful");
+  //     userModel = UserModel.fromJson(response.data);
+  //     CustomProgressDialog().hidePr();
+  //   } else {
+  //     print("change_phone login");
+  //     userModel = UserModel.fromJson(response.data);
+  //     CustomProgressDialog().hidePr();
+  //     CustomAlert().toast(title: userModel.message);
+  //   }
+  // }
 
-    if (response.statusCode == 200) {
-      print("change_phone sucsseful");
-      userModel = UserModel.fromJson(response.data);
-      CustomProgressDialog().hidePr();
-    } else {
-      print("change_phone login");
-      userModel = UserModel.fromJson(response.data);
-      CustomProgressDialog().hidePr();
-      CustomAlert().toast(title: userModel.message);
-    }
-  }
 
-  String oldPassword;
-  changePassword() async {
-    CustomProgressDialog().showProgressDialog();
-    Response response = await _utils.post("change_pass",
-        body: FormData.fromMap({
-          "current_password": oldPassword,
-          "password": password,
-          "password_confirmation": passwordConfirmation
-        }));
-
-    if (response.statusCode == 200) {
-      print("change_pass sucsseful");
-      userModel = UserModel.fromJson(response.data);
-      CustomProgressDialog().hidePr();
-      CustomAlert().toast(title: userModel.message);
-    } else {
-      print("change_pass login");
-      userModel = UserModel.fromJson(response.data);
-      CustomProgressDialog().hidePr();
-      CustomAlert().toast(title: userModel.message);
-    }
-  }
 }

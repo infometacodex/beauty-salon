@@ -1,4 +1,5 @@
 import 'package:beauty_salon/src/MainWidgets/customBtn.dart';
+import 'package:beauty_salon/src/MainWidgets/custom_alert.dart';
 import 'package:beauty_salon/src/MainWidgets/register_secure_text_field.dart';
 import 'package:beauty_salon/src/provider/auth/authProvider.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -72,7 +73,11 @@ class _EditPasswordState extends State<EditPassword> {
                         return;
                       }
                       _form.currentState.save();
-                      // editPass.changePassword();
+                      if (editPass.password != editPass.passwordConfirmation){
+                        CustomAlert().toast(title: "كلمة المرور غير متشابهة");
+                      }else {
+                        editPass.changePassword();
+                      }
                     },
                     child: Container(
                       height: 50,

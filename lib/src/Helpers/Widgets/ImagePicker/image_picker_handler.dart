@@ -16,13 +16,13 @@ class ImagePickerHandler {
   openCamera() async {
     imagePicker.dismissDialog();
     var image = await ImagePicker().getImage(source: ImageSource.camera);
-    // cropImage(File(image.path));
+    cropImage(File(image.path));
   }
 
   openGallery() async {
     imagePicker.dismissDialog();
     var image = await ImagePicker().getImage(source: ImageSource.gallery);
-    // cropImage(File(image.path));
+    cropImage(File(image.path));
   }
 
   void init() {
@@ -30,30 +30,30 @@ class ImagePickerHandler {
     imagePicker.initState();
   }
 
-  // Future cropImage(File image) async {
-  //   File croppedFile = await ImageCropper.cropImage(
-  //       cropStyle: CropStyle.circle,
-  //       sourcePath: image.path,
-  //       maxWidth: 512,
-  //       maxHeight: 512,
-  //       aspectRatioPresets: [
-  //         CropAspectRatioPreset.square,
-  //         CropAspectRatioPreset.ratio3x2,
-  //         CropAspectRatioPreset.original,
-  //         CropAspectRatioPreset.ratio4x3,
-  //         CropAspectRatioPreset.ratio16x9,
-  //       ],
-  //       androidUiSettings: AndroidUiSettings(
-  //           toolbarTitle: 'Cropper',
-  //           toolbarColor: tabColor,
-  //           toolbarWidgetColor: Colors.white,
-  //           initAspectRatio: CropAspectRatioPreset.original,
-  //           lockAspectRatio: false),
-  //       iosUiSettings: IOSUiSettings(
-  //         minimumAspectRatio: 1.0,
-  //       ));
-  //   _listener.userImage(croppedFile);
-  // }
+  Future cropImage(File image) async {
+    File croppedFile = await ImageCropper.cropImage(
+        cropStyle: CropStyle.circle,
+        sourcePath: image.path,
+        maxWidth: 512,
+        maxHeight: 512,
+        aspectRatioPresets: [
+          CropAspectRatioPreset.square,
+          CropAspectRatioPreset.ratio3x2,
+          CropAspectRatioPreset.original,
+          CropAspectRatioPreset.ratio4x3,
+          CropAspectRatioPreset.ratio16x9,
+        ],
+        androidUiSettings: AndroidUiSettings(
+            toolbarTitle: 'Cropper',
+            toolbarColor: tabColor,
+            toolbarWidgetColor: Colors.white,
+            initAspectRatio: CropAspectRatioPreset.original,
+            lockAspectRatio: false),
+        iosUiSettings: IOSUiSettings(
+          minimumAspectRatio: 1.0,
+        ));
+    _listener.userImage(croppedFile);
+  }
 
   showDialog(BuildContext context) {
     imagePicker.getImage(context);

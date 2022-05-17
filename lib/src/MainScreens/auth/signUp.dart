@@ -29,7 +29,7 @@ class SignUpScreen extends StatefulWidget {
 
 class _SignUpScreenState extends State<SignUpScreen>
     with TickerProviderStateMixin, ImagePickerListener {
-  ImageProvider imageProvider = AssetImage("assets/avatar.jpg");
+  ImageProvider imageProvider = const AssetImage("assets/avatar.jpg");
 
   File _image;
 
@@ -38,12 +38,12 @@ class _SignUpScreenState extends State<SignUpScreen>
 
   @override
   void initState() {
-    _controller = new AnimationController(
+    _controller =  AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 500),
     );
-    imagePicker = new ImagePickerHandler(
-        this, _controller, Color.fromRGBO(12, 169, 149, 1));
+    imagePicker =  ImagePickerHandler(
+        this, _controller, const Color.fromRGBO(12, 169, 149, 1));
     imagePicker.init();
     super.initState();
   }
@@ -210,7 +210,7 @@ class _SignUpScreenState extends State<SignUpScreen>
                                   ),
                                 )
                                     : CircleAvatar(
-                                  // radius: 60,
+                                  radius: 60,
                                   backgroundImage: Image.file(_image).image,
                                 ),
                               ))
@@ -308,11 +308,12 @@ class _SignUpScreenState extends State<SignUpScreen>
   }
 
   @override
-  userImage(File _image) async {
+  userImage(File _image) {
     setState(() {
-      print("kjhghjk" +  _image.toString());
       this._image = _image;
       Provider.of<AuthProvider>(context, listen: false).image = _image;
+
     });
   }
 }
+

@@ -10,7 +10,7 @@ import '../../common.dart';
 import '../../main.dart';
 
 class NetworkUtil with ChangeNotifier {
-  static NetworkUtil _instance = new NetworkUtil.internal();
+  static  NetworkUtil _instance =  NetworkUtil.internal();
   NetworkUtil.internal();
   CancelToken cancelToken = CancelToken();
   factory NetworkUtil() => _instance;
