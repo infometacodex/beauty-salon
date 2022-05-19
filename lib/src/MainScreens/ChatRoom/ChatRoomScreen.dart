@@ -2,6 +2,8 @@ import 'package:beauty_salon/src/MainWidgets/networkImage.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
+import 'chat/chat_screen.dart';
+
 class ChatRoomScreen extends StatefulWidget {
   @override
   _ChatRoomScreenState createState() => _ChatRoomScreenState();
@@ -74,80 +76,90 @@ class _ChatRoomScreenState extends State<ChatRoomScreen> {
                         Padding(
                             padding: const EdgeInsets.only(
                                 right: 15.0, left: 15, top: 10),
-                            child: Container(
-                                decoration:  BoxDecoration(
-                                  color: const Color(0xffffffff),
-                                  borderRadius: BorderRadius.circular(10),
-                                  boxShadow:const [BoxShadow(
-                                      color: Color(0x14000000),
-                                      offset: Offset(0,3),
-                                      blurRadius: 6,
-                                      spreadRadius: 0
+                            child: GestureDetector(
+                              onTap: (){
+                                Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                        builder: (context) => ChatScreen(
+                                          // username: "mohamed".trim(),
+                                        )));
+                              },
+                              child: Container(
+                                  decoration:  BoxDecoration(
+                                    color: const Color(0xffffffff),
+                                    borderRadius: BorderRadius.circular(10),
+                                    boxShadow:const [BoxShadow(
+                                        color: Color(0x14000000),
+                                        offset: Offset(0,3),
+                                        blurRadius: 6,
+                                        spreadRadius: 0
 
-                                  ) ],
+                                    ) ],
 
-                                ),
-                              child: Padding(
-                                padding: const EdgeInsets.all(8.0),
-                                child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                      children: const [
-                                         Text("صالون السعادة",
-                                            style: TextStyle(
-                                              fontFamily: 'DINNextLTW232',
-                                              color: Color(0xff46095c),
-                                              fontSize: 18,
-                                              fontWeight: FontWeight.w500,
-                                              fontStyle: FontStyle.normal,
-                                              letterSpacing: 0.432,
+                                  ),
+                                child: Padding(
+                                  padding: const EdgeInsets.all(8.0),
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Column(
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        children: const [
+                                           Text("صالون السعادة",
+                                              style: TextStyle(
+                                                fontFamily: 'DINNextLTW232',
+                                                color: Color(0xff46095c),
+                                                fontSize: 18,
+                                                fontWeight: FontWeight.w500,
+                                                fontStyle: FontStyle.normal,
+                                                letterSpacing: 0.432,
 
-                                            ),
-                                        ),
-                                         SizedBox(height: 7,),
-                                         Text("هذا النص هو مثال على ....",
-                                            style: TextStyle(
-                                              fontFamily: 'DINNextLTW232',
-                                              color: Color(0xff3a3a3a),
-                                              fontSize: 15,
-                                              fontWeight: FontWeight.w400,
-                                              fontStyle: FontStyle.normal,
-                                              letterSpacing: 0.36,
+                                              ),
+                                          ),
+                                           SizedBox(height: 7,),
+                                           Text("هذا النص هو مثال على ....",
+                                              style: TextStyle(
+                                                fontFamily: 'DINNextLTW232',
+                                                color: Color(0xff3a3a3a),
+                                                fontSize: 15,
+                                                fontWeight: FontWeight.w400,
+                                                fontStyle: FontStyle.normal,
+                                                letterSpacing: 0.36,
 
-                                            )
-                                        ),
-                                        SizedBox(height: 7,),
-                                        Text("11:14 AM",
-                                            style: TextStyle(
-                                              fontFamily: 'DINNextLTW232',
-                                              color: Color(0xff8a8a8a),
-                                              fontSize: 13,
-                                              fontWeight: FontWeight.w400,
-                                              fontStyle: FontStyle.normal,
-                                              letterSpacing: 0.312,
+                                              )
+                                          ),
+                                          SizedBox(height: 7,),
+                                          Text("11:14 AM",
+                                              style: TextStyle(
+                                                fontFamily: 'DINNextLTW232',
+                                                color: Color(0xff8a8a8a),
+                                                fontSize: 13,
+                                                fontWeight: FontWeight.w400,
+                                                fontStyle: FontStyle.normal,
+                                                letterSpacing: 0.312,
 
-                                            )
-                                        )
-                                      ],
-                                    ),
-                                    Container(
-                                      height: 80,
-                                      width: 80,
-                                      decoration: BoxDecoration(
-                                          color: Colors.black,
-                                          border: Border.all(color: Colors.white,width: 3),
-                                          borderRadius: BorderRadius.circular(80)),
-                                      child: ClipRRect(
-                                        borderRadius: BorderRadius.circular(80),
-
-                                        child: CustomImageNetwork(
-                                            image:
-                                            "https://upload.wikimedia.org/wikipedia/commons/a/a0/Andrzej_Person_Kancelaria_Senatu.jpg"),
+                                              )
+                                          )
+                                        ],
                                       ),
-                                    ),
-                                  ],
+                                      Container(
+                                        height: 80,
+                                        width: 80,
+                                        decoration: BoxDecoration(
+                                            color: Colors.black,
+                                            border: Border.all(color: Colors.white,width: 3),
+                                            borderRadius: BorderRadius.circular(80)),
+                                        child: ClipRRect(
+                                          borderRadius: BorderRadius.circular(80),
+
+                                          child: CustomImageNetwork(
+                                              image:
+                                              "https://upload.wikimedia.org/wikipedia/commons/a/a0/Andrzej_Person_Kancelaria_Senatu.jpg"),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
                                 ),
                               ),
                             )
