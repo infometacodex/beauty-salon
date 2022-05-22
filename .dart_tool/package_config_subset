@@ -70,6 +70,10 @@ crypto
 2.14
 file:///Users/mohamed/Developer/flutter/.pub-cache/hosted/pub.dartlang.org/crypto-3.0.2/
 file:///Users/mohamed/Developer/flutter/.pub-cache/hosted/pub.dartlang.org/crypto-3.0.2/lib/
+csslib
+2.2
+file:///Users/mohamed/Developer/flutter/.pub-cache/hosted/pub.dartlang.org/csslib-0.16.2/
+file:///Users/mohamed/Developer/flutter/.pub-cache/hosted/pub.dartlang.org/csslib-0.16.2/lib/
 cupertino_icons
 2.12
 file:///Users/mohamed/Developer/flutter/.pub-cache/hosted/pub.dartlang.org/cupertino_icons-1.0.4/
@@ -134,6 +138,10 @@ flutter_chat_bubble
 2.1
 file:///Users/mohamed/Developer/flutter/.pub-cache/hosted/pub.dartlang.org/flutter_chat_bubble-1.0.2/
 file:///Users/mohamed/Developer/flutter/.pub-cache/hosted/pub.dartlang.org/flutter_chat_bubble-1.0.2/lib/
+flutter_html
+1.19
+file:///Users/mohamed/Developer/flutter/.pub-cache/hosted/pub.dartlang.org/flutter_html-0.11.1/
+file:///Users/mohamed/Developer/flutter/.pub-cache/hosted/pub.dartlang.org/flutter_html-0.11.1/lib/
 flutter_image_compress
 2.12
 file:///Users/mohamed/Developer/flutter/.pub-cache/hosted/pub.dartlang.org/flutter_image_compress-1.1.0/
@@ -182,6 +190,10 @@ font_awesome_flutter
 2.12
 file:///Users/mohamed/Developer/flutter/.pub-cache/hosted/pub.dartlang.org/font_awesome_flutter-10.1.0/
 file:///Users/mohamed/Developer/flutter/.pub-cache/hosted/pub.dartlang.org/font_awesome_flutter-10.1.0/lib/
+html
+2.3
+file:///Users/mohamed/Developer/flutter/.pub-cache/hosted/pub.dartlang.org/html-0.14.0+4/
+file:///Users/mohamed/Developer/flutter/.pub-cache/hosted/pub.dartlang.org/html-0.14.0+4/lib/
 http
 2.14
 file:///Users/mohamed/Developer/flutter/.pub-cache/hosted/pub.dartlang.org/http-0.13.4/

@@ -104,6 +104,12 @@
       "languageVersion": "2.14"
     },
     {
+      "name": "csslib",
+      "rootUri": "file:///Users/mohamed/Developer/flutter/.pub-cache/hosted/pub.dartlang.org/csslib-0.16.2",
+      "packageUri": "lib/",
+      "languageVersion": "2.2"
+    },
+    {
       "name": "cupertino_icons",
       "rootUri": "file:///Users/mohamed/Developer/flutter/.pub-cache/hosted/pub.dartlang.org/cupertino_icons-1.0.4",
       "packageUri": "lib/",
@@ -206,6 +212,12 @@
       "languageVersion": "2.1"
     },
     {
+      "name": "flutter_html",
+      "rootUri": "file:///Users/mohamed/Developer/flutter/.pub-cache/hosted/pub.dartlang.org/flutter_html-0.11.1",
+      "packageUri": "lib/",
+      "languageVersion": "1.19"
+    },
+    {
       "name": "flutter_image_compress",
       "rootUri": "file:///Users/mohamed/Developer/flutter/.pub-cache/hosted/pub.dartlang.org/flutter_image_compress-1.1.0",
       "packageUri": "lib/",
@@ -288,6 +300,12 @@
       "rootUri": "file:///Users/mohamed/Developer/flutter/.pub-cache/hosted/pub.dartlang.org/font_awesome_flutter-10.1.0",
       "packageUri": "lib/",
       "languageVersion": "2.12"
+    },
+    {
+      "name": "html",
+      "rootUri": "file:///Users/mohamed/Developer/flutter/.pub-cache/hosted/pub.dartlang.org/html-0.14.0+4",
+      "packageUri": "lib/",
+      "languageVersion": "2.3"
     },
     {
       "name": "http",
@@ -716,7 +734,7 @@
       "languageVersion": "2.10"
     }
   ],
-  "generated": "2022-05-18T12:22:11.974896Z",
+  "generated": "2022-05-22T08:41:32.301490Z",
   "generator": "pub",
   "generatorVersion": "2.15.1"
 }

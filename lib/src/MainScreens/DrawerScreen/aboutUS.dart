@@ -4,6 +4,7 @@ import 'package:beauty_salon/src/MainWidgets/route.dart';
 import 'package:beauty_salon/src/provider/genral/aboutProvider.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_html/flutter_html.dart';
 import 'package:provider/provider.dart';
 
 class AboutUs extends StatefulWidget {
@@ -14,7 +15,7 @@ class AboutUs extends StatefulWidget {
 class _AboutUsState extends State<AboutUs> {
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return CustomScaffold(
       appBar: PreferredSize(
           preferredSize:const Size.fromHeight(105.0),
           child: Stack(
@@ -86,7 +87,16 @@ class _AboutUsState extends State<AboutUs> {
               const SizedBox(height: 40,),
               Padding(
                 padding: const EdgeInsets.all(8.0),
-                child:  Text("هذا النص هو مثال لنص يمكن أن يستبدل في sam هذا النص هو مثال لنص يمكن أن يستبدل",
+                child:
+                // Html(
+                //   data: '${about.aboutModle.appInfo.aboutApp}',
+                //   // defaultTextStyle:
+                //   //     TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
+                //   // customTextAlign: (c) => TextAlign.right,
+                // ),
+
+
+                Text( "about.aboutModle.appInfo.aboutApp",
                   style: TextStyle(
                       fontFamily: 'DINNextLTW232',
                       color: Color(0xff202020),

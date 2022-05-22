@@ -1,5 +1,6 @@
 
 import 'package:beauty_salon/src/Helpers/connectivity_service.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -52,7 +53,8 @@ class _CustomScaffoldState extends State<CustomScaffold> {
                 if (dataSnapshot.error != null) {
                   print(dataSnapshot.error);
                   return Center(
-                    child: Text('هناك خطا يرجي اعادة المحاولة'),
+                    child: Text(tr("There is an error please try again")),
+                    // child: Text('هناك خطا يرجي اعادة المحاولة'),
                   );
                 } else {
                   return dataSnapshot.data.data == null ||
@@ -74,7 +76,7 @@ class _CustomScaffoldState extends State<CustomScaffold> {
             },
           )
               : Center(
-            child: Text("يرجى التأكد من أنك متصل بالإنترنت"),
+            child: Text(tr("Please make sure you are connected to the internet")),
           )),
     );
   }
