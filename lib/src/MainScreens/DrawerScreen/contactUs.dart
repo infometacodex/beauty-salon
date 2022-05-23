@@ -15,6 +15,11 @@ class ContactUs extends StatefulWidget {
 
 class _ContactUsState extends State<ContactUs> {
   @override
+  void initState() {
+    Provider.of<AboutProvider>(context, listen: false).aboutApp();
+    super.initState();
+  }
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
         appBar: PreferredSize(
@@ -66,169 +71,172 @@ class _ContactUsState extends State<ContactUs> {
                 )),
               ],
             )),
-        body: SingleChildScrollView(
-          child: Padding(
-            padding: const EdgeInsets.only(left: 20, right: 20),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const SizedBox(
-                  height: 30,
-                ),
-                Center(
-                  child: SizedBox(
-                    height: 200,
-                    child: Image.asset(
-                      "assets/images/contactIllustration.png",
-                      fit: BoxFit.fill,
-                    ),
+        body: Consumer<AboutProvider>(builder: (context, about, child) {
+          return SingleChildScrollView(
+            child: Padding(
+              padding: const EdgeInsets.only(left: 20, right: 20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const SizedBox(
+                    height: 30,
                   ),
-                ),
-                const SizedBox(
-                  height: 50,
-                ),
-                 Text(tr("Our phone numbers"),
-                    style:const TextStyle(
-                      fontFamily: 'DINNextLTW232',
-                      color: Color(0xff202020),
-                      fontSize: 18,
-                      fontWeight: FontWeight.w700,
-                      fontStyle: FontStyle.normal,
-                      letterSpacing: 0.528,
-                    )),
-                Padding(
-                  padding: const EdgeInsets.only(top: 20, bottom: 10),
-                  child: InkWell(
-                    onTap: () => launch("tel://01017261153"),
-                    child: Container(
-                      height: 50,
-                      decoration: BoxDecoration(
-                          color:const Color(0xffffffff),
-                          border: Border.all(color:const Color(0xff707070)),
-                          borderRadius: BorderRadius.circular(10)),
-                      child: Padding(
-                        padding: const EdgeInsets.only(left: 15, right: 15),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: const [
-                            Text("01017261153",
-                                style: TextStyle(
-                                  fontFamily: 'DINNextLTW232',
-                                  color: Color(0xff202020),
-                                  fontSize: 17,
-                                  fontWeight: FontWeight.w400,
-                                  fontStyle: FontStyle.normal,
-                                )),
-                            Icon(Icons.call_outlined)
-                          ],
-                        ),
+                  Center(
+                    child: SizedBox(
+                      height: 200,
+                      child: Image.asset(
+                        "assets/images/contactIllustration.png",
+                        fit: BoxFit.fill,
                       ),
                     ),
                   ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.only(top: 5, bottom: 10),
-                  child: InkWell(
-                    onTap: () => launch("tel://01017261153"),
-                    child: Container(
-                      height: 50,
-                      decoration: BoxDecoration(
-                          color:const Color(0xffffffff),
-                          border: Border.all(color:const Color(0xff707070)),
-                          borderRadius: BorderRadius.circular(10)),
-                      child: Padding(
-                        padding: const EdgeInsets.only(left: 15, right: 15),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children:const [
-                             Text("01017261153",
-                                style: TextStyle(
-                                  fontFamily: 'DINNextLTW232',
-                                  color: Color(0xff202020),
-                                  fontSize: 17,
-                                  fontWeight: FontWeight.w400,
-                                  fontStyle: FontStyle.normal,
-                                )),
-                            Icon(Icons.call_outlined)
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.only(top: 5, bottom: 5),
-                  child: InkWell(
-                    onTap: () => launch("tel://01017261153"),
-                    child: Container(
-                      height: 50,
-                      decoration: BoxDecoration(
-                          color:const Color(0xffffffff),
-                          border: Border.all(color:const Color(0xff707070)),
-                          borderRadius: BorderRadius.circular(10)),
-                      child: Padding(
-                        padding: const EdgeInsets.only(left: 15, right: 15),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children:const [
-                             Text("01017261153",
-                                style: TextStyle(
-                                  fontFamily: 'DINNextLTW232',
-                                  color: Color(0xff202020),
-                                  fontSize: 17,
-                                  fontWeight: FontWeight.w400,
-                                  fontStyle: FontStyle.normal,
-                                )),
-                            Icon(Icons.call_outlined)
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-                const SizedBox(
-                  height: 25,
-                ),
-                 Text(tr("Technical support mail"),
-                    style:const TextStyle(
-                      fontFamily: 'DINNextLTW232',
-                      color: Color(0xff202020),
-                      fontSize: 18,
-                      fontWeight: FontWeight.w700,
-                      fontStyle: FontStyle.normal,
-                      letterSpacing: 0.528,
-                    )),
-                Padding(
-                  padding: const EdgeInsets.only(top: 25, bottom: 25),
-                  child: Container(
+                  const SizedBox(
                     height: 50,
-                    decoration: BoxDecoration(
-                        color:const Color(0xffffffff),
-                        border: Border.all(color:const Color(0xff707070)),
-                        borderRadius: BorderRadius.circular(10)),
-                    child: Padding(
-                      padding: const EdgeInsets.only(left: 15, right: 15),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children:const [
-                          Text("email@example.com",
-                              style: TextStyle(
-                                fontFamily: 'DINNextLTW232',
-                                color: Color(0xff202020),
-                                fontSize: 17,
-                                fontWeight: FontWeight.w400,
-                                fontStyle: FontStyle.normal,
-                              )),
-                          Icon(Icons.email)
-                        ],
+                  ),
+                  Text(tr("Our phone numbers"),
+                      style:const TextStyle(
+                        fontFamily: 'DINNextLTW232',
+                        color: Color(0xff202020),
+                        fontSize: 18,
+                        fontWeight: FontWeight.w700,
+                        fontStyle: FontStyle.normal,
+                        letterSpacing: 0.528,
+                      )),
+                  Padding(
+                    padding: const EdgeInsets.only(top: 20, bottom: 10),
+                    child: InkWell(
+                      onTap: () => launch("tel://" + about.aboutModle.appInfo.mobile),
+                      child: Container(
+                        height: 50,
+                        decoration: BoxDecoration(
+                            color:const Color(0xffffffff),
+                            border: Border.all(color:const Color(0xff707070)),
+                            borderRadius: BorderRadius.circular(10)),
+                        child: Padding(
+                          padding: const EdgeInsets.only(left: 15, right: 15),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text( about.aboutModle.appInfo.mobile,
+                                  style: TextStyle(
+                                    fontFamily: 'DINNextLTW232',
+                                    color: Color(0xff202020),
+                                    fontSize: 17,
+                                    fontWeight: FontWeight.w400,
+                                    fontStyle: FontStyle.normal,
+                                  )),
+                              Icon(Icons.call_outlined)
+                            ],
+                          ),
+                        ),
                       ),
                     ),
                   ),
-                ),
-              ],
+                  Padding(
+                    padding: const EdgeInsets.only(top: 5, bottom: 10),
+                    child: InkWell(
+                      onTap: () => launch("tel://" + about.aboutModle.appInfo.telepon),
+                      child: Container(
+                        height: 50,
+                        decoration: BoxDecoration(
+                            color:const Color(0xffffffff),
+                            border: Border.all(color:const Color(0xff707070)),
+                            borderRadius: BorderRadius.circular(10)),
+                        child: Padding(
+                          padding: const EdgeInsets.only(left: 15, right: 15),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text( about.aboutModle.appInfo.telepon,
+                                  style: TextStyle(
+                                    fontFamily: 'DINNextLTW232',
+                                    color: Color(0xff202020),
+                                    fontSize: 17,
+                                    fontWeight: FontWeight.w400,
+                                    fontStyle: FontStyle.normal,
+                                  )),
+                              Icon(Icons.call_outlined)
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                  // Padding(
+                  //   padding: const EdgeInsets.only(top: 5, bottom: 5),
+                  //   child: InkWell(
+                  //     onTap: () => launch("tel://01017261153"),
+                  //     child: Container(
+                  //       height: 50,
+                  //       decoration: BoxDecoration(
+                  //           color:const Color(0xffffffff),
+                  //           border: Border.all(color:const Color(0xff707070)),
+                  //           borderRadius: BorderRadius.circular(10)),
+                  //       child: Padding(
+                  //         padding: const EdgeInsets.only(left: 15, right: 15),
+                  //         child: Row(
+                  //           mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  //           children:const [
+                  //             Text("01017261153",
+                  //                 style: TextStyle(
+                  //                   fontFamily: 'DINNextLTW232',
+                  //                   color: Color(0xff202020),
+                  //                   fontSize: 17,
+                  //                   fontWeight: FontWeight.w400,
+                  //                   fontStyle: FontStyle.normal,
+                  //                 )),
+                  //             Icon(Icons.call_outlined)
+                  //           ],
+                  //         ),
+                  //       ),
+                  //     ),
+                  //   ),
+                  // ),
+                  const SizedBox(
+                    height: 25,
+                  ),
+                  Text(tr("Technical support mail"),
+                      style:const TextStyle(
+                        fontFamily: 'DINNextLTW232',
+                        color: Color(0xff202020),
+                        fontSize: 18,
+                        fontWeight: FontWeight.w700,
+                        fontStyle: FontStyle.normal,
+                        letterSpacing: 0.528,
+                      )),
+                  Padding(
+                    padding: const EdgeInsets.only(top: 25, bottom: 25),
+                    child: Container(
+                      height: 50,
+                      decoration: BoxDecoration(
+                          color:const Color(0xffffffff),
+                          border: Border.all(color:const Color(0xff707070)),
+                          borderRadius: BorderRadius.circular(10)),
+                      child: Padding(
+                        padding: const EdgeInsets.only(left: 15, right: 15),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(about.aboutModle.appInfo.email,
+                                style: TextStyle(
+                                  fontFamily: 'DINNextLTW232',
+                                  color: Color(0xff202020),
+                                  fontSize: 17,
+                                  fontWeight: FontWeight.w400,
+                                  fontStyle: FontStyle.normal,
+                                )),
+                            Icon(Icons.email)
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ),
-          ),
-        ));
+          );
+        })
+      );
   }
 
   // _sendWhatsApp() async {

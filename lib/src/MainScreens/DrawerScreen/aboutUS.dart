@@ -14,8 +14,13 @@ class AboutUs extends StatefulWidget {
 
 class _AboutUsState extends State<AboutUs> {
   @override
+  void initState() {
+    Provider.of<AboutProvider>(context, listen: false).aboutApp();
+    super.initState();
+  }
+  @override
   Widget build(BuildContext context) {
-    return CustomScaffold(
+    return Scaffold(
       appBar: PreferredSize(
           preferredSize:const Size.fromHeight(105.0),
           child: Stack(
@@ -88,25 +93,25 @@ class _AboutUsState extends State<AboutUs> {
               Padding(
                 padding: const EdgeInsets.all(8.0),
                 child:
-                // Html(
-                //   data: '${about.aboutModle.appInfo.aboutApp}',
-                //   // defaultTextStyle:
-                //   //     TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
-                //   // customTextAlign: (c) => TextAlign.right,
-                // ),
-
-
-                Text( "about.aboutModle.appInfo.aboutApp",
-                  style: TextStyle(
-                      fontFamily: 'DINNextLTW232',
-                      color: Color(0xff202020),
-                      fontSize: 17,
-                      fontWeight: FontWeight.w400,
-                      fontStyle: FontStyle.normal,
-
-
-                    )
+                Html(
+                  data: '${about.aboutModle.appInfo.aboutApp}',
+                  defaultTextStyle:
+                      TextStyle(fontWeight: FontWeight.w400, fontSize: 17, fontFamily: 'DINNextLTW232', color: Color(0xff202020),),
+                  customTextAlign: (c) => TextAlign.right,
                 ),
+
+
+                // Text( "about.aboutModle.appInfo.aboutApp",
+                //   style: TextStyle(
+                //       fontFamily: 'DINNextLTW232',
+                //       color: Color(0xff202020),
+                //       fontSize: 17,
+                //       fontWeight: FontWeight.w400,
+                //       fontStyle: FontStyle.normal,
+                //
+                //
+                //     )
+                // ),
               )
             ],
           ),
