@@ -1,9 +1,12 @@
 import 'package:beauty_salon/src/MainScreens/home/widget/HomeOfferCard.dart';
 import 'package:beauty_salon/src/MainScreens/search%20screen/SearchScreen.dart';
+import 'package:beauty_salon/src/MainWidgets/customScaffold.dart';
 import 'package:beauty_salon/src/MainWidgets/route.dart';
+import 'package:beauty_salon/src/provider/Home/HomeProvider.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:provider/provider.dart';
 import 'widget/homeSearchWidget.dart';
 import 'widget/HomeTopRatedCard.dart';
 
@@ -13,6 +16,11 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+  @override
+  void initState() {
+    Provider.of<HomeProvider>(context, listen: false).allBarbersAPI();
+    super.initState();
+  }
   @override
   Widget build(BuildContext context) {
     return SafeArea(
@@ -68,142 +76,150 @@ class _HomeScreenState extends State<HomeScreen> {
               ],
             )
           ),
-        body: ListView(
-          children: [
-            Padding(
-              padding: const EdgeInsets.all(15.0),
-              child:  InkWell(
-                onTap: (){
-                  push(SearchScreen());
-                },
-                child: Container(
-                    height: 44,
-                    decoration:  BoxDecoration(
-                        color:const Color(0x0c000000),
-                        borderRadius: BorderRadius.circular(10)
-                    ),
-                  child: Padding(
-                    padding: const EdgeInsets.only(left: 10,right: 10),
-                    child: Row(
-                      children: [
-                        SizedBox(
-                          height: 20,width: 20,
-                          child: SvgPicture.asset("assets/icon/search.svg"),
-                        ),
-                        const SizedBox(width: 15,),
-                         Text(tr("Search for a barber"),
-                            style:const TextStyle(
-                              fontFamily: 'DINNextLTW232',
-                              color: Color(0xff8a8a8a),
-                              fontSize: 14,
-                              fontWeight: FontWeight.w400,
-                              fontStyle: FontStyle.normal,
+          // onRefresh: () {
+          //   setState(() {});
+          // },
+          // service: Provider.of<HomeProvider>(context, listen: false).allBarbersAPI(),
+          body: Consumer<HomeProvider>(builder: (context, snapshot, child) {
+            return  ListView(
+              children: [
+                Padding(
+                  padding: const EdgeInsets.all(15.0),
+                  child:  InkWell(
+                    onTap: (){
+                      push(SearchScreen());
+                    },
+                    child: Container(
+                      height: 44,
+                      decoration:  BoxDecoration(
+                          color:const Color(0x0c000000),
+                          borderRadius: BorderRadius.circular(10)
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.only(left: 10,right: 10),
+                        child: Row(
+                          children: [
+                            SizedBox(
+                              height: 20,width: 20,
+                              child: SvgPicture.asset("assets/icon/search.svg"),
+                            ),
+                            const SizedBox(width: 15,),
+                            Text(tr("Search for a barber"),
+                                style:const TextStyle(
+                                  fontFamily: 'DINNextLTW232',
+                                  color: Color(0xff8a8a8a),
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w400,
+                                  fontStyle: FontStyle.normal,
+                                )
                             )
-                        )
-                      ],
+                          ],
+                        ),
+                      ),
                     ),
                   ),
                 ),
-              ),
-            ),
-            SizedBox(height: 10),
-            Padding(
-              padding: const EdgeInsets.only(top: 8,bottom: 8,left: 15,right: 15),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                   Text(tr("Top Rated"),
-                      style:const TextStyle(
-                        fontFamily: 'DINNextLTW232',
-                        color: Color(0xff202020),
-                        fontSize: 18,
-                        fontWeight: FontWeight.w700,
-                        fontStyle: FontStyle.normal,
-                        letterSpacing: 0.528,
+                SizedBox(height: 10),
+                Padding(
+                  padding: const EdgeInsets.only(top: 8,bottom: 8,left: 15,right: 15),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(tr("Top Rated"),
+                          style:const TextStyle(
+                            fontFamily: 'DINNextLTW232',
+                            color: Color(0xff202020),
+                            fontSize: 18,
+                            fontWeight: FontWeight.w700,
+                            fontStyle: FontStyle.normal,
+                            letterSpacing: 0.528,
 
-                      )
+                          )
+                      ),
+                      InkWell(
+                          onTap: (){
+
+                          },
+                          child: Text(tr("view all"),
+                              style:const TextStyle(
+                                fontFamily: 'DINNextLTW232',
+                                color: Color(0xff46095c),
+                                fontSize: 15,
+                                fontWeight: FontWeight.w500,
+                                fontStyle: FontStyle.normal,
+                                letterSpacing: 0.36,
+
+                              )
+                          )
+                      ),
+                    ],),
+                ),
+                const SizedBox(height: 10),
+                Padding(
+                  padding: const EdgeInsets.only(left: 15,right: 15),
+                  child: Container(
+                    height: 250,
+                    child: ListView.builder(
+                        reverse: true,
+                        shrinkWrap: true,
+                        scrollDirection: Axis.horizontal,
+                        itemCount: snapshot.allBarbersModel.stores.length,
+                        itemBuilder: (c, index) => HomeTopRatedCard(store: snapshot.allBarbersModel.stores[index],)),
                   ),
-                   InkWell(
-                     onTap: (){
+                ),
+                const SizedBox(height: 10),
+                Padding(
+                  padding: const EdgeInsets.only(top: 8,bottom: 8,left: 15,right: 15),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(tr("Offers and discounts"),
+                          style:const TextStyle(
+                            fontFamily: 'DINNextLTW232',
+                            color: Color(0xff202020),
+                            fontSize: 18,
+                            fontWeight: FontWeight.w700,
+                            fontStyle: FontStyle.normal,
+                            letterSpacing: 0.528,
 
-                     },
-                     child: Text(tr("view all"),
-                       style:const TextStyle(
-                         fontFamily: 'DINNextLTW232',
-                         color: Color(0xff46095c),
-                         fontSize: 15,
-                         fontWeight: FontWeight.w500,
-                         fontStyle: FontStyle.normal,
-                         letterSpacing: 0.36,
+                          )
+                      ),
+                      InkWell(
+                          onTap: (){
 
-                       )
-                   )
-                   ),
-              ],),
-            ),
-            const SizedBox(height: 10),
-            Padding(
-              padding: const EdgeInsets.only(left: 15,right: 15),
-              child: Container(
-                height: 250,
-                child: ListView.builder(
-                    reverse: true,
-                    shrinkWrap: true,
-                    scrollDirection: Axis.horizontal,
-                    itemCount: 5,
-                    itemBuilder: (c, index) => HomeTopRatedCard()),
-              ),
-            ),
-            const SizedBox(height: 10),
-            Padding(
-              padding: const EdgeInsets.only(top: 8,bottom: 8,left: 15,right: 15),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                   Text(tr("Offers and discounts"),
-                      style:const TextStyle(
-                        fontFamily: 'DINNextLTW232',
-                        color: Color(0xff202020),
-                        fontSize: 18,
-                        fontWeight: FontWeight.w700,
-                        fontStyle: FontStyle.normal,
-                        letterSpacing: 0.528,
+                          },
+                          child: Text(tr("view all"),
+                              style:const TextStyle(
+                                fontFamily: 'DINNextLTW232',
+                                color: Color(0xff46095c),
+                                fontSize: 15,
+                                fontWeight: FontWeight.w500,
+                                fontStyle: FontStyle.normal,
+                                letterSpacing: 0.36,
 
-                      )
+                              )
+                          )
+                      ),
+                    ],),
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(left: 15,right: 15),
+                  child: Container(
+                    height: 150,
+                    child: ListView.builder(
+                        reverse: true,
+                        shrinkWrap: true,
+                        scrollDirection: Axis.horizontal,
+                        itemCount: 5,
+                        itemBuilder: (c, index) => HomeOfferCard()),
                   ),
-                  InkWell(
-                    onTap: (){
+                ),
+                SizedBox(height: 40),
+              ],
+            );
+          })
 
-                    },
-                    child: Text(tr("view all"),
-                        style:const TextStyle(
-                          fontFamily: 'DINNextLTW232',
-                          color: Color(0xff46095c),
-                          fontSize: 15,
-                          fontWeight: FontWeight.w500,
-                          fontStyle: FontStyle.normal,
-                          letterSpacing: 0.36,
 
-                        )
-                    )
-                  ),
-                ],),
-            ),
-            Padding(
-                padding: const EdgeInsets.only(left: 15,right: 15),
-              child: Container(
-                height: 150,
-                child: ListView.builder(
-                    reverse: true,
-                    shrinkWrap: true,
-                    scrollDirection: Axis.horizontal,
-                    itemCount: 5,
-                    itemBuilder: (c, index) => HomeOfferCard()),
-              ),
-            ),
-            SizedBox(height: 40),
-          ],
-        ),
       ),
     );
   }

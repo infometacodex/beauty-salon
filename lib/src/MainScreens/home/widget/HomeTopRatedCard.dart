@@ -1,16 +1,25 @@
 
+import 'package:beauty_salon/common.dart';
 import 'package:beauty_salon/src/MainScreens/Single%20Salon%20Screens/SingleSalonScreen.dart';
+import 'package:beauty_salon/src/MainWidgets/networkImage.dart';
 import 'package:beauty_salon/src/MainWidgets/route.dart';
+import 'package:beauty_salon/src/app.dart';
+import 'package:beauty_salon/src/modle/Home/AllBarbersModel.dart';
+import 'package:easy_localization/src/public_ext.dart';
 import 'package:flutter/material.dart';
 
 
 class HomeTopRatedCard extends StatelessWidget {
+  final Store store;
+
+  const HomeTopRatedCard({Key key,this.store,}) : super(key: key);
   @override
   Widget build(BuildContext context) {
+    var lang = appContext.locale.languageCode;
     return Padding(
       padding: const EdgeInsets.all(8.0),
       child: InkWell(
-        onTap: ()=>push( SingleSalonScreen()),
+        onTap: ()=>push( SingleSalonScreen(store: store,)),
         child: Container(
             width: 270,
            decoration:  BoxDecoration(
@@ -34,13 +43,10 @@ class HomeTopRatedCard extends StatelessWidget {
                     width: 270,
                     decoration:
                         BoxDecoration(borderRadius: BorderRadius.circular(10)),
-                    child: Image.asset(
-                      "assets/images/4.png",
-                      fit: BoxFit.fill,
-                    ),
-                    // CustomImageNetwork(
-                    //     image:
-                    //         "https://image.shutterstock.com/image-illustration/3d-illustration-newly-built-luxury-260nw-1932966368.jpg"),
+                    child:ClipRRect(
+                      borderRadius: BorderRadius.circular(10),
+                      child: Image.network(AppConfig.MAIN_Image_URL+store.mainImage,fit: BoxFit.fill,),
+                    )
                   ),
                 ),
               ),
@@ -60,11 +66,15 @@ class HomeTopRatedCard extends StatelessWidget {
                             ),
                           child: ClipRRect(
                             borderRadius: BorderRadius.circular(11.0),
-                            child: Image.asset("assets/images/4.png", fit: BoxFit.fill,),
+                            child: CustomImageNetwork(image: AppConfig.MAIN_Image_URL+store.mainImage),
+
+                            // child: Image.asset("assets/images/4.png", fit: BoxFit.fill,),
                           )
                         ),
                         const SizedBox(width: 5,),
-                        const Text("صالون السعادة",
+                        Text( lang == "ar" ?
+                        store.storeName.length > 20 ? '${store.storeName.substring(0, 20)}...' : store.storeName
+                            :store.storeNameEn.length > 20 ? '${store.storeNameEn.substring(0, 20)}...' : store.storeNameEn,
                             style: TextStyle(
                               fontFamily: 'DINNextLTW232',
                               color: Color(0xff46095c),
@@ -84,7 +94,7 @@ class HomeTopRatedCard extends StatelessWidget {
                             child:Image.asset("assets/images/rate.png",fit: BoxFit.fill,)
                          ),
                           const SizedBox(width: 5),
-                          const Text("5.0",
+                           Text(store.rating.toDouble().toString(),
                              style: TextStyle(
                                fontFamily: 'DINNextLTW232',
                                color: Color(0xffffad1e),
@@ -120,8 +130,11 @@ class HomeTopRatedCard extends StatelessWidget {
                           )
                         ),
                         const SizedBox(width: 5,),
-                        const  Text("شارع الفيصلية - تبوك",
-                            style: TextStyle(
+
+                         Text( lang == "ar" ?
+                             store.address.length > 40 ? '${store.address.substring(0, 40)}...' : store.address
+                             :store.addressEn.length > 40 ? '${store.addressEn.substring(0, 40)}...' : store.addressEn,
+                              style: TextStyle(
                               fontFamily: 'DINNextLTW23',
                               color: Color(0xff3a3a3a),
                               fontSize: 13,

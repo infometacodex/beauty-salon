@@ -66,3 +66,24 @@ class Member {
     "m_image": mImage == null ? null : mImage,
   };
 }
+
+
+class ContactUsModel {
+  ContactUsModel({
+    this.success,
+    this.message,
+  });
+
+  int success;
+  String message;
+
+  factory ContactUsModel.fromJson(Map<String, dynamic> json) => ContactUsModel(
+    success: json["success"] == null ? null : json["success"],
+    message: json["message"] == null ? null : json["message"],
+  );
+
+  Map<String, dynamic> toJson() => {
+    "success": success == null ? null : success,
+    "message": message == null ? null : message,
+  };
+}

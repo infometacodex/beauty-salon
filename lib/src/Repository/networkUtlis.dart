@@ -30,7 +30,7 @@ class NetworkUtil with ChangeNotifier {
                     "content-type":"application/json",
                     "Authorization":
                         "Bearer ${userModel == null ? null : userModel.token}",
-                    // "Content-Language": localization.currentLanguage.toString(),
+                    // "Content-Language":  appContext.locale.languageCod,
                     // "Content-Country": 1,
                     // "x-api-key": "mwDA9w"
                   }));

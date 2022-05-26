@@ -1,3 +1,4 @@
+import 'package:beauty_salon/src/provider/Home/HomeProvider.dart';
 import 'package:beauty_salon/src/provider/genral/aboutProvider.dart';
 import 'package:beauty_salon/src/splach_page.dart';
 import 'package:country_code_picker/country_localizations.dart';
@@ -20,6 +21,7 @@ class MyApp extends StatelessWidget {
           ChangeNotifierProvider(create: (_) => NetworkUtil()),
           ChangeNotifierProvider(create: (_) => AboutProvider()),
           ChangeNotifierProvider(create: (_) => AuthProvider()),
+          ChangeNotifierProvider(create: (_) => HomeProvider()),
           StreamProvider<ConnectivityStatus>(
               create: (_) =>
               ConnectivityService().connectionStatusController.stream,
