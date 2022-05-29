@@ -12,7 +12,7 @@ class AboutProvider extends ChangeNotifier {
   AboutModle aboutModle;
 
   aboutApp() async {
-    Response res = await _util.get("getAppinfo");
+    Response res = await _util.get("Api/getAppinfo");
     if (res.statusCode == 200) {
       print("getAppinfo success");
       aboutModle = AboutModle.fromJson(res.data);

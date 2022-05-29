@@ -1,10 +1,14 @@
 
 import 'package:beauty_salon/src/MainScreens/Single%20Salon%20Screens/SingleSalonScreen.dart';
 import 'package:beauty_salon/src/MainWidgets/route.dart';
+import 'package:beauty_salon/src/modle/Home/SearchBarberModel.dart';
 import 'package:flutter/material.dart';
 
 
 class SearchCard extends StatelessWidget {
+  final SearchBarberModel model;
+
+  const SearchCard({Key key,this.model,}) : super(key: key);
   @override
   Widget build(BuildContext context) {
     return Padding(

@@ -161,7 +161,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                   style:const TextStyle(
                                     fontFamily: 'DINNextLTW232',
                                     color: Color(0xff46095c),
-                                    fontSize: 15,
+                                    fontSize: 13,
                                     fontWeight: FontWeight.w500,
                                     fontStyle: FontStyle.normal,
                                     letterSpacing: 0.36,
@@ -174,7 +174,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                 style:const TextStyle(
                                   fontFamily: 'DINNextLTW232',
                                   color: Color(0xff3a3a3a),
-                                  fontSize: 15,
+                                  fontSize: 13,
                                   fontWeight: FontWeight.w400,
                                   fontStyle: FontStyle.normal,
                                   letterSpacing: 0.36,

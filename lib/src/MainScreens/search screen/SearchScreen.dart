@@ -3,8 +3,10 @@ import 'package:beauty_salon/src/MainScreens/search%20screen/widget/AltasnifHasa
 import 'package:beauty_salon/src/MainScreens/search%20screen/widget/SearchCard.dart';
 import 'package:beauty_salon/src/MainScreens/search%20screen/widget/SortByDialog.dart';
 import 'package:beauty_salon/src/MainWidgets/route.dart';
+import 'package:beauty_salon/src/provider/Home/HomeProvider.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class SearchScreen extends StatefulWidget {
   const SearchScreen({Key key}) : super(key: key);
@@ -14,6 +16,11 @@ class SearchScreen extends StatefulWidget {
 }
 
 class _SearchScreenState extends State<SearchScreen> {
+  @override
+  void initState() {
+    // Provider.of<HomeProvider>(context, listen: false).searchBarberAPI("", "");
+    super.initState();
+  }
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -67,90 +74,94 @@ class _SearchScreenState extends State<SearchScreen> {
               )),
             ],
           )),
-      body: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.all(18.0),
-            child: HomeSearchWidget(),
-          ),
-          Padding(
-            padding: const EdgeInsets.only(left: 18, right: 18, bottom: 15),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                InkWell(
-                  onTap: () {
-                    showDialog(
-                        context: context,
-                        builder: (_) {
-                          return   AltasnifHasabDialog();
-                        });
-                  },
-                  child: Row(
-                    children: [
-                       Text(tr("Category by"),
-                          style:const TextStyle(
-                            fontFamily: 'DINNextLTW232',
-                            color: Color(0xff46095c),
-                            fontSize: 15,
-                            fontWeight: FontWeight.w500,
-                            fontStyle: FontStyle.normal,
-                            letterSpacing: 0.432,
-                          )),
-                      const SizedBox(
-                        width: 15,
-                      ),
-                      SizedBox(
-                        width: 25,
-                        height: 25,
-                        child: Image.asset("assets/images/filterIcon.png"),
-                      ),
-                    ],
-                  ),
-                ),
-                InkWell(
-                  onTap: () {
-                    showDialog(
-                        context: context,
-                        builder: (_) {
-                          return SortByDialog();
-                        });
-                  },
-                  child: Row(
-                    children: [
-                       Text(tr("Sort by"),
-                          style:const TextStyle(
-                            fontFamily: 'DINNextLTW232',
-                            color: Color(0xff46095c),
-                            fontSize: 15,
-                            fontWeight: FontWeight.w500,
-                            fontStyle: FontStyle.normal,
-                            letterSpacing: 0.432,
-                          )),
-                      const SizedBox(
-                        width: 15,
-                      ),
-                      SizedBox(
-                        width: 25,
-                        height: 25,
-                        child: Image.asset("assets/images/sortIcon.png"),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
+      body: Consumer<HomeProvider>(builder: (context, snapshot, child) {
+        return  Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.all(18.0),
+              child: HomeSearchWidget(),
             ),
-          ),
-          Expanded(
-              child: ListView.builder(
-                  addAutomaticKeepAlives: true,
-                  itemCount: 10,
-                  itemBuilder: (c, index) => Padding(
-                      padding:
-                          const EdgeInsets.only(right: 15.0, left: 15, top: 10),
-                      child: SearchCard())))
-        ],
-      ),
+            Padding(
+              padding: const EdgeInsets.only(left: 18, right: 18, bottom: 15),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  InkWell(
+                    onTap: () {
+                      showDialog(
+                          context: context,
+                          builder: (_) {
+                            return   AltasnifHasabDialog();
+                          });
+                    },
+                    child: Row(
+                      children: [
+                        Text(tr("Category by"),
+                            style:const TextStyle(
+                              fontFamily: 'DINNextLTW232',
+                              color: Color(0xff46095c),
+                              fontSize: 15,
+                              fontWeight: FontWeight.w500,
+                              fontStyle: FontStyle.normal,
+                              letterSpacing: 0.432,
+                            )),
+                        const SizedBox(
+                          width: 15,
+                        ),
+                        SizedBox(
+                          width: 25,
+                          height: 25,
+                          child: Image.asset("assets/images/filterIcon.png"),
+                        ),
+                      ],
+                    ),
+                  ),
+                  InkWell(
+                    onTap: () {
+                      showDialog(
+                          context: context,
+                          builder: (_) {
+                            return SortByDialog();
+                          });
+                    },
+                    child: Row(
+                      children: [
+                        Text(tr("Sort by"),
+                            style:const TextStyle(
+                              fontFamily: 'DINNextLTW232',
+                              color: Color(0xff46095c),
+                              fontSize: 15,
+                              fontWeight: FontWeight.w500,
+                              fontStyle: FontStyle.normal,
+                              letterSpacing: 0.432,
+                            )),
+                        const SizedBox(
+                          width: 15,
+                        ),
+                        SizedBox(
+                          width: 25,
+                          height: 25,
+                          child: Image.asset("assets/images/sortIcon.png"),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Expanded(
+                child: ListView.builder(
+                    addAutomaticKeepAlives: true,
+                    itemCount: 10,
+                    itemBuilder: (c, index) => Padding(
+                        padding:
+                        const EdgeInsets.only(right: 15.0, left: 15, top: 10),
+                        child: SearchCard())))
+                        // child: SearchCard(model: snapshot.searchBarberList[index],))))
+          ],
+        );
+      })
+
     );
   }
 }

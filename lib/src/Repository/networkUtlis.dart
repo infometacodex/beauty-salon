@@ -1,7 +1,9 @@
 import 'package:beauty_salon/src/MainScreens/auth/login.dart';
 import 'package:beauty_salon/src/MainWidgets/route.dart';
+import 'package:beauty_salon/src/app.dart';
 import 'package:beauty_salon/src/modle/auth/userModle.dart';
 import 'package:dio/dio.dart';
+import 'package:easy_localization/src/public_ext.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -28,11 +30,10 @@ class NetworkUtil with ChangeNotifier {
                   {
                     "Accept":"application/json",
                     "content-type":"application/json",
+                    "lang": appContext.locale.languageCode,
+                    "type":"1",//1 as man  2 as women
                     "Authorization":
-                        "Bearer ${userModel == null ? null : userModel.token}",
-                    // "Content-Language":  appContext.locale.languageCod,
-                    // "Content-Country": 1,
-                    // "x-api-key": "mwDA9w"
+                    "Bearer ${userModel == null ? null : userModel.token}",
                   }));
     } on DioError catch (e) {
       if (e.response != null) {
@@ -42,7 +43,6 @@ class NetworkUtil with ChangeNotifier {
     }
     return handleResponse(response, navigator.currentContext);
   }
-
   Future<Response>  post(String url,
       {Map headers, FormData body, encoding}) async {
     var response;
@@ -92,6 +92,8 @@ class NetworkUtil with ChangeNotifier {
                 {
                   "Accept":"application/json",
                   "content-type":"application/json",
+                  "lang": appContext.locale.languageCode,
+                  "type":"1",//1 as man  2 as women
                   "Authorization":
                   "Bearer ${userModel == null ? null : userModel.token}",
                   // "Content-Language": localization.currentLanguage.toString(),

@@ -57,8 +57,8 @@ class _CustomScaffoldState extends State<CustomScaffold> {
                     // child: Text('هناك خطا يرجي اعادة المحاولة'),
                   );
                 } else {
-                  return dataSnapshot.data.data == null ||
-                      dataSnapshot.data.data == []
+                  return dataSnapshot.data == null ||
+                      dataSnapshot.data == []
                       ? Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [

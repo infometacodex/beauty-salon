@@ -232,7 +232,7 @@ class _CreateNewOrderScreenState extends State<CreateNewOrderScreen> {
                               style:const TextStyle(
                                 fontFamily: 'DINNextLTW232',
                                 color: Color(0xff8a8a8a),
-                                fontSize: 14,
+                                fontSize: 9,
                                 fontWeight: FontWeight.w400,
                                 fontStyle: FontStyle.normal,
                               )

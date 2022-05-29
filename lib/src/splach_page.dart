@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'MainScreens/auth/login.dart';
-import 'MainScreens/mainPage.dart';
+import 'MainScreens/auth/selectkuafirTypeScreen.dart';
 import 'Repository/networkUtlis.dart';
 import 'package:animated_splash_screen/animated_splash_screen.dart';
 // import 'package:page_transition/page_transition.dart';
@@ -59,7 +59,7 @@ class _SplashPageState extends State<SplashPage>
           'assets/images/logo.png',
           fit: BoxFit.contain,
         ),
-        nextScreen: NetworkUtil.userModel.member.userId == null ? LoginScreen() : MainPage(index: 0),
+        nextScreen: NetworkUtil.userModel.member.userId == null ? LoginScreen() : selectkuafirTypeScreen(),
         )
 
     );

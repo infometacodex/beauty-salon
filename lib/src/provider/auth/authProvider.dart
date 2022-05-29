@@ -24,7 +24,7 @@ class AuthProvider extends ChangeNotifier {
 
   login() async {
     CustomProgressDialog().showProgressDialog();
-    Response response = await _utils.post("login_app",
+    Response response = await _utils.post("Api/login_app",
         body: FormData.fromMap({"user_email": email, "user_pass": password}));
 
     if (response.statusCode == 200) {
@@ -51,7 +51,7 @@ class AuthProvider extends ChangeNotifier {
   }
   forgetPassword() async {
     CustomProgressDialog().showProgressDialog();
-    Response response = await _utils.post("ForgetPass",
+    Response response = await _utils.post("Api/ForgetPass",
         body: FormData.fromMap({
           "user_email": email
         }));
@@ -70,7 +70,7 @@ class AuthProvider extends ChangeNotifier {
   }
   singUp() async {
     CustomProgressDialog().showProgressDialog();
-    Response response = await _utils.post("register",
+    Response response = await _utils.post("Api/register",
         body: FormData.fromMap({
           "user_phone": phone,
           "user_pass": password,
@@ -81,12 +81,14 @@ class AuthProvider extends ChangeNotifier {
     userModel = UserModel.fromJson(response.data);
     if (response.statusCode == 200) {
       if (userModel.success == 1) {
-        SharedPreferences _prefs = await SharedPreferences.getInstance();
-        _prefs.setString("userData", json.encode(userModel.toJson()));
-        NetworkUtil.userModel = userModel;
-        print("User Data" + _prefs.get("userData"));
+        // SharedPreferences _prefs = await SharedPreferences.getInstance();
+        // _prefs.setString("userData", json.encode(userModel.toJson()));
+        // NetworkUtil.userModel = userModel;
+        // print("User Data" + _prefs.get("userData"));
+        CustomAlert().toast(title: "تم التسجيل بنجاح يمكنك تسجيل الدخول");
         CustomProgressDialog().hidePr();
-        pushAndRemoveUntil(selectkuafirTypeScreen());
+        // pushAndRemoveUntil(selectkuafirTypeScreen());
+        pop();
       } else {
         CustomProgressDialog().hidePr();
         CustomAlert().toast(title: userModel.message);
@@ -101,7 +103,7 @@ class AuthProvider extends ChangeNotifier {
   String oldPassword;
   changePassword() async {
     CustomProgressDialog().showProgressDialog();
-    Response response = await _utils.post("update_pass",
+    Response response = await _utils.post("Api/update_pass",
         body: FormData.fromMap({
           "current_pass": oldPassword,
           "user_pass": password,
@@ -127,7 +129,7 @@ class AuthProvider extends ChangeNotifier {
       editEmail = NetworkUtil.userModel.member.userEmail;
   editUserData() async {
     CustomProgressDialog().showProgressDialog();
-    Response response = await _utils.post("edit_profile",
+    Response response = await _utils.post("Api/edit_profile",
         body: FormData.fromMap({
           "user_id": NetworkUtil.userModel.member.userId,
           "user_email": NetworkUtil.userModel.member.userEmail,

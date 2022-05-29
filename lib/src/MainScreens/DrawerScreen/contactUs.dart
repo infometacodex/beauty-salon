@@ -1,4 +1,5 @@
 import 'package:beauty_salon/src/MainWidgets/customBtn.dart';
+import 'package:beauty_salon/src/MainWidgets/customScaffold.dart';
 import 'package:beauty_salon/src/MainWidgets/defaultAppbar.dart';
 import 'package:beauty_salon/src/MainWidgets/route.dart';
 import 'package:beauty_salon/src/provider/genral/aboutProvider.dart';
@@ -14,14 +15,10 @@ class ContactUs extends StatefulWidget {
 }
 
 class _ContactUsState extends State<ContactUs> {
-  @override
-  void initState() {
-    Provider.of<AboutProvider>(context, listen: false).aboutApp();
-    super.initState();
-  }
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return CustomScaffold(
         appBar: PreferredSize(
             preferredSize:const Size.fromHeight(105.0),
             child: Stack(
@@ -71,6 +68,10 @@ class _ContactUsState extends State<ContactUs> {
                 )),
               ],
             )),
+        onRefresh: () {
+          setState(() {});
+        },
+        service: Provider.of<AboutProvider>(context, listen: false).aboutApp(),
         body: Consumer<AboutProvider>(builder: (context, about, child) {
           return SingleChildScrollView(
             child: Padding(

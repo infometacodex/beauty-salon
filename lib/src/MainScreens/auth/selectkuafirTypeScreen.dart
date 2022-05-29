@@ -86,7 +86,7 @@ class _selectkuafirTypeScreenState extends State<selectkuafirTypeScreen> {
                                     style:const TextStyle(
                                       fontFamily: 'DINNextLTW232',
                                       color: Color(0xff3a3a3a),
-                                      fontSize: 18,
+                                      fontSize: 15,
                                       fontWeight: FontWeight.w500,
                                       fontStyle: FontStyle.normal,
                                       letterSpacing: 0.432,
@@ -128,7 +128,7 @@ class _selectkuafirTypeScreenState extends State<selectkuafirTypeScreen> {
                                style:const TextStyle(
                                  fontFamily: 'DINNextLTW232',
                                  color: Color(0xff3a3a3a),
-                                 fontSize: 18,
+                                 fontSize: 15,
                                  fontWeight: FontWeight.w500,
                                  fontStyle: FontStyle.normal,
                                  letterSpacing: 0.432,

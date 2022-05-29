@@ -161,8 +161,8 @@ class MyReservationCard extends StatelessWidget {
 
                         },
                         child: Container(
-                            width: 132,
-                            height: 32,
+                            width: 192,
+                            height: 40,
                             decoration:  BoxDecoration(
                                 borderRadius: BorderRadius.circular(10),
                                 gradient:const LinearGradient(
