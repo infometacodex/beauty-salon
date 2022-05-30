@@ -3,7 +3,6 @@ import 'package:beauty_salon/src/MainWidgets/custom_alert.dart';
 import 'package:beauty_salon/src/MainWidgets/custom_progress_dialog.dart';
 import 'package:beauty_salon/src/Repository/networkUtlis.dart';
 import 'package:beauty_salon/src/modle/Home/AllBarbersModel.dart';
-import 'package:beauty_salon/src/modle/Home/SearchBarberModel.dart';
 import 'package:beauty_salon/src/modle/auth/userModle.dart';
 import 'package:beauty_salon/src/provider/GetServicesModel.dart';
 import 'package:dio/dio.dart';
@@ -47,37 +46,38 @@ class HomeProvider extends ChangeNotifier {
   }
 
 
-  // SearchBarberModel searchBarberModel;
-  // List<SearchBarberModel> searchBarberList = [];
-  // searchBarberAPI(String searchWord,String serviceIdFk) async {
-  //   searchBarberList = [];
-  //   CustomProgressDialog().showProgressDialog();
-  //   Response res = await _util.post("Api/search_barber",
-  //       body: FormData.fromMap(
-  //           {"search_word": searchWord,"service_id_fk": serviceIdFk,}));
-  //   print("search_barber "+res.statusCode.toString());
-  //   if (res.statusCode == 200) {
-  //     CustomProgressDialog().hidePr();
-  //     print("search_barber success");
-  //     searchBarberModel = SearchBarberModel.fromJson(res.data);
-  //     // searchBarberList = searchBarberModel as List<SearchBarberModel>;
-  //     return searchBarberModel;
-  //   } else {
-  //     CustomProgressDialog().hidePr();
-  //     print("search_barber error");
-  //     searchBarberModel = SearchBarberModel.fromJson(res.data);
-  //     return searchBarberModel;
-  //   }
-  // }
-
-
+  List<Store> searchBarberList = [];
+  searchBarberAPI(String searchWord,String serviceIdFk) async {
+    searchBarberList = [];
+    // CustomProgressDialog().showProgressDialog();
+    Response res = await _util.post("Api/search_barber",
+        body: FormData.fromMap(
+            {"search_word": searchWord,"service_id_fk": serviceIdFk}));
+    print("search_barber "+res.statusCode.toString());
+    if (res.statusCode == 200) {
+      print("search_barber success");
+      allBarbersModel = AllBarbersModel.fromJson(res.data);
+      searchBarberList = allBarbersModel.stores;
+      notifyListeners();
+      // CustomProgressDialog().hidePr();
+      return AllBarbersModel.fromJson(res.data);;
+    } else {
+      print("search_barber error");
+      allBarbersModel = AllBarbersModel.fromJson(res.data);
+      // CustomProgressDialog().hidePr();
+      return AllBarbersModel.fromJson(res.data);;
+    }
+  }
 
   GetServicesModel getServicesModel;
+  List<Service> ServiceList = [];
   getServicesAPI() async {
+    ServiceList = [];
     Response res = await _util.get("Api/get_services");
     if (res.statusCode == 200) {
       print("get_services success");
       getServicesModel = GetServicesModel.fromJson(res.data);
+      ServiceList = getServicesModel.services;
       return GetServicesModel.fromJson(res.data);
     } else {
       print("get_services error");

@@ -2,11 +2,14 @@ import 'package:beauty_salon/src/MainScreens/home/widget/homeSearchWidget.dart';
 import 'package:beauty_salon/src/MainScreens/search%20screen/widget/AltasnifHasabDialog.dart';
 import 'package:beauty_salon/src/MainScreens/search%20screen/widget/SearchCard.dart';
 import 'package:beauty_salon/src/MainScreens/search%20screen/widget/SortByDialog.dart';
+import 'package:beauty_salon/src/MainWidgets/customScaffold.dart';
 import 'package:beauty_salon/src/MainWidgets/route.dart';
 import 'package:beauty_salon/src/provider/Home/HomeProvider.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
+import '../../app.dart';
 
 class SearchScreen extends StatefulWidget {
   const SearchScreen({Key key}) : super(key: key);
@@ -16,14 +19,19 @@ class SearchScreen extends StatefulWidget {
 }
 
 class _SearchScreenState extends State<SearchScreen> {
+  final lang = appContext.locale.languageCode;
   @override
   void initState() {
-    // Provider.of<HomeProvider>(context, listen: false).searchBarberAPI("", "");
+    Provider.of<HomeProvider>(context, listen: false).getServicesAPI();
     super.initState();
   }
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return CustomScaffold(
+        onRefresh: () {
+          setState(() {});
+        },
+        service: Provider.of<HomeProvider>(context, listen: false).searchBarberAPI("", ""),
       appBar: PreferredSize(
           preferredSize: const Size.fromHeight(105.0),
           child: Stack(
@@ -126,7 +134,8 @@ class _SearchScreenState extends State<SearchScreen> {
                     },
                     child: Row(
                       children: [
-                        Text(tr("Sort by"),
+                        // Text(tr("Sort by"),
+                        Text(tr("الترتيب حسب"),
                             style:const TextStyle(
                               fontFamily: 'DINNextLTW232',
                               color: Color(0xff46095c),
@@ -150,14 +159,23 @@ class _SearchScreenState extends State<SearchScreen> {
               ),
             ),
             Expanded(
-                child: ListView.builder(
+                child: snapshot.searchBarberList.length == 0 ? Center(child:
+                  Text(tr("لا يوجد صالونات بهذا الاسم"),
+                    style:const TextStyle(
+                      fontFamily: 'DINNextLTW232',
+                      color: Color(0xff46095c),
+                      fontSize: 15,
+                      fontWeight: FontWeight.w500,
+                      fontStyle: FontStyle.normal,
+                      letterSpacing: 0.432,
+                    )),):
+                ListView.builder(
                     addAutomaticKeepAlives: true,
-                    itemCount: 10,
+                    itemCount: snapshot.searchBarberList.length,
                     itemBuilder: (c, index) => Padding(
                         padding:
                         const EdgeInsets.only(right: 15.0, left: 15, top: 10),
-                        child: SearchCard())))
-                        // child: SearchCard(model: snapshot.searchBarberList[index],))))
+                        child: SearchCard(model: snapshot.searchBarberList[index],lang: lang.toString() ,))))
           ],
         );
       })

@@ -85,6 +85,7 @@ class _HomeScreenState extends State<HomeScreen> {
                padding: const EdgeInsets.all(15.0),
                child:  InkWell(
                  onTap: (){
+                   // Provider.of<HomeProvider>(context, listen: false).searchBarberAPI("", "");
                    push(SearchScreen());
                  },
                  child: Container(

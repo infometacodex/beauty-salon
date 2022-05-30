@@ -57,11 +57,11 @@ class NetworkUtil with ChangeNotifier {
                 {
                   "Accept":"application/json",
                   "content-type":"application/json",
+                  "lang": appContext.locale.languageCode,
+                  "type":"1",//1 as man  2 as women
                   // "Authorization":
                   //     "Bearer ${userModel == null ? null : userModel.token}",
                   // "Content-Language": localization.currentLanguage.toString(),
-                  // "Content-Country": 1,
-                  // "x-api-key": "mwDA9w"
                 },
             requestEncoder: encoding),
         onSendProgress: (int sent, int total) {

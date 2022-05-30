@@ -1,6 +1,22 @@
 
 class GetServicesModel {
   GetServicesModel({
+    this.services,
+  });
+
+  List<Service> services;
+
+  factory GetServicesModel.fromJson(Map<String, dynamic> json) => GetServicesModel(
+    services: json["services"] == null ? null : List<Service>.from(json["services"].map((x) => Service.fromJson(x))),
+  );
+
+  Map<String, dynamic> toJson() => {
+    "services": services == null ? null : List<dynamic>.from(services.map((x) => x.toJson())),
+  };
+}
+
+class Service {
+  Service({
     this.fe2AId,
     this.fe2AName,
     this.fe2ANameEn,
@@ -16,7 +32,7 @@ class GetServicesModel {
   String fe2AImage;
   String fromId;
 
-  factory GetServicesModel.fromJson(Map<String, dynamic> json) => GetServicesModel(
+  factory Service.fromJson(Map<String, dynamic> json) => Service(
     fe2AId: json["fe2a_id"] == null ? null : json["fe2a_id"],
     fe2AName: json["fe2a_name"] == null ? null : json["fe2a_name"],
     fe2ANameEn: json["fe2a_name_en"] == null ? null : json["fe2a_name_en"],

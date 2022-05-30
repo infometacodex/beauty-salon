@@ -1,20 +1,23 @@
 
+import 'package:beauty_salon/common.dart';
 import 'package:beauty_salon/src/MainScreens/Single%20Salon%20Screens/SingleSalonScreen.dart';
+import 'package:beauty_salon/src/MainWidgets/networkImage.dart';
 import 'package:beauty_salon/src/MainWidgets/route.dart';
-import 'package:beauty_salon/src/modle/Home/SearchBarberModel.dart';
+import 'package:beauty_salon/src/modle/Home/AllBarbersModel.dart';
 import 'package:flutter/material.dart';
 
 
 class SearchCard extends StatelessWidget {
-  final SearchBarberModel model;
+  final Store model;
+  final String lang;
+  const SearchCard({Key key,this.model,this.lang}) : super(key: key);
 
-  const SearchCard({Key key,this.model,}) : super(key: key);
   @override
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.all(8.0),
       child: InkWell(
-        onTap: ()=>push( SingleSalonScreen()),
+        onTap: ()=>push( SingleSalonScreen(store: model,)),
         child: Container(
             width: 270,
            decoration:  BoxDecoration(
@@ -38,13 +41,13 @@ class SearchCard extends StatelessWidget {
                     width: MediaQuery.of(context).size.width,
                     decoration:
                         BoxDecoration(borderRadius: BorderRadius.circular(10)),
-                    child: Image.asset(
-                      "assets/images/4.png",
-                      fit: BoxFit.fill,
-                    ),
-                    // CustomImageNetwork(
-                    //     image:
-                    //         "https://image.shutterstock.com/image-illustration/3d-illustration-newly-built-luxury-260nw-1932966368.jpg"),
+                    child:
+                    // Image.asset(
+                    //   "assets/images/4.png",
+                    //   fit: BoxFit.fill,
+                    // ),
+                    CustomImageNetwork(
+                        image:AppConfig.MAIN_Image_URL + model.mainImage),
                   ),
                 ),
               ),
@@ -64,11 +67,13 @@ class SearchCard extends StatelessWidget {
                             ),
                           child: ClipRRect(
                             borderRadius: BorderRadius.circular(11.0),
-                            child: Image.asset("assets/images/4.png", fit: BoxFit.fill,),
+                            child:CustomImageNetwork(
+                                image:AppConfig.MAIN_Image_URL + model.mainImage),
+                            // Image.asset("assets/images/4.png", fit: BoxFit.fill,),
                           )
                         ),
                         const SizedBox(width: 5,),
-                        const Text("محمد علي",
+                         Text(lang == "ar" ? model.storeName :  model.storeNameEn,
                             style: TextStyle(
                               fontFamily: 'DINNextLTW232',
                               color: Color(0xff46095c),
@@ -88,7 +93,7 @@ class SearchCard extends StatelessWidget {
                             child:Image.asset("assets/images/rate.png",fit: BoxFit.fill,)
                          ),
                           const SizedBox(width: 5),
-                          const Text("5.0",
+                           Text(model.rating.toString(),
                              style: TextStyle(
                                fontFamily: 'DINNextLTW232',
                                color: Color(0xffffad1e),
@@ -124,7 +129,7 @@ class SearchCard extends StatelessWidget {
                           )
                         ),
                         const SizedBox(width: 5,),
-                        const  Text("شارع الفيصلية - تبوك",
+                        Text(lang == "ar" ? model.address : model.addressEn,
                             style: TextStyle(
                               fontFamily: 'DINNextLTW23',
                               color: Color(0xff3a3a3a),

@@ -1,5 +1,7 @@
+import 'package:beauty_salon/src/provider/Home/HomeProvider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:provider/provider.dart';
 
 class HomeSearchWidget extends StatefulWidget {
   @override
@@ -16,7 +18,7 @@ class _HomeSearchWidgetState extends State<HomeSearchWidget> {
           child: TextFormField(
             textAlign: TextAlign.right,
             keyboardType: TextInputType.text,
-            onChanged: (v) {},
+            onChanged: (v) {Provider.of<HomeProvider>(context, listen: false).searchBarberAPI(v, "");},
             decoration: InputDecoration(
               filled: true,
               fillColor: Color(0xffF2F2F2),

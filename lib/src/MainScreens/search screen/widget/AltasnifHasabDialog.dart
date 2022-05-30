@@ -1,7 +1,9 @@
 
 import 'package:beauty_salon/src/MainWidgets/route.dart';
+import 'package:beauty_salon/src/provider/Home/HomeProvider.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class AltasnifHasabDialog extends StatefulWidget {
   @override
@@ -60,150 +62,174 @@ class _AltasnifHasabDialogState extends State<AltasnifHasabDialog> {
             const SizedBox(
               height: 10,
             ),
-            Theme(
-              data: ThemeData(
-                  unselectedWidgetColor: Color(0xff46095C)),
-              child: CheckboxListTile(
-                  value: _accept,
-                  onChanged: (value) {
-                    setState(() {
-                      _accept = !_accept;
-                    });
-                  },
-                  activeColor:const Color(0xff46095C),
-                  checkColor: Colors.white,
-                  dense: true,
-                  title: const Text("قص شعر",
-                      style: TextStyle(
-                        fontFamily: 'DINNextLTW232',
-                        color: Color(0xff3a3a3a),
-                        fontSize: 15,
-                        fontWeight: FontWeight.w400,
-                        fontStyle: FontStyle.normal,
-                      )
-                  )
+            Container(
+              height: 200,
+              child: Provider.of<HomeProvider>(context, listen: false).ServiceList == 0 ? Center(child:
+              Text(tr("لا يوجد بيانات لعرضها"),
+                  style:const TextStyle(
+                    fontFamily: 'DINNextLTW232',
+                    color: Color(0xff46095c),
+                    fontSize: 15,
+                    fontWeight: FontWeight.w500,
+                    fontStyle: FontStyle.normal,
+                    letterSpacing: 0.432,
+                  )),):
+              Container(
+                height: 100,
+                child: ListView.builder(
+                    addAutomaticKeepAlives: true,
+                    itemCount:  Provider.of<HomeProvider>(context, listen: false).ServiceList.length,
+                    itemBuilder: (c, index) => Padding(
+                        padding:
+                        const EdgeInsets.only(right: 15.0, left: 15, top: 10),
+                        child: Text("fff"))),
               ),
-            ),
-            Theme(
-              data: ThemeData(
-                  unselectedWidgetColor: Color(0xff46095C)),
-              child: CheckboxListTile(
-                  value: _accept,
-                  onChanged: (value) {
-                    setState(() {
-                      _accept = !_accept;
-                    });
-                  },
-                  activeColor:const Color(0xff46095C),
-                  checkColor: Colors.white,
-                  dense: true,
-                  title: const Text("قص ذقن",
-                      style: TextStyle(
-                        fontFamily: 'DINNextLTW232',
-                        color: Color(0xff3a3a3a),
-                        fontSize: 15,
-                        fontWeight: FontWeight.w400,
-                        fontStyle: FontStyle.normal,
-                      )
-                  )
-              ),
-            ),
-            Theme(
-              data: ThemeData(
-                  unselectedWidgetColor: Color(0xff46095C)),
-              child: CheckboxListTile(
-                  value: _accept,
-                  onChanged: (value) {
-                    setState(() {
-                      _accept = !_accept;
-                    });
-                  },
-                  activeColor:const Color(0xff46095C),
-                  checkColor: Colors.white,
-                  dense: true,
-                  title: const Text("بادكير",
-                      style: TextStyle(
-                        fontFamily: 'DINNextLTW232',
-                        color: Color(0xff3a3a3a),
-                        fontSize: 15,
-                        fontWeight: FontWeight.w400,
-                        fontStyle: FontStyle.normal,
-                      )
-                  )
-              ),
-            ),
-            Theme(
-              data: ThemeData(
-                  unselectedWidgetColor: Color(0xff46095C)),
-              child: CheckboxListTile(
-                  value: _accept,
-                  onChanged: (value) {
-                    setState(() {
-                      _accept = !_accept;
-                    });
-                  },
-                  activeColor:const Color(0xff46095C),
-                  checkColor: Colors.white,
-                  dense: true,
-                  title: const Text("استشوار",
-                      style: TextStyle(
-                        fontFamily: 'DINNextLTW232',
-                        color: Color(0xff3a3a3a),
-                        fontSize: 15,
-                        fontWeight: FontWeight.w400,
-                        fontStyle: FontStyle.normal,
-                      )
-                  )
-              ),
-            ),
-            Theme(
-              data: ThemeData(
-                  unselectedWidgetColor: Color(0xff46095C)),
-              child: CheckboxListTile(
-                  value: _accept,
-                  onChanged: (value) {
-                    setState(() {
-                      _accept = !_accept;
-                    });
-                  },
-                  activeColor:const Color(0xff46095C),
-                  checkColor: Colors.white,
-                  dense: true,
-                  title: const Text("صبغة شعر",
-                      style: TextStyle(
-                        fontFamily: 'DINNextLTW232',
-                        color: Color(0xff3a3a3a),
-                        fontSize: 15,
-                        fontWeight: FontWeight.w400,
-                        fontStyle: FontStyle.normal,
-                      )
-                  )
-              ),
-            ),
-            Theme(
-              data: ThemeData(
-                  unselectedWidgetColor: Color(0xff46095C)),
-              child: CheckboxListTile(
-                  value: _accept,
-                  onChanged: (value) {
-                    setState(() {
-                      _accept = !_accept;
-                    });
-                  },
-                  activeColor:const Color(0xff46095C),
-                  checkColor: Colors.white,
-                  dense: true,
-                  title: const Text("فرد شعر",
-                      style: TextStyle(
-                        fontFamily: 'DINNextLTW232',
-                        color: Color(0xff3a3a3a),
-                        fontSize: 15,
-                        fontWeight: FontWeight.w400,
-                        fontStyle: FontStyle.normal,
-                      )
-                  )
-              ),
-            ),
+            )
+
+            // Theme(
+            //   data: ThemeData(
+            //       unselectedWidgetColor: Color(0xff46095C)),
+            //   child: CheckboxListTile(
+            //       value: _accept,
+            //       onChanged: (value) {
+            //         setState(() {
+            //           _accept = !_accept;
+            //         });
+            //       },
+            //       activeColor:const Color(0xff46095C),
+            //       checkColor: Colors.white,
+            //       dense: true,
+            //       title: const Text("قص شعر",
+            //           style: TextStyle(
+            //             fontFamily: 'DINNextLTW232',
+            //             color: Color(0xff3a3a3a),
+            //             fontSize: 15,
+            //             fontWeight: FontWeight.w400,
+            //             fontStyle: FontStyle.normal,
+            //           )
+            //       )
+            //   ),
+            // ),
+            // Theme(
+            //   data: ThemeData(
+            //       unselectedWidgetColor: Color(0xff46095C)),
+            //   child: CheckboxListTile(
+            //       value: _accept,
+            //       onChanged: (value) {
+            //         setState(() {
+            //           _accept = !_accept;
+            //         });
+            //       },
+            //       activeColor:const Color(0xff46095C),
+            //       checkColor: Colors.white,
+            //       dense: true,
+            //       title: const Text("قص ذقن",
+            //           style: TextStyle(
+            //             fontFamily: 'DINNextLTW232',
+            //             color: Color(0xff3a3a3a),
+            //             fontSize: 15,
+            //             fontWeight: FontWeight.w400,
+            //             fontStyle: FontStyle.normal,
+            //           )
+            //       )
+            //   ),
+            // ),
+            // Theme(
+            //   data: ThemeData(
+            //       unselectedWidgetColor: Color(0xff46095C)),
+            //   child: CheckboxListTile(
+            //       value: _accept,
+            //       onChanged: (value) {
+            //         setState(() {
+            //           _accept = !_accept;
+            //         });
+            //       },
+            //       activeColor:const Color(0xff46095C),
+            //       checkColor: Colors.white,
+            //       dense: true,
+            //       title: const Text("بادكير",
+            //           style: TextStyle(
+            //             fontFamily: 'DINNextLTW232',
+            //             color: Color(0xff3a3a3a),
+            //             fontSize: 15,
+            //             fontWeight: FontWeight.w400,
+            //             fontStyle: FontStyle.normal,
+            //           )
+            //       )
+            //   ),
+            // ),
+            // Theme(
+            //   data: ThemeData(
+            //       unselectedWidgetColor: Color(0xff46095C)),
+            //   child: CheckboxListTile(
+            //       value: _accept,
+            //       onChanged: (value) {
+            //         setState(() {
+            //           _accept = !_accept;
+            //         });
+            //       },
+            //       activeColor:const Color(0xff46095C),
+            //       checkColor: Colors.white,
+            //       dense: true,
+            //       title: const Text("استشوار",
+            //           style: TextStyle(
+            //             fontFamily: 'DINNextLTW232',
+            //             color: Color(0xff3a3a3a),
+            //             fontSize: 15,
+            //             fontWeight: FontWeight.w400,
+            //             fontStyle: FontStyle.normal,
+            //           )
+            //       )
+            //   ),
+            // ),
+            // Theme(
+            //   data: ThemeData(
+            //       unselectedWidgetColor: Color(0xff46095C)),
+            //   child: CheckboxListTile(
+            //       value: _accept,
+            //       onChanged: (value) {
+            //         setState(() {
+            //           _accept = !_accept;
+            //         });
+            //       },
+            //       activeColor:const Color(0xff46095C),
+            //       checkColor: Colors.white,
+            //       dense: true,
+            //       title: const Text("صبغة شعر",
+            //           style: TextStyle(
+            //             fontFamily: 'DINNextLTW232',
+            //             color: Color(0xff3a3a3a),
+            //             fontSize: 15,
+            //             fontWeight: FontWeight.w400,
+            //             fontStyle: FontStyle.normal,
+            //           )
+            //       )
+            //   ),
+            // ),
+            // Theme(
+            //   data: ThemeData(
+            //       unselectedWidgetColor: Color(0xff46095C)),
+            //   child: CheckboxListTile(
+            //       value: _accept,
+            //       onChanged: (value) {
+            //         setState(() {
+            //           _accept = !_accept;
+            //         });
+            //       },
+            //       activeColor:const Color(0xff46095C),
+            //       checkColor: Colors.white,
+            //       dense: true,
+            //       title: const Text("فرد شعر",
+            //           style: TextStyle(
+            //             fontFamily: 'DINNextLTW232',
+            //             color: Color(0xff3a3a3a),
+            //             fontSize: 15,
+            //             fontWeight: FontWeight.w400,
+            //             fontStyle: FontStyle.normal,
+            //           )
+            //       )
+            //   ),
+            // ),
 
           ],
         ),

@@ -27,8 +27,6 @@ class DrawerScreen extends StatefulWidget {
 class _DrawerScreenState extends State<DrawerScreen> {
   @override
   Widget build(BuildContext context) {
-    print("kmkkk" + AppConfig.MAIN_Image_URL + NetworkUtil.userModel.member.mImage);
-
     return Column(
       children: [
     Stack(
