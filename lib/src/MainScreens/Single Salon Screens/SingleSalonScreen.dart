@@ -453,7 +453,7 @@ class _SingleSalonScreenState extends State<SingleSalonScreen> {
                     ),
                     InkWell(
                       onTap: (){
-                        push(AppointmentBookingScreen());
+                        push(AppointmentBookingScreen(store: widget.store,));
                       },
                       child: Container(
                         width: 165,

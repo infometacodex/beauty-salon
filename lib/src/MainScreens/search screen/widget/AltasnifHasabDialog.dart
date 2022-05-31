@@ -5,6 +5,8 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../app.dart';
+
 class AltasnifHasabDialog extends StatefulWidget {
   @override
   _AltasnifHasabDialogState createState() => new _AltasnifHasabDialogState();
@@ -12,6 +14,7 @@ class AltasnifHasabDialog extends StatefulWidget {
 
 class _AltasnifHasabDialogState extends State<AltasnifHasabDialog> {
   bool _accept = false;
+  final lang = appContext.locale.languageCode;
 
   @override
   Widget build(BuildContext context) {
@@ -63,8 +66,8 @@ class _AltasnifHasabDialogState extends State<AltasnifHasabDialog> {
               height: 10,
             ),
             Container(
-              height: 200,
-              child: Provider.of<HomeProvider>(context, listen: false).ServiceList == 0 ? Center(child:
+              height: 300,
+              child: Provider.of<HomeProvider>(context, listen: false).ServiceList.length < 0 ? Center(child:
               Text(tr("لا يوجد بيانات لعرضها"),
                   style:const TextStyle(
                     fontFamily: 'DINNextLTW232',
@@ -75,161 +78,50 @@ class _AltasnifHasabDialogState extends State<AltasnifHasabDialog> {
                     letterSpacing: 0.432,
                   )),):
               Container(
-                height: 100,
+                height: 300,
+                width: 250,
                 child: ListView.builder(
                     addAutomaticKeepAlives: true,
                     itemCount:  Provider.of<HomeProvider>(context, listen: false).ServiceList.length,
                     itemBuilder: (c, index) => Padding(
                         padding:
                         const EdgeInsets.only(right: 15.0, left: 15, top: 10),
-                        child: Text("fff"))),
+                        child:  Theme(
+                          data: ThemeData(
+                              unselectedWidgetColor: Color(0xff46095C)),
+                          child: CheckboxListTile(
+                              value: Provider.of<HomeProvider>(context, listen: false).ServiceList[index].isSelected == null ? _accept :
+                              Provider.of<HomeProvider>(context, listen: false).ServiceList[index].isSelected,
+                              onChanged: (value) {
+                                setState(() {
+                                  for(var i = 0; i < Provider.of<HomeProvider>(context, listen: false).ServiceList.length; i++){
+                                    Provider.of<HomeProvider>(context, listen: false).ServiceList[i].isSelected = false;
+                                  }
+                                  Provider.of<HomeProvider>(context, listen: false).service_id_fk = Provider.of<HomeProvider>(context, listen: false).ServiceList[index].fe2AId;
+                                  Provider.of<HomeProvider>(context, listen: false).ServiceList[index].isSelected = !Provider.of<HomeProvider>(context, listen: false).ServiceList[index].isSelected;
+                                });
+                              },
+                              activeColor:const Color(0xff46095C),
+                              checkColor: Colors.white,
+                              dense: true,
+                              title:  Text( lang == "ar" ?
+                                  Provider.of<HomeProvider>(context, listen: false).ServiceList[index].fe2AName :
+                                  Provider.of<HomeProvider>(context, listen: false).ServiceList[index].fe2ANameEn,
+                                  style: TextStyle(
+                                    fontFamily: 'DINNextLTW232',
+                                    color: Color(0xff3a3a3a),
+                                    fontSize: 15,
+                                    fontWeight: FontWeight.w400,
+                                    fontStyle: FontStyle.normal,
+                                  )
+                              )
+                          ),
+                        ),
+                    )),
               ),
             )
 
-            // Theme(
-            //   data: ThemeData(
-            //       unselectedWidgetColor: Color(0xff46095C)),
-            //   child: CheckboxListTile(
-            //       value: _accept,
-            //       onChanged: (value) {
-            //         setState(() {
-            //           _accept = !_accept;
-            //         });
-            //       },
-            //       activeColor:const Color(0xff46095C),
-            //       checkColor: Colors.white,
-            //       dense: true,
-            //       title: const Text("قص شعر",
-            //           style: TextStyle(
-            //             fontFamily: 'DINNextLTW232',
-            //             color: Color(0xff3a3a3a),
-            //             fontSize: 15,
-            //             fontWeight: FontWeight.w400,
-            //             fontStyle: FontStyle.normal,
-            //           )
-            //       )
-            //   ),
-            // ),
-            // Theme(
-            //   data: ThemeData(
-            //       unselectedWidgetColor: Color(0xff46095C)),
-            //   child: CheckboxListTile(
-            //       value: _accept,
-            //       onChanged: (value) {
-            //         setState(() {
-            //           _accept = !_accept;
-            //         });
-            //       },
-            //       activeColor:const Color(0xff46095C),
-            //       checkColor: Colors.white,
-            //       dense: true,
-            //       title: const Text("قص ذقن",
-            //           style: TextStyle(
-            //             fontFamily: 'DINNextLTW232',
-            //             color: Color(0xff3a3a3a),
-            //             fontSize: 15,
-            //             fontWeight: FontWeight.w400,
-            //             fontStyle: FontStyle.normal,
-            //           )
-            //       )
-            //   ),
-            // ),
-            // Theme(
-            //   data: ThemeData(
-            //       unselectedWidgetColor: Color(0xff46095C)),
-            //   child: CheckboxListTile(
-            //       value: _accept,
-            //       onChanged: (value) {
-            //         setState(() {
-            //           _accept = !_accept;
-            //         });
-            //       },
-            //       activeColor:const Color(0xff46095C),
-            //       checkColor: Colors.white,
-            //       dense: true,
-            //       title: const Text("بادكير",
-            //           style: TextStyle(
-            //             fontFamily: 'DINNextLTW232',
-            //             color: Color(0xff3a3a3a),
-            //             fontSize: 15,
-            //             fontWeight: FontWeight.w400,
-            //             fontStyle: FontStyle.normal,
-            //           )
-            //       )
-            //   ),
-            // ),
-            // Theme(
-            //   data: ThemeData(
-            //       unselectedWidgetColor: Color(0xff46095C)),
-            //   child: CheckboxListTile(
-            //       value: _accept,
-            //       onChanged: (value) {
-            //         setState(() {
-            //           _accept = !_accept;
-            //         });
-            //       },
-            //       activeColor:const Color(0xff46095C),
-            //       checkColor: Colors.white,
-            //       dense: true,
-            //       title: const Text("استشوار",
-            //           style: TextStyle(
-            //             fontFamily: 'DINNextLTW232',
-            //             color: Color(0xff3a3a3a),
-            //             fontSize: 15,
-            //             fontWeight: FontWeight.w400,
-            //             fontStyle: FontStyle.normal,
-            //           )
-            //       )
-            //   ),
-            // ),
-            // Theme(
-            //   data: ThemeData(
-            //       unselectedWidgetColor: Color(0xff46095C)),
-            //   child: CheckboxListTile(
-            //       value: _accept,
-            //       onChanged: (value) {
-            //         setState(() {
-            //           _accept = !_accept;
-            //         });
-            //       },
-            //       activeColor:const Color(0xff46095C),
-            //       checkColor: Colors.white,
-            //       dense: true,
-            //       title: const Text("صبغة شعر",
-            //           style: TextStyle(
-            //             fontFamily: 'DINNextLTW232',
-            //             color: Color(0xff3a3a3a),
-            //             fontSize: 15,
-            //             fontWeight: FontWeight.w400,
-            //             fontStyle: FontStyle.normal,
-            //           )
-            //       )
-            //   ),
-            // ),
-            // Theme(
-            //   data: ThemeData(
-            //       unselectedWidgetColor: Color(0xff46095C)),
-            //   child: CheckboxListTile(
-            //       value: _accept,
-            //       onChanged: (value) {
-            //         setState(() {
-            //           _accept = !_accept;
-            //         });
-            //       },
-            //       activeColor:const Color(0xff46095C),
-            //       checkColor: Colors.white,
-            //       dense: true,
-            //       title: const Text("فرد شعر",
-            //           style: TextStyle(
-            //             fontFamily: 'DINNextLTW232',
-            //             color: Color(0xff3a3a3a),
-            //             fontSize: 15,
-            //             fontWeight: FontWeight.w400,
-            //             fontStyle: FontStyle.normal,
-            //           )
-            //       )
-            //   ),
-            // ),
+
 
           ],
         ),
@@ -239,6 +131,7 @@ class _AltasnifHasabDialogState extends State<AltasnifHasabDialog> {
           padding: const EdgeInsets.only(bottom: 15),
           child: InkWell(
             onTap: () {
+              Provider.of<HomeProvider>(context, listen: false).searchBarberAPI();
               pop();
             },
             child: Container(
@@ -253,8 +146,8 @@ class _AltasnifHasabDialogState extends State<AltasnifHasabDialog> {
                   end: Alignment(1.00, 0.07),
                 ),
               ),
-              child: const Center(
-                child: Text("Category",
+              child:  Center(
+                child: Text(tr("Category"),
                     style: TextStyle(
                       fontFamily: 'DINNextLTW232',
                       color: Color(0xffffffff),

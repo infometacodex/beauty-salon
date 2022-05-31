@@ -47,12 +47,13 @@ class HomeProvider extends ChangeNotifier {
 
 
   List<Store> searchBarberList = [];
-  searchBarberAPI(String searchWord,String serviceIdFk) async {
+  String searchWord;
+  searchBarberAPI() async {
     searchBarberList = [];
     // CustomProgressDialog().showProgressDialog();
     Response res = await _util.post("Api/search_barber",
         body: FormData.fromMap(
-            {"search_word": searchWord,"service_id_fk": serviceIdFk}));
+            {"search_word": searchWord,"service_id_fk": service_id_fk}));
     print("search_barber "+res.statusCode.toString());
     if (res.statusCode == 200) {
       print("search_barber success");
@@ -71,6 +72,7 @@ class HomeProvider extends ChangeNotifier {
 
   GetServicesModel getServicesModel;
   List<Service> ServiceList = [];
+  String service_id_fk;// selected from category
   getServicesAPI() async {
     ServiceList = [];
     Response res = await _util.get("Api/get_services");
@@ -78,6 +80,8 @@ class HomeProvider extends ChangeNotifier {
       print("get_services success");
       getServicesModel = GetServicesModel.fromJson(res.data);
       ServiceList = getServicesModel.services;
+      print("get_services success"+ServiceList.length.toString());
+
       return GetServicesModel.fromJson(res.data);
     } else {
       print("get_services error");

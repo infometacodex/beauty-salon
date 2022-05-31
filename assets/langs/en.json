@@ -192,5 +192,10 @@
   "Request Barber":  "Request Barber",
   "Notifications": "Notifications",
   "to": " To ",
-  "Messeges": "Messeges"
+  "Category": "Category",
+  "Messeges": "Messeges",
+  "No data to display": "No data to display",
+  "Select the service": "Select the service"
+
+
 }

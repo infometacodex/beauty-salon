@@ -31,7 +31,7 @@ class _SearchScreenState extends State<SearchScreen> {
         onRefresh: () {
           setState(() {});
         },
-        service: Provider.of<HomeProvider>(context, listen: false).searchBarberAPI("", ""),
+        service: Provider.of<HomeProvider>(context, listen: false).searchBarberAPI(),
       appBar: PreferredSize(
           preferredSize: const Size.fromHeight(105.0),
           child: Stack(
@@ -124,43 +124,43 @@ class _SearchScreenState extends State<SearchScreen> {
                       ],
                     ),
                   ),
-                  InkWell(
-                    onTap: () {
-                      showDialog(
-                          context: context,
-                          builder: (_) {
-                            return SortByDialog();
-                          });
-                    },
-                    child: Row(
-                      children: [
-                        // Text(tr("Sort by"),
-                        Text(tr("الترتيب حسب"),
-                            style:const TextStyle(
-                              fontFamily: 'DINNextLTW232',
-                              color: Color(0xff46095c),
-                              fontSize: 15,
-                              fontWeight: FontWeight.w500,
-                              fontStyle: FontStyle.normal,
-                              letterSpacing: 0.432,
-                            )),
-                        const SizedBox(
-                          width: 15,
-                        ),
-                        SizedBox(
-                          width: 25,
-                          height: 25,
-                          child: Image.asset("assets/images/sortIcon.png"),
-                        ),
-                      ],
-                    ),
-                  ),
+                  // InkWell(
+                  //   onTap: () {
+                  //     showDialog(
+                  //         context: context,
+                  //         builder: (_) {
+                  //           return SortByDialog();
+                  //         });
+                  //   },
+                  //   child: Row(
+                  //     children: [
+                  //       // Text(tr("Sort by"),
+                  //       Text(tr("الترتيب حسب"),
+                  //           style:const TextStyle(
+                  //             fontFamily: 'DINNextLTW232',
+                  //             color: Color(0xff46095c),
+                  //             fontSize: 15,
+                  //             fontWeight: FontWeight.w500,
+                  //             fontStyle: FontStyle.normal,
+                  //             letterSpacing: 0.432,
+                  //           )),
+                  //       const SizedBox(
+                  //         width: 15,
+                  //       ),
+                  //       SizedBox(
+                  //         width: 25,
+                  //         height: 25,
+                  //         child: Image.asset("assets/images/sortIcon.png"),
+                  //       ),
+                  //     ],
+                  //   ),
+                  // ),
                 ],
               ),
             ),
             Expanded(
                 child: snapshot.searchBarberList.length == 0 ? Center(child:
-                  Text(tr("لا يوجد صالونات بهذا الاسم"),
+                  Text(tr("No data to display"),
                     style:const TextStyle(
                       fontFamily: 'DINNextLTW232',
                       color: Color(0xff46095c),

@@ -152,6 +152,7 @@ class StoresService {
     this.fe2AName,
     this.fe2ANameEn,
     this.fe2AImage,
+    this.isSelected,
   });
 
   String id;
@@ -161,6 +162,7 @@ class StoresService {
   String fe2AName;
   String fe2ANameEn;
   String fe2AImage;
+  bool isSelected = false;
 
   factory StoresService.fromJson(Map<String, dynamic> json) => StoresService(
     id: json["id"] == null ? null : json["id"],

@@ -18,7 +18,10 @@ class _HomeSearchWidgetState extends State<HomeSearchWidget> {
           child: TextFormField(
             textAlign: TextAlign.right,
             keyboardType: TextInputType.text,
-            onChanged: (v) {Provider.of<HomeProvider>(context, listen: false).searchBarberAPI(v, "");},
+            onChanged: (v) {
+              Provider.of<HomeProvider>(context, listen: false).searchWord = v;
+              Provider.of<HomeProvider>(context, listen: false).searchBarberAPI();
+              },
             decoration: InputDecoration(
               filled: true,
               fillColor: Color(0xffF2F2F2),

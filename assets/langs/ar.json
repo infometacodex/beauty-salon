@@ -193,5 +193,9 @@
   "Request Barber": "طلب حلاق",
   "Notifications": "الإشعارات",
   "to": " إلي ",
-  "Messeges": "الرسائل"
+  "Category": "تصنيف",
+  "Messeges": "الرسائل",
+  "No data to display": "لا يوجد بيانات لعرضها",
+  "Select the service": "حدد الخدمة"
+
 }

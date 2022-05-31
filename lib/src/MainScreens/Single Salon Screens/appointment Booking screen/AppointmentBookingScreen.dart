@@ -1,13 +1,18 @@
 import 'package:beauty_salon/src/MainScreens/DrawerScreen/my%20Reservations%20screens/MyReservationsScreens.dart';
+import 'package:beauty_salon/src/MainScreens/Single%20Salon%20Screens/appointment%20Booking%20screen/widget/ShowServicesDialog.dart';
 import 'package:beauty_salon/src/MainWidgets/register_text_field.dart';
 import 'package:beauty_salon/src/MainWidgets/route.dart';
 import 'package:beauty_salon/src/MainWidgets/simple_text_field.dart';
 import 'package:beauty_salon/src/Repository/networkUtlis.dart';
+import 'package:beauty_salon/src/modle/Home/AllBarbersModel.dart';
+import 'package:beauty_salon/src/provider/Booking/BookingProvider.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class AppointmentBookingScreen extends StatefulWidget {
-  const AppointmentBookingScreen({Key key}) : super(key: key);
+  final Store store;
+  const AppointmentBookingScreen({Key key,this.store}) : super(key: key);
 
   @override
   _AppointmentBookingScreenState createState() => _AppointmentBookingScreenState();
@@ -73,171 +78,168 @@ class _AppointmentBookingScreenState extends State<AppointmentBookingScreen> {
                   )),
             ],
           )),
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            const SizedBox(height: 20,),
-             SimpleTextField(
-              fillColor: Colors.white,
-              hint: tr("Barber's name"),
-              type: TextInputType.text,
-              textStyle:const TextStyle(
-                fontFamily: 'DINNextLTW232',
-                color: Color(0xff8a8a8a),
-                fontSize: 15,
-                fontWeight: FontWeight.w400,
-                fontStyle: FontStyle.normal,
+      body: Consumer<BookingProvider>(builder: (context, snapshot, child) {
+        return SingleChildScrollView(
+          child: Column(
+            children: [
+              const SizedBox(height: 20,),
+              SimpleTextField(
+                fillColor: Colors.white,
+                hint: tr("Barber's name"),
+                type: TextInputType.text,
+                textStyle:const TextStyle(
+                  fontFamily: 'DINNextLTW232',
+                  color: Color(0xff8a8a8a),
+                  fontSize: 15,
+                  fontWeight: FontWeight.w400,
+                  fontStyle: FontStyle.normal,
+                ),
+                onChange: (v) => snapshot.BarbersName = v,
               ),
-              // onChange: (v) => editProfile.editName = v,
-            ),
-             Padding(
-               padding: const EdgeInsets.only(left: 30,right: 30,top: 15,bottom: 15),
-               child: Container(
+              Padding(
+                padding: const EdgeInsets.only(left: 30,right: 30,top: 15,bottom: 15),
+                child: Container(
                   height: 44,
                   decoration:  BoxDecoration(
                       color: Color(0xffffffff),
                       borderRadius: BorderRadius.circular(10),
-                    border: Border.all(color: Color(0xff707070),width: 1)
+                      border: Border.all(color: Color(0xff707070),width: 1)
                   ),
-                 child: Padding(
-                   padding: const EdgeInsets.only(left: 8,right: 8),
-                   child: InkWell(
-                     onTap: (){
-                       _selectTime(context);
-                     },
-                     child: Row(
-                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                       children: [
+                  child: Padding(
+                    padding: const EdgeInsets.only(left: 8,right: 8),
+                    child: InkWell(
+                      onTap: (){
+                        _selectTime(context);
+                      },
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
                           Text(selectedTimeVall,
-                             style:const TextStyle(
-                               fontFamily: 'DINNextLTW232',
-                               color: Color(0xff8a8a8a),
-                               fontSize: 17,
-                               fontWeight: FontWeight.w400,
-                               fontStyle: FontStyle.normal,
-                             )
-                         ),
-                         const Icon(Icons.access_time,color:Color(0xff707070) ,)
-                       ],
-                     ),
-                   ),
-                 ),
-            ),
-             ),
-            Padding(
-              padding: const EdgeInsets.only(left: 30,right: 30,bottom: 15),
-              child: Container(
-                height: 44,
-                decoration:  BoxDecoration(
-                    color: const Color(0xffffffff),
-                    borderRadius: BorderRadius.circular(10),
-                    border: Border.all(color: const Color(0xff707070),width: 1)
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.only(left: 8,right: 8),
-                  child: InkWell(
-                    onTap: (){
-                      _selectDate(context);
-                    },
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(selectedDateVall,
-                            style:const TextStyle(
-                              fontFamily: 'DINNextLTW232',
-                              color: Color(0xff8a8a8a),
-                              fontSize: 17,
-                              fontWeight: FontWeight.w400,
-                              fontStyle: FontStyle.normal,
-                            )
-                        ),
-                        const Icon(Icons.date_range,color:Color(0xff707070) ,)
-                      ],
+                              style:const TextStyle(
+                                fontFamily: 'DINNextLTW232',
+                                color: Color(0xff8a8a8a),
+                                fontSize: 17,
+                                fontWeight: FontWeight.w400,
+                                fontStyle: FontStyle.normal,
+                              )
+                          ),
+                          const Icon(Icons.access_time,color:Color(0xff707070) ,)
+                        ],
+                      ),
                     ),
                   ),
                 ),
               ),
-            ),
-             SimpleTextField(
-              fillColor: Colors.white,
-              hint: tr("phone number"),
-              type: TextInputType.number,
-              textStyle:const TextStyle(
-                fontFamily: 'DINNextLTW232',
-                color: Color(0xff8a8a8a),
-                fontSize: 15,
-                fontWeight: FontWeight.w400,
-                fontStyle: FontStyle.normal,
-              ),
-              // onChange: (v) => editProfile.editName = v,
-            ),
-            Padding(
-              padding: const EdgeInsets.only(top: 15,left: 30,right: 30),
-              child: Container(
-                height: 44,
-                decoration:  BoxDecoration(
-                    border: Border.all(color: Colors.black45),
-                    color: Color(0xffffffff),
-                    borderRadius: BorderRadius.circular(10)
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.only(left: 20,right: 20),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(tr("The number of people"),
-                          style:const TextStyle(
-                            fontFamily: 'DINNextLTW232',
-                            color: Color(0xff8a8a8a),
-                            fontSize: 17,
-                            fontWeight: FontWeight.w400,
-                            fontStyle: FontStyle.normal,
-                          )
+              Padding(
+                padding: const EdgeInsets.only(left: 30,right: 30,bottom: 15),
+                child: Container(
+                  height: 44,
+                  decoration:  BoxDecoration(
+                      color: const Color(0xffffffff),
+                      borderRadius: BorderRadius.circular(10),
+                      border: Border.all(color: const Color(0xff707070),width: 1)
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.only(left: 8,right: 8),
+                    child: InkWell(
+                      onTap: (){
+                        _selectDate(context);
+                      },
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(selectedDateVall,
+                              style:const TextStyle(
+                                fontFamily: 'DINNextLTW232',
+                                color: Color(0xff8a8a8a),
+                                fontSize: 17,
+                                fontWeight: FontWeight.w400,
+                                fontStyle: FontStyle.normal,
+                              )
+                          ),
+                          const Icon(Icons.date_range,color:Color(0xff707070) ,)
+                        ],
                       ),
-                      const Icon(Icons.arrow_drop_down_sharp),
-
-                    ],
+                    ),
                   ),
                 ),
               ),
-            ),
-            Padding(
-              padding: const EdgeInsets.only(top: 15,left: 30,right: 30),
-              child: Container(
-                height: 44,
-                decoration:  BoxDecoration(
-                    border: Border.all(color: Colors.black45),
-                    color: Color(0xffffffff),
-                    borderRadius: BorderRadius.circular(10)
+              SimpleTextField(
+                fillColor: Colors.white,
+                hint: tr("phone number"),
+                type: TextInputType.number,
+                textStyle:const TextStyle(
+                  fontFamily: 'DINNextLTW232',
+                  color: Color(0xff8a8a8a),
+                  fontSize: 15,
+                  fontWeight: FontWeight.w400,
+                  fontStyle: FontStyle.normal,
                 ),
-                child: Padding(
-                  padding: const EdgeInsets.only(left: 20,right: 20),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(tr("Service"),
-                          style:const TextStyle(
-                            fontFamily: 'DINNextLTW232',
-                            color: Color(0xff8a8a8a),
-                            fontSize: 17,
-                            fontWeight: FontWeight.w400,
-                            fontStyle: FontStyle.normal,
-                          )
-                      ),
-                      const Icon(Icons.arrow_drop_down_sharp),
+                onChange: (v) => snapshot.Phone = v,
+              ),
+              SizedBox(height: 15,),
+              SimpleTextField(
+                fillColor: Colors.white,
+                hint: tr("The number of people"),
+                type: TextInputType.number,
+                textStyle:const TextStyle(
+                  fontFamily: 'DINNextLTW232',
+                  color: Color(0xff8a8a8a),
+                  fontSize: 15,
+                  fontWeight: FontWeight.w400,
+                  fontStyle: FontStyle.normal,
+                ),
+                onChange: (v) => snapshot.NumberOfPeople = v,
+              ),
+              Padding(
+                padding: const EdgeInsets.only(top: 15,left: 30,right: 30),
+                child: InkWell(
+                  onTap: (){
+                    showDialog(
+                        context: context,
+                        builder: (_) {
+                          return  ShowServicesDialog(store: widget.store,);
+                        });
+                  },
+                  child: Container(
+                    height: 44,
+                    decoration:  BoxDecoration(
+                        border: Border.all(color: Colors.black45),
+                        color: Color(0xffffffff),
+                        borderRadius: BorderRadius.circular(10)
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.only(left: 20,right: 20),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(tr("Service"),
+                              style:const TextStyle(
+                                fontFamily: 'DINNextLTW232',
+                                color: Color(0xff8a8a8a),
+                                fontSize: 17,
+                                fontWeight: FontWeight.w400,
+                                fontStyle: FontStyle.normal,
+                              )
+                          ),
+                          const Icon(Icons.arrow_drop_down_sharp),
 
-                    ],
+                        ],
+                      ),
+                    ),
                   ),
                 ),
               ),
-            ),
-             Padding(
-               padding: const EdgeInsets.only(left: 30,right: 30,top: 60),
-               child: InkWell(
-                 onTap: (){
-                   push(MyReservationsScreens());
-                 },
-                 child: Container(
+              Padding(
+                padding: const EdgeInsets.only(left: 30,right: 30,top: 60),
+                child: InkWell(
+                  onTap: (){
+                    push(
+                      // to day check data and send
+                        MyReservationsScreens()
+                    );
+                  },
+                  child: Container(
                     height: 44,
                     decoration:  BoxDecoration(
                         borderRadius: BorderRadius.circular(10),
@@ -250,23 +252,25 @@ class _AppointmentBookingScreenState extends State<AppointmentBookingScreen> {
                           end: Alignment(1.00, 0.09),
                         )
                     ),
-                   child: Center(
-                     child:  Text(tr("Submit Reservation"),
-                         style:const TextStyle(
-                           fontFamily: 'DINNextLTW232',
-                           color: Color(0xffffffff),
-                           fontSize: 17,
-                           fontWeight: FontWeight.w500,
-                           fontStyle: FontStyle.normal,
-                         )
-                     ),
-                   ),
-            ),
-               ),
-             )
-          ],
-        ),
-      ),
+                    child: Center(
+                      child:  Text(tr("Submit Reservation"),
+                          style:const TextStyle(
+                            fontFamily: 'DINNextLTW232',
+                            color: Color(0xffffffff),
+                            fontSize: 17,
+                            fontWeight: FontWeight.w500,
+                            fontStyle: FontStyle.normal,
+                          )
+                      ),
+                    ),
+                  ),
+                ),
+              )
+            ],
+          ),
+        );
+      })
+
     );
   }
   Future<void> _selectTime(BuildContext context) async {
@@ -282,6 +286,7 @@ class _AppointmentBookingScreenState extends State<AppointmentBookingScreen> {
       setState(() {
         selectedTime = picked_s;
         selectedTimeVall =  "${selectedTime.hour}:${selectedTime.minute} ${selectedTime.period.name}";
+        Provider.of<BookingProvider>(context, listen: false).selectedTimeVall = selectedTimeVall;
       });
   }
   _selectDate(BuildContext context) async {
@@ -294,7 +299,8 @@ class _AppointmentBookingScreenState extends State<AppointmentBookingScreen> {
     if (selected != null && selected != selectedDate)
       setState(() {
         selectedDate = selected;
-        selectedDateVall = "${selectedDate.day}/${selectedDate.month}/${selectedDate.year}";
+        selectedDateVall = "${selectedDate.day}-${selectedDate.month}-${selectedDate.year}";
+        Provider.of<BookingProvider>(context, listen: false).selectedDateVall = selectedDateVall;
 
       });
   }
