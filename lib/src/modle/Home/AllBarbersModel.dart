@@ -184,3 +184,41 @@ class StoresService {
     "fe2a_image": fe2AImage == null ? null : fe2AImage,
   };
 }
+
+
+
+// class ServiceDetailsModel {
+//   ServiceDetailsModel({
+//     this.serviceDetails,
+//   });
+//
+//   List<ServiceDetail00> serviceDetails;
+//
+//   factory ServiceDetailsModel.fromJson(Map<String, dynamic> json) => ServiceDetailsModel(
+//     serviceDetails: json["service_details"] == null ? null : List<ServiceDetail00>.from(json["service_details"].map((x) => ServiceDetail00.fromJson(x))),
+//   );
+//
+//   Map<String, dynamic> toJson() => {
+//     "service_details": serviceDetails == null ? null : List<dynamic>.from(serviceDetails.map((x) => x.toJson())),
+//   };
+// }
+
+// class ServiceDetail00 {
+//   ServiceDetail00({
+//     this.serviceIdFk,
+//     this.servicePrice,
+//   });
+//
+//   String serviceIdFk;
+//   String servicePrice;
+//
+//   factory ServiceDetail00.fromJson(Map<String, dynamic> json) => ServiceDetail00(
+//     serviceIdFk: json["service_id_fk"] == null ? null : json["service_id_fk"],
+//     servicePrice: json["service_price"] == null ? null : json["service_price"],
+//   );
+//
+//   Map<String, dynamic> toJson() => {
+//     "service_id_fk": serviceIdFk == null ? null : serviceIdFk,
+//     "service_price": servicePrice == null ? null : servicePrice,
+//   };
+// }

@@ -1,5 +1,6 @@
 import 'package:beauty_salon/src/MainScreens/DrawerScreen/my%20Reservations%20screens/MyReservationsScreens.dart';
 import 'package:beauty_salon/src/MainScreens/Single%20Salon%20Screens/appointment%20Booking%20screen/widget/ShowServicesDialog.dart';
+import 'package:beauty_salon/src/MainWidgets/custom_alert.dart';
 import 'package:beauty_salon/src/MainWidgets/register_text_field.dart';
 import 'package:beauty_salon/src/MainWidgets/route.dart';
 import 'package:beauty_salon/src/MainWidgets/simple_text_field.dart';
@@ -8,6 +9,7 @@ import 'package:beauty_salon/src/modle/Home/AllBarbersModel.dart';
 import 'package:beauty_salon/src/provider/Booking/BookingProvider.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:provider/provider.dart';
 
 class AppointmentBookingScreen extends StatefulWidget {
@@ -24,6 +26,10 @@ class _AppointmentBookingScreenState extends State<AppointmentBookingScreen> {
 
   var selectedTimeVall = tr("time to visit");
   var selectedDateVall = tr("Date of visit2");
+
+  final _form = GlobalKey<FormState>();
+  bool autoError = false;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -79,194 +85,248 @@ class _AppointmentBookingScreenState extends State<AppointmentBookingScreen> {
             ],
           )),
       body: Consumer<BookingProvider>(builder: (context, snapshot, child) {
-        return SingleChildScrollView(
-          child: Column(
-            children: [
-              const SizedBox(height: 20,),
-              SimpleTextField(
-                fillColor: Colors.white,
-                hint: tr("Barber's name"),
-                type: TextInputType.text,
-                textStyle:const TextStyle(
-                  fontFamily: 'DINNextLTW232',
-                  color: Color(0xff8a8a8a),
-                  fontSize: 15,
-                  fontWeight: FontWeight.w400,
-                  fontStyle: FontStyle.normal,
-                ),
-                onChange: (v) => snapshot.BarbersName = v,
-              ),
-              Padding(
-                padding: const EdgeInsets.only(left: 30,right: 30,top: 15,bottom: 15),
-                child: Container(
-                  height: 44,
-                  decoration:  BoxDecoration(
-                      color: Color(0xffffffff),
-                      borderRadius: BorderRadius.circular(10),
-                      border: Border.all(color: Color(0xff707070),width: 1)
+        return Form(
+          key: _form,
+          autovalidateMode:
+          autoError ? AutovalidateMode.always : AutovalidateMode.disabled,
+          child: SingleChildScrollView(
+            child: Column(
+              children: [
+                const SizedBox(height: 20,),
+                SimpleTextField(
+                  fillColor: Colors.white,
+                  hint: tr("Barber's name"),
+                  type: TextInputType.text,
+                  textStyle:const TextStyle(
+                    fontFamily: 'DINNextLTW232',
+                    color: Color(0xff8a8a8a),
+                    fontSize: 15,
+                    fontWeight: FontWeight.w400,
+                    fontStyle: FontStyle.normal,
                   ),
-                  child: Padding(
-                    padding: const EdgeInsets.only(left: 8,right: 8),
-                    child: InkWell(
-                      onTap: (){
-                        _selectTime(context);
-                      },
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(selectedTimeVall,
-                              style:const TextStyle(
-                                fontFamily: 'DINNextLTW232',
-                                color: Color(0xff8a8a8a),
-                                fontSize: 17,
-                                fontWeight: FontWeight.w400,
-                                fontStyle: FontStyle.normal,
-                              )
-                          ),
-                          const Icon(Icons.access_time,color:Color(0xff707070) ,)
-                        ],
-                      ),
-                    ),
-                  ),
+                  onChange: (v) => snapshot.BarbersName = v,
                 ),
-              ),
-              Padding(
-                padding: const EdgeInsets.only(left: 30,right: 30,bottom: 15),
-                child: Container(
-                  height: 44,
-                  decoration:  BoxDecoration(
-                      color: const Color(0xffffffff),
-                      borderRadius: BorderRadius.circular(10),
-                      border: Border.all(color: const Color(0xff707070),width: 1)
-                  ),
-                  child: Padding(
-                    padding: const EdgeInsets.only(left: 8,right: 8),
-                    child: InkWell(
-                      onTap: (){
-                        _selectDate(context);
-                      },
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(selectedDateVall,
-                              style:const TextStyle(
-                                fontFamily: 'DINNextLTW232',
-                                color: Color(0xff8a8a8a),
-                                fontSize: 17,
-                                fontWeight: FontWeight.w400,
-                                fontStyle: FontStyle.normal,
-                              )
-                          ),
-                          const Icon(Icons.date_range,color:Color(0xff707070) ,)
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-              SimpleTextField(
-                fillColor: Colors.white,
-                hint: tr("phone number"),
-                type: TextInputType.number,
-                textStyle:const TextStyle(
-                  fontFamily: 'DINNextLTW232',
-                  color: Color(0xff8a8a8a),
-                  fontSize: 15,
-                  fontWeight: FontWeight.w400,
-                  fontStyle: FontStyle.normal,
-                ),
-                onChange: (v) => snapshot.Phone = v,
-              ),
-              SizedBox(height: 15,),
-              SimpleTextField(
-                fillColor: Colors.white,
-                hint: tr("The number of people"),
-                type: TextInputType.number,
-                textStyle:const TextStyle(
-                  fontFamily: 'DINNextLTW232',
-                  color: Color(0xff8a8a8a),
-                  fontSize: 15,
-                  fontWeight: FontWeight.w400,
-                  fontStyle: FontStyle.normal,
-                ),
-                onChange: (v) => snapshot.NumberOfPeople = v,
-              ),
-              Padding(
-                padding: const EdgeInsets.only(top: 15,left: 30,right: 30),
-                child: InkWell(
-                  onTap: (){
-                    showDialog(
-                        context: context,
-                        builder: (_) {
-                          return  ShowServicesDialog(store: widget.store,);
-                        });
-                  },
+                Padding(
+                  padding: const EdgeInsets.only(left: 30,right: 30,top: 15,bottom: 15),
                   child: Container(
                     height: 44,
                     decoration:  BoxDecoration(
-                        border: Border.all(color: Colors.black45),
                         color: Color(0xffffffff),
-                        borderRadius: BorderRadius.circular(10)
+                        borderRadius: BorderRadius.circular(10),
+                        border: Border.all(color: Color(0xff707070),width: 1)
                     ),
                     child: Padding(
-                      padding: const EdgeInsets.only(left: 20,right: 20),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(tr("Service"),
-                              style:const TextStyle(
-                                fontFamily: 'DINNextLTW232',
-                                color: Color(0xff8a8a8a),
-                                fontSize: 17,
-                                fontWeight: FontWeight.w400,
-                                fontStyle: FontStyle.normal,
-                              )
-                          ),
-                          const Icon(Icons.arrow_drop_down_sharp),
-
-                        ],
+                      padding: const EdgeInsets.only(left: 8,right: 8),
+                      child: InkWell(
+                        onTap: (){
+                          _selectTime(context);
+                        },
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(selectedTimeVall,
+                                style:const TextStyle(
+                                  fontFamily: 'DINNextLTW232',
+                                  color: Color(0xff8a8a8a),
+                                  fontSize: 17,
+                                  fontWeight: FontWeight.w400,
+                                  fontStyle: FontStyle.normal,
+                                )
+                            ),
+                            const Icon(Icons.access_time,color:Color(0xff707070) ,)
+                          ],
+                        ),
                       ),
                     ),
                   ),
                 ),
-              ),
-              Padding(
-                padding: const EdgeInsets.only(left: 30,right: 30,top: 60),
-                child: InkWell(
-                  onTap: (){
-                    push(
-                      // to day check data and send
-                        MyReservationsScreens()
-                    );
-                  },
+                Padding(
+                  padding: const EdgeInsets.only(left: 30,right: 30,bottom: 15),
                   child: Container(
                     height: 44,
                     decoration:  BoxDecoration(
+                        color: const Color(0xffffffff),
                         borderRadius: BorderRadius.circular(10),
-                        gradient:const LinearGradient(
-                          colors: [
-                            Color(0xffd6246a),
-                            Color(0xff46095c) ],
-                          stops: [0, 1],
-                          begin: Alignment(-1.00, -0.09),
-                          end: Alignment(1.00, 0.09),
-                        )
+                        border: Border.all(color: const Color(0xff707070),width: 1)
                     ),
-                    child: Center(
-                      child:  Text(tr("Submit Reservation"),
-                          style:const TextStyle(
-                            fontFamily: 'DINNextLTW232',
-                            color: Color(0xffffffff),
-                            fontSize: 17,
-                            fontWeight: FontWeight.w500,
-                            fontStyle: FontStyle.normal,
-                          )
+                    child: Padding(
+                      padding: const EdgeInsets.only(left: 8,right: 8),
+                      child: InkWell(
+                        onTap: (){
+                          _selectDate(context);
+                        },
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(selectedDateVall,
+                                style:const TextStyle(
+                                  fontFamily: 'DINNextLTW232',
+                                  color: Color(0xff8a8a8a),
+                                  fontSize: 17,
+                                  fontWeight: FontWeight.w400,
+                                  fontStyle: FontStyle.normal,
+                                )
+                            ),
+                            const Icon(Icons.date_range,color:Color(0xff707070) ,)
+                          ],
+                        ),
                       ),
                     ),
                   ),
                 ),
-              )
-            ],
+                SimpleTextField(
+                  fillColor: Colors.white,
+                  hint: tr("phone number"),
+                  type: TextInputType.number,
+                  textStyle:const TextStyle(
+                    fontFamily: 'DINNextLTW232',
+                    color: Color(0xff8a8a8a),
+                    fontSize: 15,
+                    fontWeight: FontWeight.w400,
+                    fontStyle: FontStyle.normal,
+                  ),
+                  onChange: (v) => snapshot.Phone = v,
+                ),
+                SizedBox(height: 15,),
+                SimpleTextField(
+                  fillColor: Colors.white,
+                  hint: tr("The number of people"),
+                  type: TextInputType.number,
+                  textStyle:const TextStyle(
+                    fontFamily: 'DINNextLTW232',
+                    color: Color(0xff8a8a8a),
+                    fontSize: 15,
+                    fontWeight: FontWeight.w400,
+                    fontStyle: FontStyle.normal,
+                  ),
+                  onChange: (v) {
+                    snapshot.NumberOfPeople = v;
+                    Provider.of<BookingProvider>(context, listen: false).calculatTotalServicePrice();
+
+                  }
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(top: 15,left: 30,right: 30),
+                  child: InkWell(
+                    onTap: (){
+                      showDialog(
+                          context: context,
+                          builder: (_) {
+                            return  ShowServicesDialog(store: widget.store,);
+                          });
+                    },
+                    child: Container(
+                      height: 44,
+                      decoration:  BoxDecoration(
+                          border: Border.all(color: Colors.black45),
+                          color: Color(0xffffffff),
+                          borderRadius: BorderRadius.circular(10)
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.only(left: 20,right: 20),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(tr("Service"),
+                                style:const TextStyle(
+                                  fontFamily: 'DINNextLTW232',
+                                  color: Color(0xff8a8a8a),
+                                  fontSize: 17,
+                                  fontWeight: FontWeight.w400,
+                                  fontStyle: FontStyle.normal,
+                                )
+                            ),
+                            const Icon(Icons.arrow_drop_down_sharp),
+
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(left: 30,right: 30,top: 25,bottom: 15),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(tr("total fee"),
+                          style:const TextStyle(
+                            fontFamily: 'DINNextLTW232',
+                            color: Color(0xff3a3a3a),
+                            fontSize: 17,
+                            fontWeight: FontWeight.w400,
+                            fontStyle: FontStyle.normal,
+
+
+                          )
+                      ),
+                      Text(snapshot.total,
+                          style: TextStyle(
+                            fontFamily: 'DINNextLTW232',
+                            color: Color(0xff202020),
+                            fontSize: 20,
+                            fontWeight: FontWeight.w700,
+                            fontStyle: FontStyle.normal,
+                            letterSpacing: 0.528,
+
+                          )
+                      )
+                    ],
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(left: 30,right: 30,top: 60),
+                  child: InkWell(
+                    onTap: () {
+                      setState(() => autoError = true);
+                      final isValid = _form.currentState.validate();
+                      if (!isValid) {
+                        return;
+                      }
+                      _form.currentState.save();
+                      if(snapshot.selectedTimeVall== null){
+                        CustomAlert().toast(title:tr("يجب تحديد وقت الزيارة"));
+                        return;
+                      }
+                      if(snapshot.selectedDateVall== null){
+                        CustomAlert().toast(title:tr("يجب تحديد تاريخ الزيارة"));
+                        return;
+                      }
+                      if(snapshot.serviceSelected.length == 0){
+                        CustomAlert().toast(title:tr("يجب اختيار الخدمة"));
+                        return;
+                      }
+                      snapshot.storeOrderApi2(widget.store.storeId);
+                    },
+                    child: Container(
+                      height: 44,
+                      decoration:  BoxDecoration(
+                          borderRadius: BorderRadius.circular(10),
+                          gradient:const LinearGradient(
+                            colors: [
+                              Color(0xffd6246a),
+                              Color(0xff46095c) ],
+                            stops: [0, 1],
+                            begin: Alignment(-1.00, -0.09),
+                            end: Alignment(1.00, 0.09),
+                          )
+                      ),
+                      child: Center(
+                        child:  Text(tr("Submit Reservation"),
+                            style:const TextStyle(
+                              fontFamily: 'DINNextLTW232',
+                              color: Color(0xffffffff),
+                              fontSize: 17,
+                              fontWeight: FontWeight.w500,
+                              fontStyle: FontStyle.normal,
+                            )
+                        ),
+                      ),
+                    ),
+                  ),
+                )
+              ],
+            ),
           ),
         );
       })

@@ -1,12 +1,22 @@
-import 'package:beauty_salon/src/MainWidgets/app_loader.dart';
+import 'dart:convert';
+import 'package:beauty_salon/common.dart';
+import 'package:beauty_salon/src/MainScreens/DrawerScreen/my%20Reservations%20screens/MyReservationsScreens.dart';
 import 'package:beauty_salon/src/MainWidgets/custom_alert.dart';
 import 'package:beauty_salon/src/MainWidgets/custom_progress_dialog.dart';
+import 'package:beauty_salon/src/MainWidgets/route.dart';
 import 'package:beauty_salon/src/Repository/networkUtlis.dart';
+import 'package:beauty_salon/src/modle/Booking/AddOrderBodyModel.dart';
 import 'package:beauty_salon/src/modle/Home/AllBarbersModel.dart';
 import 'package:beauty_salon/src/modle/auth/userModle.dart';
-import 'package:beauty_salon/src/provider/GetServicesModel.dart';
 import 'package:dio/dio.dart';
+import 'package:easy_localization/src/public_ext.dart';
 import 'package:flutter/material.dart';
+
+import 'package:http/http.dart' as http ;
+import 'dart:convert'show json, jsonDecode;
+import 'dart:async';
+
+import '../../app.dart';
 
 class BookingProvider extends ChangeNotifier {
   NetworkUtil _util = new NetworkUtil();
@@ -15,92 +25,118 @@ class BookingProvider extends ChangeNotifier {
   String selectedTimeVall;
   String selectedDateVall;
   String Phone;
-  String NumberOfPeople;
+  String NumberOfPeople = "1";
+  String total = "0";
   final List<StoresService> serviceSelected = [];
+  final List<ServiceDetail> serviceDetail = [];
 
+  calculatTotalServicePrice() {
+   var subTotal = 0.0;
+    for (var i = 0; i < serviceSelected.length; i++) {
+      subTotal = subTotal + double.parse(serviceSelected[i].servicePrice);
+    }
+   total = (subTotal * double.parse(NumberOfPeople)).toString();
+    print("kjhjkl"+ total );
+    notifyListeners();
+  }
 
+  Future<ErrorModel> storeOrderApi2(String store_id_fk ) async {
+    AddOrderBodyModel bodys = AddOrderBodyModel();
+    bodys.barberName = BarbersName;
+    bodys.storeIdFk = store_id_fk;
+    bodys.orderTime = selectedTimeVall;
+    bodys.orderDate = selectedDateVall;
+    bodys.customerId = NetworkUtil.userModel.member.userId;
+    bodys.customerMob = Phone;
+    bodys.customerName = NetworkUtil.userModel.member.userName;
+    bodys.customerAddress = "NetworkUtil.userModel.member.userCity";
+    bodys.numPersons = NumberOfPeople;
+    bodys.typeVisit = "1";
+    bodys.total = total;
+    for (var i = 0; i < serviceSelected.length; i++) {
+      ServiceDetail data = ServiceDetail();
+      data.servicePrice = serviceSelected[i].servicePrice;
+      data.serviceIdFk = serviceSelected[i].serviceIdFk;
+      serviceDetail.add(data);
+    }
+    bodys.serviceDetails = serviceDetail;
+    var body = json.encode(bodys.toJson());
+    print("body"+ body);
 
+    final response = await http.post(Uri.parse(AppConfig.MAIN_API_URL + "Api/add_order"),body:body,headers: {
+      "Accept":"application/json",
+      "content-type":"application/json",
+      "lang": appContext.locale.languageCode,
+      "type":"1",//1 as man  2 as women
+    });
 
+    if (response.statusCode == 200) {
+      print("doooooooooooooooon");
+      pop();
+      BarbersName = null;
+      selectedTimeVall = null;
+      selectedDateVall = null;
+      Phone = null;
+      NumberOfPeople = null;
+      total = null;
+      CustomAlert().toast(title: "تم الحجز بنجاح");
 
-
-
-
-  // AllBarbersModel allBarbersModel;
-  // allBarbersAPI() async {
-  //   Response res = await _util.get("Api/get_all_barbers");
-  //   if (res.statusCode == 200) {
-  //     print("allBarbersAPI success");
-  //      allBarbersModel = AllBarbersModel.fromJson(res.data);
-  //     return  allBarbersModel;
-  //   } else {
-  //     print("allBarbersAPI error");
-  //     allBarbersModel = AllBarbersModel.fromJson(res.data);
-  //     return allBarbersModel;
-  //   }
-  // }
+      return ErrorModel.fromJson(json.decode(response.body));
+    } else {
+      ErrorModel res = ErrorModel.fromJson(json.decode(response.body));
+      throw Exception(res.message);
+    }
+  }
+  // ErrorModel errorModel;
+  // storeOrderApi(String store_id_fk) async {
   //
-  // ContactUsModel contactUsModel;
-  // addRateApi(String storeId,String userId,String rate) async {
+  //   for (var i = 0; i < serviceSelected.length; i++) {
+  //     ServiceDetail00 data = ServiceDetail00();
+  //     data.servicePrice = serviceSelected[i].servicePrice;
+  //     data.serviceIdFk = serviceSelected[i].serviceIdFk;
+  //     serviceDetail.add(data);
+  //   }
+  //   print("kjhgf"+serviceDetail.toString());
   //   CustomProgressDialog().showProgressDialog();
-  //   Response res = await _util.post("Api/add_rate",
+  //   Response res = await _util.post("Api/add_order",
   //       body: FormData.fromMap(
-  //           {"user_id_fk": storeId,"store_id_fk": userId, "rate": rate,}));
+  //           {"store_id_fk": store_id_fk,
+  //             "order_time": selectedTimeVall,
+  //             "order_date": selectedDateVall,
+  //             "customer_id": NetworkUtil.userModel.member.userId,
+  //             "customer_mob": Phone,
+  //             "customer_name": NetworkUtil.userModel.member.userName,
+  //             "customer_address": NetworkUtil.userModel.member.userCity == null ? "" : NetworkUtil.userModel.member.userCity,
+  //             "num_persons": NumberOfPeople,
+  //             "type_visit": "1",
+  //             "total":total,
+  //             "service_details": serviceDetail
+  //           }));
   //   if (res.statusCode == 200) {
   //     CustomProgressDialog().hidePr();
-  //     print("add_rate success");
-  //     contactUsModel = ContactUsModel.fromJson(res.data);
-  //     CustomAlert().toast(title: contactUsModel.message);
-  //     return ContactUsModel.fromJson(res.data);
+  //     print("storeOrder success");
+  //     errorModel = ErrorModel.fromJson(res.data);
+  //     print("storeOrder " + errorModel.message.toString());
+  //
+  //     CustomAlert().toast(title: "تم الحجز بنجاح");
+  //     pop();
+  //      BarbersName = null;
+  //      selectedTimeVall = null;
+  //      selectedDateVall = null;
+  //      Phone = null;
+  //      NumberOfPeople = null;
+  //      total = null;
+  //     // push(MyReservationsScreens());
+  //     // return ErrorModel.fromJson(res.data);
   //   } else {
   //     CustomProgressDialog().hidePr();
-  //     print("add_rate error");
-  //     contactUsModel = ContactUsModel.fromJson(res.data);
-  //     return ContactUsModel.fromJson(res.data);
+  //     print("storeOrder error");
+  //     errorModel = ErrorModel.fromJson(res.data);
+  //     // return ErrorModel.fromJson(res.data);
   //   }
   // }
-  //
-  //
-  // List<Store> searchBarberList = [];
-  // String searchWord;
-  // searchBarberAPI() async {
-  //   searchBarberList = [];
-  //   // CustomProgressDialog().showProgressDialog();
-  //   Response res = await _util.post("Api/search_barber",
-  //       body: FormData.fromMap(
-  //           {"search_word": searchWord,"service_id_fk": service_id_fk}));
-  //   print("search_barber "+res.statusCode.toString());
-  //   if (res.statusCode == 200) {
-  //     print("search_barber success");
-  //     allBarbersModel = AllBarbersModel.fromJson(res.data);
-  //     searchBarberList = allBarbersModel.stores;
-  //     notifyListeners();
-  //     // CustomProgressDialog().hidePr();
-  //     return AllBarbersModel.fromJson(res.data);;
-  //   } else {
-  //     print("search_barber error");
-  //     allBarbersModel = AllBarbersModel.fromJson(res.data);
-  //     // CustomProgressDialog().hidePr();
-  //     return AllBarbersModel.fromJson(res.data);;
-  //   }
-  // }
-  //
-  // GetServicesModel getServicesModel;
-  // List<Service> ServiceList = [];
-  // String service_id_fk;// selected from category
-  // getServicesAPI() async {
-  //   ServiceList = [];
-  //   Response res = await _util.get("Api/get_services");
-  //   if (res.statusCode == 200) {
-  //     print("get_services success");
-  //     getServicesModel = GetServicesModel.fromJson(res.data);
-  //     ServiceList = getServicesModel.services;
-  //     print("get_services success"+ServiceList.length.toString());
-  //
-  //     return GetServicesModel.fromJson(res.data);
-  //   } else {
-  //     print("get_services error");
-  //     getServicesModel = GetServicesModel.fromJson(res.data);
-  //     return GetServicesModel.fromJson(res.data);
-  //   }
-  // }
+
+
+
+
 }

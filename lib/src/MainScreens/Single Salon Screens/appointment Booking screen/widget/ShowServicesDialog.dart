@@ -24,8 +24,10 @@ class _ShowServicesDialogState extends State<ShowServicesDialog> {
     setState(() {
       if (isSelected) {
         Provider.of<BookingProvider>(context, listen: false).serviceSelected.add(serviceSelect);
+        Provider.of<BookingProvider>(context, listen: false).calculatTotalServicePrice();
       } else {
         Provider.of<BookingProvider>(context, listen: false).serviceSelected.remove(serviceSelect);
+        Provider.of<BookingProvider>(context, listen: false).calculatTotalServicePrice();
       }
     });
   }
