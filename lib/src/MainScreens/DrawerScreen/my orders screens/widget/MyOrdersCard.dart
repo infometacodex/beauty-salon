@@ -1,10 +1,18 @@
+import 'package:beauty_salon/src/modle/Booking/GetUserOrdersModel.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:rflutter_alert/rflutter_alert.dart';
 
-class MyOrdersCard extends StatelessWidget {
+class MyOrdersCard extends StatefulWidget {
+  final Order order;
 
+  const MyOrdersCard({Key key,this.order,}) : super(key: key);
+  @override
+  State<MyOrdersCard> createState() => _MyOrdersCardState();
+}
+
+class _MyOrdersCardState extends State<MyOrdersCard> {
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -44,7 +52,7 @@ class MyOrdersCard extends StatelessWidget {
                                 fontStyle: FontStyle.normal,
                                 letterSpacing: 0.36,
                               )),
-                          const Text("132",
+                           Text(widget.order.orderId,
                               style: TextStyle(
                                 fontFamily: 'DINNextLTW232',
                                 color: Color(0xff46095c),
@@ -66,7 +74,7 @@ class MyOrdersCard extends StatelessWidget {
                                 fontStyle: FontStyle.normal,
                                 letterSpacing: 0.36,
                               )),
-                          const Text("جديد",
+                           Text(widget.order.status,
                               style: TextStyle(
                                 fontFamily: 'DINNextLTW232',
                                 color: Color(0xff46095c), //green
@@ -93,15 +101,21 @@ class MyOrdersCard extends StatelessWidget {
                             fontStyle: FontStyle.normal,
                             letterSpacing: 0.36,
                           )),
-                      const Text("قص شعر",
-                          style: TextStyle(
-                            fontFamily: 'DINNextLTW232',
-                            color: Color(0xff3a3a3a),
-                            fontSize: 15,
-                            fontWeight: FontWeight.w500,
-                            fontStyle: FontStyle.normal,
-                            letterSpacing: 0.36,
-                          )),
+                      Column(
+                        children: widget.order.details.map((date) {
+                          int index =  widget.order.details.indexOf(date); // use index if you want.
+                          print(index);
+                          return Text(date.fe2AName,
+                              style: TextStyle(
+                                fontFamily: 'DINNextLTW232',
+                                color: Color(0xff3a3a3a),
+                                fontSize: 15,
+                                fontWeight: FontWeight.w500,
+                                fontStyle: FontStyle.normal,
+                                letterSpacing: 0.36,
+                              ));
+                        }).toList(),
+                      ),
                     ],
                   ),
                   const SizedBox(
@@ -118,7 +132,7 @@ class MyOrdersCard extends StatelessWidget {
                             fontStyle: FontStyle.normal,
                             letterSpacing: 0.36,
                           )),
-                      const Text("2020/12/10",
+                       Text( widget.order.orderDate,
                           style: TextStyle(
                             fontFamily: 'DINNextLTW232',
                             color: Color(0xff3a3a3a),
@@ -143,7 +157,7 @@ class MyOrdersCard extends StatelessWidget {
                             fontStyle: FontStyle.normal,
                             letterSpacing: 0.36,
                           )),
-                      const  Text("‏10:00 AM",
+                        Text( widget.order.orderTime,
                           style: TextStyle(
                             fontFamily: 'DINNextLTW232',
                             color: Color(0xff3a3a3a),
@@ -200,7 +214,7 @@ class MyOrdersCard extends StatelessWidget {
                       fontStyle: FontStyle.normal,
                       letterSpacing: 0.36,
                     )),
-                const Text("جديد",
+                 Text(widget.order.status,
                     style: TextStyle(
                       fontFamily: 'DINNextLTW232',
                       color: Color(0xff46095c), //green
@@ -225,7 +239,7 @@ class MyOrdersCard extends StatelessWidget {
                       fontStyle: FontStyle.normal,
                       letterSpacing: 0.36,
                     )),
-                const  Text("132",
+                  Text(widget.order.orderId,
                     style: TextStyle(
                       fontFamily: 'DINNextLTW232',
                       color: Color(0xff46095c),
@@ -251,15 +265,21 @@ class MyOrdersCard extends StatelessWidget {
                       fontStyle: FontStyle.normal,
                       letterSpacing: 0.36,
                     )),
-                const Text("قص  شعر",
-                    style: TextStyle(
-                      fontFamily: 'DINNextLTW232',
-                      color: Color(0xff3a3a3a),
-                      fontSize: 15,
-                      fontWeight: FontWeight.w500,
-                      fontStyle: FontStyle.normal,
-                      letterSpacing: 0.36,
-                    )),
+                Column(
+                  children: widget.order.details.map((date) {
+                    int index = widget.order.details.indexOf(date); // use index if you want.
+                    print(index);
+                    return Text(date.fe2AName,
+                        style: TextStyle(
+                          fontFamily: 'DINNextLTW232',
+                          color: Color(0xff3a3a3a),
+                          fontSize: 15,
+                          fontWeight: FontWeight.w500,
+                          fontStyle: FontStyle.normal,
+                          letterSpacing: 0.36,
+                        ));
+                  }).toList(),
+                ),
               ],
             ),
             const SizedBox(
@@ -276,7 +296,7 @@ class MyOrdersCard extends StatelessWidget {
                       fontStyle: FontStyle.normal,
                       letterSpacing: 0.36,
                     )),
-                const Text("2020/12/10",
+                 Text(widget.order.orderDate,
                     style: TextStyle(
                       fontFamily: 'DINNextLTW232',
                       color: Color(0xff3a3a3a),
@@ -301,32 +321,7 @@ class MyOrdersCard extends StatelessWidget {
                       fontStyle: FontStyle.normal,
                       letterSpacing: 0.36,
                     )),
-                const Text("‏10:00 AM",
-                    style: TextStyle(
-                      fontFamily: 'DINNextLTW232',
-                      color: Color(0xff3a3a3a),
-                      fontSize: 15,
-                      fontWeight: FontWeight.w500,
-                      fontStyle: FontStyle.normal,
-                      letterSpacing: 0.36,
-                    ))
-              ],
-            ),
-            const SizedBox(
-              height: 7,
-            ),
-            Row(
-              children:  [
-                Text(tr("Time of visit"),
-                    style:const TextStyle(
-                      fontFamily: 'DINNextLTW232',
-                      color: Color(0xff707070),
-                      fontSize: 15,
-                      fontWeight: FontWeight.w400,
-                      fontStyle: FontStyle.normal,
-                      letterSpacing: 0.36,
-                    )),
-                const Text("‏10:00 AM",
+                 Text(widget.order.orderTime,
                     style: TextStyle(
                       fontFamily: 'DINNextLTW232',
                       color: Color(0xff3a3a3a),
@@ -351,7 +346,7 @@ class MyOrdersCard extends StatelessWidget {
                       fontStyle: FontStyle.normal,
                       letterSpacing: 0.36,
                     )),
-                const Text("محمد علي",
+                 Text(widget.order.storeName,
                     style: TextStyle(
                       fontFamily: 'DINNextLTW232',
                       color: Color(0xff3a3a3a),
@@ -379,7 +374,7 @@ class MyOrdersCard extends StatelessWidget {
 
               ],
             ),
-            const Text("12 Al-Musafa District - Riyadh12 Al-Musafa District - Riyadh",
+             Text(widget.order.customerAddress,
               style: TextStyle(
                 fontFamily: 'DINNextLTW232',
                 color: Color(0xff3a3a3a),
@@ -403,7 +398,7 @@ class MyOrdersCard extends StatelessWidget {
                       fontStyle: FontStyle.normal,
                       letterSpacing: 0.36,
                     )),
-                 Text("100 "+ tr("SAR"),
+                 Text( widget.order.allSum + tr("SAR"),
                     style:const TextStyle(
                       fontFamily: 'DINNextLTW232',
                       color: Color(0xff3a3a3a),
@@ -428,7 +423,7 @@ class MyOrdersCard extends StatelessWidget {
                       fontStyle: FontStyle.normal,
                       letterSpacing: 0.36,
                     )),
-                const Text("5",
+                 Text(widget.order.details[0].quantity,
                     style: TextStyle(
                       fontFamily: 'DINNextLTW232',
                       color: Color(0xff3a3a3a),
@@ -483,6 +478,5 @@ class MyOrdersCard extends StatelessWidget {
         ),
        ).show();
   }
-
 }
 

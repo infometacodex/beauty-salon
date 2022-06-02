@@ -1,16 +1,27 @@
+import 'package:beauty_salon/src/MainWidgets/route.dart';
+import 'package:beauty_salon/src/modle/Booking/GetUserOrdersModel.dart';
+import 'package:beauty_salon/src/provider/Reservations/ReservationsProvider.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
+import 'package:provider/provider.dart';
 import 'package:rflutter_alert/rflutter_alert.dart';
 
-class MyReservationCard extends StatelessWidget {
+class MyReservationCard extends StatefulWidget {
+  final Order order;
+
+  const MyReservationCard({Key key,this.order,}) : super(key: key);
+  @override
+  State<MyReservationCard> createState() => _MyReservationCardState();
+}
+
+class _MyReservationCardState extends State<MyReservationCard> {
   @override
   Widget build(BuildContext context) {
     return Padding(
         padding: const EdgeInsets.only(left: 20, right: 20, top: 5, bottom: 5),
         child: InkWell(
           onTap: () {
-            _AlertOfReservationDetails(context);
+            _AlertOfReservationDetails(context, widget.order);
           },
           child: Container(
               width: 327,
@@ -40,7 +51,7 @@ class MyReservationCard extends StatelessWidget {
                             fontStyle: FontStyle.normal,
                             letterSpacing: 0.36,
                           )),
-                      const Text("132",
+                       Text(widget.order.orderId,
                           style: TextStyle(
                             fontFamily: 'DINNextLTW232',
                             color: Color(0xff46095c),
@@ -65,7 +76,7 @@ class MyReservationCard extends StatelessWidget {
                             fontStyle: FontStyle.normal,
                             letterSpacing: 0.36,
                           )),
-                      const Text("acceptable",
+                       Text(widget.order.status,
                           style: TextStyle(
                             fontFamily: 'DINNextLTW232',
                             color: Colors.green, //Color(0xff46095c)
@@ -90,7 +101,7 @@ class MyReservationCard extends StatelessWidget {
                             fontStyle: FontStyle.normal,
                             letterSpacing: 0.36,
                           )),
-                      const Text("salun alsaeada",
+                       Text(widget.order.storeName,
                           style: TextStyle(
                             fontFamily: 'DINNextLTW232',
                             color: Color(0xff46095c),
@@ -115,7 +126,7 @@ class MyReservationCard extends StatelessWidget {
                             fontStyle: FontStyle.normal,
                             letterSpacing: 0.36,
                           )),
-                      const Text("2020/12/10",
+                       Text(widget.order.orderDate,
                           style: TextStyle(
                             fontFamily: 'DINNextLTW232',
                             color: Color(0xff46095c),
@@ -140,7 +151,7 @@ class MyReservationCard extends StatelessWidget {
                             fontStyle: FontStyle.normal,
                             letterSpacing: 0.36,
                           )),
-                      const Text("‏10:00 AM",
+                       Text(widget.order.orderTime,
                           style: TextStyle(
                             fontFamily: 'DINNextLTW232',
                             color: Color(0xff3a3a3a),
@@ -154,11 +165,12 @@ class MyReservationCard extends StatelessWidget {
                   const SizedBox(
                     height: 10,
                   ),
+                  widget.order.status == "cancelled" ? Container():
                   Row(
                     children: [
                       InkWell(
                         onTap: (){
-
+                          Provider.of<ReservationsProvider>(context, listen: false).cancelOrderAPI(widget.order.orderId);
                         },
                         child: Container(
                             width: 192,
@@ -197,7 +209,7 @@ class MyReservationCard extends StatelessWidget {
         ));
   }
 
-  _AlertOfReservationDetails(context) {
+  _AlertOfReservationDetails(context ,Order order) {
     Alert(
       context: context,
       closeIcon: Padding(
@@ -237,7 +249,7 @@ class MyReservationCard extends StatelessWidget {
                     fontStyle: FontStyle.normal,
                     letterSpacing: 0.36,
                   )),
-              const Text("acceptable",
+               Text(order.status,
                   style: TextStyle(
                     fontFamily: 'DINNextLTW232',
                     color: Colors.green, //Color(0xff46095c)
@@ -252,7 +264,7 @@ class MyReservationCard extends StatelessWidget {
             height: 7,
           ),
           Row(
-            children: const [
+            children:  [
               Text("Reservation number",
                   style: TextStyle(
                     fontFamily: 'DINNextLTW232',
@@ -262,7 +274,7 @@ class MyReservationCard extends StatelessWidget {
                     fontStyle: FontStyle.normal,
                     letterSpacing: 0.36,
                   )),
-              Text("132",
+              Text(order.orderId,
                   style: TextStyle(
                     fontFamily: 'DINNextLTW232',
                     color: Color(0xff46095c),
@@ -288,7 +300,7 @@ class MyReservationCard extends StatelessWidget {
                     fontStyle: FontStyle.normal,
                     letterSpacing: 0.36,
                   )),
-              const Text("صالون السعادة",
+               Text(order.storeName,
                   style: TextStyle(
                     fontFamily: 'DINNextLTW232',
                     color: Color(0xff3a3a3a),
@@ -313,7 +325,7 @@ class MyReservationCard extends StatelessWidget {
                     fontStyle: FontStyle.normal,
                     letterSpacing: 0.36,
                   )),
-              const Text("2020/12/10",
+               Text(order.orderDate,
                   style: TextStyle(
                     fontFamily: 'DINNextLTW232',
                     color: Color(0xff3a3a3a),
@@ -338,7 +350,7 @@ class MyReservationCard extends StatelessWidget {
                     fontStyle: FontStyle.normal,
                     letterSpacing: 0.36,
                   )),
-              const Text("‏10:00 AM",
+               Text(order.orderTime,
                   style: TextStyle(
                     fontFamily: 'DINNextLTW232',
                     color: Color(0xff3a3a3a),
@@ -363,7 +375,7 @@ class MyReservationCard extends StatelessWidget {
                     fontStyle: FontStyle.normal,
                     letterSpacing: 0.36,
                   )),
-              const Text("2",
+               Text(order.details[0].quantity,
                   style: TextStyle(
                     fontFamily: 'DINNextLTW232',
                     color: Color(0xff3a3a3a),
@@ -379,34 +391,116 @@ class MyReservationCard extends StatelessWidget {
           ),
           Row(
             children:  [
-              Text(tr("Required service"),
-                  style:const TextStyle(
-                    fontFamily: 'DINNextLTW232',
-                    color: Color(0xff707070),
-                    fontSize: 15,
-                    fontWeight: FontWeight.w400,
-                    fontStyle: FontStyle.normal,
-                    letterSpacing: 0.36,
-                  )),
-              const Text("قص شعر",
-                  style: TextStyle(
-                    fontFamily: 'DINNextLTW232',
-                    color: Color(0xff3a3a3a),
-                    fontSize: 15,
-                    fontWeight: FontWeight.w500,
-                    fontStyle: FontStyle.normal,
-                    letterSpacing: 0.36,
-                  ))
+              Padding(
+                padding: const EdgeInsets.all(3.0),
+                child: Text(tr("Required service"),
+                    style:const TextStyle(
+                      fontFamily: 'DINNextLTW232',
+                      color: Color(0xff707070),
+                      fontSize: 15,
+                      fontWeight: FontWeight.w400,
+                      fontStyle: FontStyle.normal,
+                      letterSpacing: 0.36,
+                    )),
+              ),
+              Column(
+                children: order.details.map((date) {
+                  int index = order.details.indexOf(date); // use index if you want.
+                  print(index);
+                  return Text(date.fe2AName,
+                      style: TextStyle(
+                        fontFamily: 'DINNextLTW232',
+                        color: Color(0xff3a3a3a),
+                        fontSize: 15,
+                        fontWeight: FontWeight.w500,
+                        fontStyle: FontStyle.normal,
+                        letterSpacing: 0.36,
+                      ));
+                }).toList(),
+              ),
+
             ],
           ),
+          // Row(
+          //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          //   children: [
+          //     Column(
+          //       children:  [
+          //         Padding(
+          //           padding: const EdgeInsets.all(3.0),
+          //           child: Text(tr("Required service"),
+          //               style:const TextStyle(
+          //                 fontFamily: 'DINNextLTW232',
+          //                 color: Color(0xff707070),
+          //                 fontSize: 15,
+          //                 fontWeight: FontWeight.w400,
+          //                 fontStyle: FontStyle.normal,
+          //                 letterSpacing: 0.36,
+          //               )),
+          //         ),
+          //         Column(
+          //           children: order.details.map((date) {
+          //             int index = order.details.indexOf(date); // use index if you want.
+          //             print(index);
+          //             return Text(date.fe2AName,
+          //                 style: TextStyle(
+          //                   fontFamily: 'DINNextLTW232',
+          //                   color: Color(0xff3a3a3a),
+          //                   fontSize: 15,
+          //                   fontWeight: FontWeight.w500,
+          //                   fontStyle: FontStyle.normal,
+          //                   letterSpacing: 0.36,
+          //                 ));
+          //           }).toList(),
+          //         ),
+          //
+          //       ],
+          //     ),
+          //     Column(
+          //       children:  [
+          //         Text(tr("Number of people"),
+          //             style:const TextStyle(
+          //               fontFamily: 'DINNextLTW232',
+          //               color: Color(0xff707070),
+          //               fontSize: 15,
+          //               fontWeight: FontWeight.w400,
+          //               fontStyle: FontStyle.normal,
+          //               letterSpacing: 0.36,
+          //             )),
+          //         Column(
+          //           children: order.details.map((date) {
+          //             int index = order.details.indexOf(date); // use index if you want.
+          //             print(index);
+          //             return Padding(
+          //               padding: const EdgeInsets.all(3.0),
+          //               child: Text(date.quantity,
+          //                   style: TextStyle(
+          //                     fontFamily: 'DINNextLTW232',
+          //                     color: Color(0xff3a3a3a),
+          //                     fontSize: 15,
+          //                     fontWeight: FontWeight.w500,
+          //                     fontStyle: FontStyle.normal,
+          //                     letterSpacing: 0.36,
+          //                   )),
+          //             );
+          //           }).toList(),
+          //         ),
+          //
+          //       ],
+          //     ),
+          // ],),
           const SizedBox(
             height: 7,
           ),
           const SizedBox(
             height: 11,
           ),
-           InkWell(
-             onTap: (){print("lkjhgfd");},
+          widget.order.status == "cancelled" ? Container():
+          InkWell(
+             onTap: (){
+               pop();
+               Provider.of<ReservationsProvider>(context, listen: false).cancelOrderAPI(order.orderId);
+             },
              child: Container(
                 width: 280,
                 height: 38,
