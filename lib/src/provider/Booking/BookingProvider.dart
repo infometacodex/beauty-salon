@@ -6,6 +6,7 @@ import 'package:beauty_salon/src/MainWidgets/custom_progress_dialog.dart';
 import 'package:beauty_salon/src/MainWidgets/route.dart';
 import 'package:beauty_salon/src/Repository/networkUtlis.dart';
 import 'package:beauty_salon/src/modle/Booking/AddOrderBodyModel.dart';
+import 'package:beauty_salon/src/modle/Booking/AddOrderHomeModel.dart';
 import 'package:beauty_salon/src/modle/Home/AllBarbersModel.dart';
 import 'package:beauty_salon/src/modle/auth/userModle.dart';
 import 'package:dio/dio.dart';
@@ -24,6 +25,9 @@ class BookingProvider extends ChangeNotifier {
   String BarbersName;
   String selectedTimeVall;
   String selectedDateVall;
+  String homeAddressVall;
+  String discountCode;
+  String Notes;
   String Phone;
   String NumberOfPeople = "1";
   String total = "0";
@@ -79,6 +83,57 @@ class BookingProvider extends ChangeNotifier {
       Phone = null;
       NumberOfPeople = null;
       total = null;
+      CustomAlert().toast(title: "تم الحجز بنجاح");
+
+      return ErrorModel.fromJson(json.decode(response.body));
+    } else {
+      ErrorModel res = ErrorModel.fromJson(json.decode(response.body));
+      throw Exception(res.message);
+    }
+  }
+  Future<ErrorModel> addOrderToHomeApi(String store_id_fk ) async {
+    AddOrderHomeModel bodys = AddOrderHomeModel();
+    bodys.barberName = BarbersName;
+    bodys.storeIdFk = store_id_fk;
+    bodys.orderTime = selectedTimeVall;
+    bodys.orderDate = selectedDateVall;
+    bodys.customerId = NetworkUtil.userModel.member.userId;
+    bodys.customerMob = Phone;
+    bodys.customerName = NetworkUtil.userModel.member.userName;
+    bodys.customerAddress = homeAddressVall;
+    bodys.numPersons = NumberOfPeople;
+    bodys.promoCodeFk = discountCode;
+    bodys.terms = "1";
+    bodys.total = total;
+    for (var i = 0; i < serviceSelected.length; i++) {
+      ServiceDetail data = ServiceDetail();
+      data.servicePrice = serviceSelected[i].servicePrice;
+      data.serviceIdFk = serviceSelected[i].serviceIdFk;
+      serviceDetail.add(data);
+    }
+    bodys.serviceDetails = serviceDetail;
+    var body = json.encode(bodys.toJson());
+    print("body"+ body);
+
+    final response = await http.post(Uri.parse(AppConfig.MAIN_API_URL + "Api/add_order_home"),body:body,headers: {
+      "Accept":"application/json",
+      "content-type":"application/json",
+      "lang": appContext.locale.languageCode,
+      "type":"1",//1 as man  2 as women
+    });
+
+    if (response.statusCode == 200) {
+      print("doooooooooooooooon");
+      pop();
+      BarbersName = null;
+      selectedTimeVall = null;
+      selectedDateVall = null;
+      Phone = null;
+      NumberOfPeople = null;
+      total = null;
+      homeAddressVall = null;
+      discountCode = null;
+      Notes = null;
       CustomAlert().toast(title: "تم الحجز بنجاح");
 
       return ErrorModel.fromJson(json.decode(response.body));

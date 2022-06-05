@@ -419,7 +419,7 @@ class _SingleSalonScreenState extends State<SingleSalonScreen> {
                 padding: const EdgeInsets.only(top: 35,bottom: 30,left: 20,right: 20),
                 child: InkWell(
                   onTap: (){
-                    push(CreateNewOrderScreen(fromMain: false,));
+                    push(CreateNewOrderScreen(fromMain: false,store: widget.store,));
                   },
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
