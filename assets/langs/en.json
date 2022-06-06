@@ -195,7 +195,10 @@
   "Category": "Category",
   "Messeges": "Messeges",
   "No data to display": "No data to display",
-  "Select the service": "Select the service"
-
+  "Select the service": "Select the service",
+  "neworder" : "New Order",
+  "inprogress" : "In Progress",
+  "cancelled" : "cancelled",
+  "completed" : "completed"
 
 }

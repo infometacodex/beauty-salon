@@ -74,7 +74,7 @@ class _MyOrdersCardState extends State<MyOrdersCard> {
                                 fontStyle: FontStyle.normal,
                                 letterSpacing: 0.36,
                               )),
-                           Text(widget.order.status,
+                           Text(tr(widget.order.status),
                               style: TextStyle(
                                 fontFamily: 'DINNextLTW232',
                                 color: Color(0xff46095c), //green
@@ -214,7 +214,7 @@ class _MyOrdersCardState extends State<MyOrdersCard> {
                       fontStyle: FontStyle.normal,
                       letterSpacing: 0.36,
                     )),
-                 Text(widget.order.status,
+                 Text(tr(widget.order.status),
                     style: TextStyle(
                       fontFamily: 'DINNextLTW232',
                       color: Color(0xff46095c), //green
@@ -434,46 +434,46 @@ class _MyOrdersCardState extends State<MyOrdersCard> {
                     ))
               ],
             ),
-            const SizedBox(
-              height: 7,
-            ),
-            Row(
-              children:  [
-                 Text(tr("Bank account information"),
-                    style:const TextStyle(
-                      fontFamily: 'DINNextLTW232',
-                      color: Color(0xff202020),
-                      fontSize: 20,
-                      fontWeight: FontWeight.w500,
-                      fontStyle: FontStyle.normal,
-                      letterSpacing: 0.528,
-                    )
-                ),
-              ],
-            ),
-            const SizedBox(
-              height: 7,
-            ),
-             Container(
-                decoration:  BoxDecoration(
-                  border: Border.all(color: const Color(0xff707070),width: 1),
-                    color:const Color(0xffffffff),
-                    borderRadius: BorderRadius.circular(10)
-                ),
-               child:const Padding(
-                 padding: EdgeInsets.all(8.0),
-                 child: Text("This text is an example of a text that can be replaced in the same \n space. This text was generated from the Arabic \n text generator, where you can generate such text or many \n other texts in addition to increasing the number of characters it\n generates. Application",
-                   style: TextStyle(
-                     fontFamily: 'DINNextLTW232',
-                     color: Color(0xff3a3a3a),
-                     fontSize: 13,
-                     fontWeight: FontWeight.w400,
-                     fontStyle: FontStyle.normal,
-                   ),
-                 ),
-               ),
-
-            )
+            // const SizedBox(
+            //   height: 7,
+            // ),
+            // Row(
+            //   children:  [
+            //      Text(tr("Bank account information"),
+            //         style:const TextStyle(
+            //           fontFamily: 'DINNextLTW232',
+            //           color: Color(0xff202020),
+            //           fontSize: 20,
+            //           fontWeight: FontWeight.w500,
+            //           fontStyle: FontStyle.normal,
+            //           letterSpacing: 0.528,
+            //         )
+            //     ),
+            //   ],
+            // ),
+            // const SizedBox(
+            //   height: 7,
+            // ),
+            //  Container(
+            //     decoration:  BoxDecoration(
+            //       border: Border.all(color: const Color(0xff707070),width: 1),
+            //         color:const Color(0xffffffff),
+            //         borderRadius: BorderRadius.circular(10)
+            //     ),
+            //    child:const Padding(
+            //      padding: EdgeInsets.all(8.0),
+            //      child: Text("This text is an example of a text that can be replaced in the same \n space. This text was generated from the Arabic \n text generator, where you can generate such text or many \n other texts in addition to increasing the number of characters it\n generates. Application",
+            //        style: TextStyle(
+            //          fontFamily: 'DINNextLTW232',
+            //          color: Color(0xff3a3a3a),
+            //          fontSize: 13,
+            //          fontWeight: FontWeight.w400,
+            //          fontStyle: FontStyle.normal,
+            //        ),
+            //      ),
+            //    ),
+            //
+            // )
           ],
         ),
        ).show();

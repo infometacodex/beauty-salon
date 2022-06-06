@@ -196,6 +196,9 @@
   "Category": "تصنيف",
   "Messeges": "الرسائل",
   "No data to display": "لا يوجد بيانات لعرضها",
-  "Select the service": "حدد الخدمة"
-
+  "Select the service": "حدد الخدمة",
+  "neworder" : "طلب جديد",
+  "inprogress" : "قيد التنفيذ",
+  "cancelled" : "ملغاه",
+  "completed" : "مكتمل"
 }

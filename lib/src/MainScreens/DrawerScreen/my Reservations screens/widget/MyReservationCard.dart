@@ -51,7 +51,7 @@ class _MyReservationCardState extends State<MyReservationCard> {
                             fontStyle: FontStyle.normal,
                             letterSpacing: 0.36,
                           )),
-                       Text(widget.order.orderId,
+                       Text(tr(widget.order.orderId),
                           style: TextStyle(
                             fontFamily: 'DINNextLTW232',
                             color: Color(0xff46095c),
@@ -76,7 +76,7 @@ class _MyReservationCardState extends State<MyReservationCard> {
                             fontStyle: FontStyle.normal,
                             letterSpacing: 0.36,
                           )),
-                       Text(widget.order.status,
+                       Text(tr(widget.order.status),
                           style: TextStyle(
                             fontFamily: 'DINNextLTW232',
                             color: Colors.green, //Color(0xff46095c)
@@ -249,7 +249,7 @@ class _MyReservationCardState extends State<MyReservationCard> {
                     fontStyle: FontStyle.normal,
                     letterSpacing: 0.36,
                   )),
-               Text(order.status,
+               Text(tr(widget.order.status),
                   style: TextStyle(
                     fontFamily: 'DINNextLTW232',
                     color: Colors.green, //Color(0xff46095c)
@@ -265,7 +265,7 @@ class _MyReservationCardState extends State<MyReservationCard> {
           ),
           Row(
             children:  [
-              Text("Reservation number",
+              Text(tr("Reservation number"),
                   style: TextStyle(
                     fontFamily: 'DINNextLTW232',
                     color: Color(0xff707070),

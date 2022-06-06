@@ -4,9 +4,12 @@ import 'package:beauty_salon/src/MainWidgets/customScaffold.dart';
 import 'package:beauty_salon/src/MainWidgets/networkImage.dart';
 import 'package:beauty_salon/src/MainWidgets/route.dart';
 import 'package:beauty_salon/src/provider/Reservations/ReservationsProvider.dart';
+import 'package:dropdown_button2/custom_dropdown_button2.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
+import '../../../app.dart';
 
 
 class MyOrdersScreens extends StatefulWidget {
@@ -19,9 +22,13 @@ class MyOrdersScreens extends StatefulWidget {
 class _MyOrdersScreensState extends State<MyOrdersScreens> {
   void initState() {
     Provider.of<ReservationsProvider>(context, listen: false).orderType = "home";
+    Provider.of<ReservationsProvider>(context, listen: false).orderStatus = "";
     Provider.of<ReservationsProvider>(context, listen: false).getOrderStatusAPI();
     super.initState();
   }
+  final List<String> items = [tr('neworder'), tr('inprogress'), tr('cancelled'), tr('completed')];
+  var lang = appContext.locale.languageCode;
+  String selectedValue;
   @override
   Widget build(BuildContext context) {
     return CustomScaffold(
@@ -87,29 +94,42 @@ class _MyOrdersScreensState extends State<MyOrdersScreens> {
                 padding: const EdgeInsets.all(20.0),
                 child: Container(
                   height: 44,
-                  decoration:  BoxDecoration(
-                      border: Border.all(color: Colors.black45),
-                      color: Color(0xffffffff),
-                      borderRadius: BorderRadius.circular(10)
-                  ),
-                  child: Padding(
-                    padding: const EdgeInsets.only(left: 20,right: 20),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(tr("status"),
-                            style:const TextStyle(
-                              fontFamily: 'DINNextLTW232',
-                              color: Color(0xff8a8a8a),
-                              fontSize: 17,
-                              fontWeight: FontWeight.w400,
-                              fontStyle: FontStyle.normal,
-                            )
-                        ),
-                        const Icon(Icons.arrow_drop_down_sharp),
-
-                      ],
-                    ),
+                  width: MediaQuery.of(context).size.width,
+                  // decoration:  BoxDecoration(
+                  //     border: Border.all(color: Colors.black45),
+                  //     color: Color(0xffffffff),
+                  //     borderRadius: BorderRadius.circular(10)
+                  // ),
+                  child: CustomDropdownButton2(
+                    hint: tr("status"),
+                    dropdownItems: items,
+                    value: selectedValue,
+                    onChanged: (value) {
+                      setState(() {
+                        selectedValue = value;
+                        if (lang == "ar"){
+                          if ( value == "طلب جديد"){
+                            Provider.of<ReservationsProvider>(context, listen: false).orderStatus = "neworder";
+                          }else if ( value == "قيد التنفيذ"){
+                            Provider.of<ReservationsProvider>(context, listen: false).orderStatus = "inprogress";
+                          }else if ( value == "ملغاه"){
+                            Provider.of<ReservationsProvider>(context, listen: false).orderStatus = "cancelled";
+                          }else if ( value == "مكتمل"){
+                            Provider.of<ReservationsProvider>(context, listen: false).orderStatus = "completed";
+                          }
+                        }else{
+                          if ( value == "New Order"){
+                            Provider.of<ReservationsProvider>(context, listen: false).orderStatus = "neworder";
+                          }else if ( value == "In Progress"){
+                            Provider.of<ReservationsProvider>(context, listen: false).orderStatus = "inprogress";
+                          }else if ( value == "cancelled"){
+                            Provider.of<ReservationsProvider>(context, listen: false).orderStatus = "cancelled";
+                          }else if ( value == "completed"){
+                            Provider.of<ReservationsProvider>(context, listen: false).orderStatus = "completed";
+                          }
+                        }
+                      });
+                    },
                   ),
                 ),
               ),

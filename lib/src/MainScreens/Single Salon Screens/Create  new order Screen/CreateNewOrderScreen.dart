@@ -463,6 +463,10 @@ class _CreateNewOrderScreenState extends State<CreateNewOrderScreen> {
                           return;
                         }
                         _form.currentState.save();
+                        if(!_accept){
+                          CustomAlert().toast(title:tr("يجب الموافقة علي الشروط والاحكام"));
+                          return;
+                        }
                         if(snapshot.selectedTimeVall== null){
                           CustomAlert().toast(title:tr("يجب تحديد وقت الزيارة"));
                           return;
