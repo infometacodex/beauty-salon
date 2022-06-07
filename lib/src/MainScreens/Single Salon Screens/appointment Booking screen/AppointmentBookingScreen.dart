@@ -176,7 +176,7 @@ class _AppointmentBookingScreenState extends State<AppointmentBookingScreen> {
                 ),
                 SimpleTextField(
                   fillColor: Colors.white,
-                  hint: tr("phone number"),
+                  hint:  NetworkUtil.userModel.member == null ?  tr("phone number") :  NetworkUtil.userModel.member.userPhone,
                   type: TextInputType.number,
                   textStyle:const TextStyle(
                     fontFamily: 'DINNextLTW232',

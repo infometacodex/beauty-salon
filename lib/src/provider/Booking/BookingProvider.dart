@@ -28,7 +28,7 @@ class BookingProvider extends ChangeNotifier {
   String homeAddressVall;
   String discountCode;
   String Notes;
-  String Phone;
+  String Phone =  NetworkUtil.userModel.member.userPhone;
   String NumberOfPeople = "1";
   String total = "0";
   final List<StoresService> serviceSelected = [];
@@ -71,7 +71,7 @@ class BookingProvider extends ChangeNotifier {
       "Accept":"application/json",
       "content-type":"application/json",
       "lang": appContext.locale.languageCode,
-      "type":"1",//1 as man  2 as women
+      "type":NetworkUtil.KuafirTypeSelected,//1 as man  2 as women
     });
 
     if (response.statusCode == 200) {
@@ -119,7 +119,7 @@ class BookingProvider extends ChangeNotifier {
       "Accept":"application/json",
       "content-type":"application/json",
       "lang": appContext.locale.languageCode,
-      "type":"1",//1 as man  2 as women
+      "type":NetworkUtil.KuafirTypeSelected//1 as man  2 as women
     });
 
     if (response.statusCode == 200) {

@@ -4,11 +4,14 @@ import 'package:beauty_salon/src/MainScreens/Single%20Salon%20Screens/appointmen
 import 'package:beauty_salon/src/MainWidgets/custom_alert.dart';
 import 'package:beauty_salon/src/MainWidgets/route.dart';
 import 'package:beauty_salon/src/MainWidgets/simple_text_field.dart';
+import 'package:beauty_salon/src/Repository/networkUtlis.dart';
 import 'package:beauty_salon/src/modle/Home/AllBarbersModel.dart';
 import 'package:beauty_salon/src/provider/Booking/BookingProvider.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
+import '../../../../common.dart';
 
 class CreateNewOrderScreen extends StatefulWidget {
   final  bool fromMain;
@@ -22,6 +25,7 @@ class CreateNewOrderScreen extends StatefulWidget {
 class _CreateNewOrderScreenState extends State<CreateNewOrderScreen> {
   final note = TextEditingController();
   final discountCode = TextEditingController();
+  final userPhone = TextEditingController();
 
   TimeOfDay selectedTime = TimeOfDay.now();
   DateTime selectedDate = DateTime.now();
@@ -34,6 +38,10 @@ class _CreateNewOrderScreenState extends State<CreateNewOrderScreen> {
   var selectedDateVall = tr("Date of visit2");
   @override
   Widget build(BuildContext context) {
+
+    print("jhgfdfghjk"+
+        NetworkUtil.KuafirTypeSelected
+      );
     return Scaffold(
       appBar: PreferredSize(
           preferredSize: const Size.fromHeight(105.0),
@@ -216,7 +224,7 @@ class _CreateNewOrderScreenState extends State<CreateNewOrderScreen> {
                 const SizedBox(height: 15,),
                 SimpleTextField(
                   fillColor: Colors.white,
-                  hint: tr("phone number"),
+                  hint: NetworkUtil.userModel.member == null ?  tr("phone number") :  NetworkUtil.userModel.member.userPhone,
                   type: TextInputType.number,
                   textStyle:const TextStyle(
                     fontFamily: 'DINNextLTW232',
@@ -243,6 +251,7 @@ class _CreateNewOrderScreenState extends State<CreateNewOrderScreen> {
                         child: SimpleTextField(
                           padding: 0,
                           fillColor: Colors.white,
+                          // hint: tr("The number of people"),
                           hint: tr("The number of people"),
                           type: TextInputType.number,
                           textStyle:const TextStyle(

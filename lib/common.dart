@@ -1,5 +1,6 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 
 class AppConfig {
@@ -7,7 +8,19 @@ class AppConfig {
   static const String MAIN_API_URL = "https://barbers.alatheer.site/";
   static const String MAIN_Image_URL = "https://barbers.alatheer.site/uploads/stores/";
   static const String MAIN_ImageServices_URL = "https://barbers.alatheer.site/uploads/sub_fe2at/";
-  //
+
+
+
+  // static getKuafirTypeSelected() async {
+  //   SharedPreferences _prefs = await SharedPreferences.getInstance();
+  //   String KuafirTypeSelected = _prefs.getString('KuafirTypeSelected') ?? "1";
+  //   return KuafirTypeSelected;
+  // }
+  // static saveKuafirTypeSelected(String KuafirTypeSelected) async {
+  //   SharedPreferences _prefs = await SharedPreferences.getInstance();
+  //   _prefs.setString('KuafirTypeSelected', KuafirTypeSelected);
+  // }
+//
   // static setHeader() {
   //   Map<String, String> header = {
   //     'Content-type': 'application/json',

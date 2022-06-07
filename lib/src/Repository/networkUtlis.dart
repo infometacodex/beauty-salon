@@ -18,6 +18,7 @@ class NetworkUtil with ChangeNotifier {
   factory NetworkUtil() => _instance;
   static UserModel userModel;
   static bool selectedLang ;
+  static String KuafirTypeSelected ;
 
   Dio dio = Dio();
   Future<Response> get(String url, {Map headers}) async {
@@ -31,7 +32,7 @@ class NetworkUtil with ChangeNotifier {
                     "Accept":"application/json",
                     "content-type":"application/json",
                     "lang": appContext.locale.languageCode,
-                    "type":"1",//1 as man  2 as women
+                    "type":KuafirTypeSelected,//1 as man  2 as women
                     "Authorization":
                     "Bearer ${userModel == null ? null : userModel.token}",
                   }));
@@ -58,7 +59,7 @@ class NetworkUtil with ChangeNotifier {
                   "Accept":"application/json",
                   "content-type":"application/json",
                   "lang": appContext.locale.languageCode,
-                  "type":"1",//1 as man  2 as women
+                  "type":KuafirTypeSelected,//1 as man  2 as women
                   // "Authorization":
                   //     "Bearer ${userModel == null ? null : userModel.token}",
                   // "Content-Language": localization.currentLanguage.toString(),
@@ -93,7 +94,7 @@ class NetworkUtil with ChangeNotifier {
                   "Accept":"application/json",
                   "content-type":"application/json",
                   "lang": appContext.locale.languageCode,
-                  "type":"1",//1 as man  2 as women
+                  "type":KuafirTypeSelected,//1 as man  2 as women
                   "Authorization":
                   "Bearer ${userModel == null ? null : userModel.token}",
                   // "Content-Language": localization.currentLanguage.toString(),
