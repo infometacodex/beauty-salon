@@ -1,13 +1,10 @@
-import 'package:beauty_salon/common.dart';
+import 'package:beauty_salon/src/Repository/firebaseNotifications.dart';
 import 'package:beauty_salon/src/Repository/networkUtlis.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
-import 'package:beauty_salon/src/MainScreens/auth/login.dart';
-import 'package:beauty_salon/src/MainScreens/auth/signUp.dart';
 import 'package:beauty_salon/src/MainScreens/auth/widget/authBody.dart';
-import 'package:beauty_salon/src/MainWidgets/customBtn.dart';
 import 'package:beauty_salon/src/MainWidgets/route.dart';
 import 'package:beauty_salon/src/MainWidgets/customMove.dart';
 import 'package:flutter_svg/svg.dart';
@@ -20,6 +17,48 @@ class selectkuafirTypeScreen extends StatefulWidget {
 }
 
 class _selectkuafirTypeScreenState extends State<selectkuafirTypeScreen> {
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+
+    LocalNotificationService.initialize(context);
+
+    LocalNotificationService.getFirebaseToken();
+
+    ///gives you the message on which user taps
+    ///and it opened the app from terminated state
+    FirebaseMessaging.instance.getInitialMessage().then((message) {
+      if(message != null){
+        final routeFromMessage = message.data["route"];
+
+        Navigator.of(context).pushNamed(routeFromMessage);
+      }
+    });
+
+    ///forground work
+    FirebaseMessaging.onMessage.listen((message) {
+      if(message.notification != null){
+        print(message.notification.body);
+        print(message.notification.title);
+      }
+
+      LocalNotificationService.display(message);
+    });
+
+    ///When the app is in background but opened and user taps
+    ///on the notification
+    FirebaseMessaging.onMessageOpenedApp.listen((message) {
+      final routeFromMessage = message.data["route"];
+
+      Navigator.of(context).pushNamed(routeFromMessage);
+    });
+
+
+
+  }
+
+
   @override
 
   Widget build(BuildContext context) {

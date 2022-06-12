@@ -1,9 +1,11 @@
 import 'dart:convert';
 
+import 'package:beauty_salon/src/Repository/firebaseNotifications.dart';
 import 'package:beauty_salon/src/Repository/lang/language_screen.dart';
 import 'package:beauty_salon/src/app.dart';
 import 'package:beauty_salon/src/modle/auth/userModle.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'src/Repository/networkUtlis.dart';
@@ -13,7 +15,9 @@ void logError(String code, String message) =>
 final GlobalKey<NavigatorState> navigator = GlobalKey<NavigatorState>();
 
 Future<void> main() async {
+
   WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp();
   await EasyLocalization.ensureInitialized();
   SharedPreferences _prefs = await SharedPreferences.getInstance();
   String data = _prefs.getString("userData");
@@ -35,7 +39,7 @@ Future<void> main() async {
 
 
   // NetworkUtil.userModel = UserModel(message: "",token: "",member: Member());
-
+  
   runApp(
     EasyLocalization(
         supportedLocales: supportedLocales,
@@ -47,3 +51,7 @@ Future<void> main() async {
         child: MyApp()),
   );
 }
+// Future init() async {
+//   WidgetsFlutterBinding.ensureInitialized();
+//   await Firebase.initializeApp();
+// }
