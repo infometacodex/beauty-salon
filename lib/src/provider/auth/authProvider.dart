@@ -163,6 +163,7 @@ class AuthProvider extends ChangeNotifier {
     }
   }
 
+
   // String newPhone;
   // changePhone() async {
   //   CustomProgressDialog().showProgressDialog();

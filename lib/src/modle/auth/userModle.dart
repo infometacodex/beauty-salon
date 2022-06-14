@@ -110,3 +110,24 @@ class ErrorModel {
     "status": status == null ? null : status,
   };
 }
+
+
+
+//
+//      UpdateTokenModel
+
+class UpdateTokenModel {
+  UpdateTokenModel({
+    this.success,
+  });
+
+  int success;
+
+  factory UpdateTokenModel.fromJson(Map<String, dynamic> json) => UpdateTokenModel(
+    success: json["success"] == null ? null : json["success"],
+  );
+
+  Map<String, dynamic> toJson() => {
+    "success": success == null ? null : success,
+  };
+}

@@ -1,6 +1,9 @@
+import 'package:beauty_salon/src/modle/auth/userModle.dart';
+import 'package:dio/dio.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'networkUtlis.dart';
 
 class LocalNotificationService {
   static final FlutterLocalNotificationsPlugin _notificationsPlugin =
@@ -23,6 +26,20 @@ class LocalNotificationService {
     // With this token you can test it easily on your phone
     final token =
     _firebaseMessaging.getToken().then((value) => print('TokenFirebase: $value'));
+    if (NetworkUtil.userModel.member.userId != null){
+      NetworkUtil _utils = new NetworkUtil();
+      UpdateTokenModel updateTokenModel;
+        Response response = await _utils.post("Auth/update_token",
+            body: FormData.fromMap({"user_id": NetworkUtil.userModel.member.userId, "token": token}));
+        if (response.statusCode == 200) {
+          updateTokenModel = UpdateTokenModel.fromJson(response.data);
+          if (updateTokenModel.success == 1) {
+            print("updateToken sucsseful");
+          } else {
+            print("error updateToken");
+          }
+        }
+    }
   }
   static void display(RemoteMessage message) async {
 
