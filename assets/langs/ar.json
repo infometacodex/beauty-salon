@@ -200,5 +200,6 @@
   "neworder" : "طلب جديد",
   "inprogress" : "قيد التنفيذ",
   "cancelled" : "ملغاه",
-  "completed" : "مكتمل"
+  "completed" : "مكتمل",
+  "Reservation" : "حجز"
 }

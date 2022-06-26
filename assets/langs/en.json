@@ -199,6 +199,7 @@
   "neworder" : "New Order",
   "inprogress" : "In Progress",
   "cancelled" : "cancelled",
-  "completed" : "completed"
+  "completed" : "completed",
+  "Reservation" : "Reservation"
 
 }

@@ -3,6 +3,7 @@ import 'package:beauty_salon/src/MainWidgets/custom_alert.dart';
 import 'package:beauty_salon/src/MainWidgets/custom_progress_dialog.dart';
 import 'package:beauty_salon/src/Repository/networkUtlis.dart';
 import 'package:beauty_salon/src/modle/Home/AllBarbersModel.dart';
+import 'package:beauty_salon/src/modle/Home/AllOffersModel.dart';
 import 'package:beauty_salon/src/modle/auth/userModle.dart';
 import 'package:beauty_salon/src/provider/GetServicesModel.dart';
 import 'package:dio/dio.dart';
@@ -16,6 +17,7 @@ class HomeProvider extends ChangeNotifier {
     Response res = await _util.get("Api/get_all_barbers");
     if (res.statusCode == 200) {
       print("allBarbersAPI success");
+      allOffersAPI();
        allBarbersModel = AllBarbersModel.fromJson(res.data);
       return  allBarbersModel;
     } else {
@@ -24,7 +26,19 @@ class HomeProvider extends ChangeNotifier {
       return allBarbersModel;
     }
   }
-
+  AllOffersModel allOffersModel;
+  allOffersAPI() async {
+    Response res = await _util.get("Api/get_all_offers");
+    if (res.statusCode == 200) {
+      print("get_all_offers success");
+      allOffersModel = AllOffersModel.fromJson(res.data);
+      return  allOffersModel;
+    } else {
+      print("get_all_offers error");
+      allOffersModel = AllOffersModel.fromJson(res.data);
+      return allOffersModel;
+    }
+  }
   ContactUsModel contactUsModel;
   addRateApi(String storeId,String userId,String rate) async {
     CustomProgressDialog().showProgressDialog();

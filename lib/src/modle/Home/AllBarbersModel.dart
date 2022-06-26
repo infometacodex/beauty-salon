@@ -46,7 +46,7 @@ class Store {
   List<StoresDay> storesDays;
   List<StoresService> storesServices;
   List<StoresImage> storesImages;
-  int rating;
+  dynamic rating;
 
   factory Store.fromJson(Map<String, dynamic> json) => Store(
     storeId: json["store_id"] == null ? null : json["store_id"],

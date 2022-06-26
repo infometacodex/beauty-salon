@@ -7,6 +7,7 @@ import 'Home/homeScreen.dart';
 import 'Offers/OffersScreen.dart';
 import 'Single Salon Screens/Create  new order Screen/CreateNewOrderScreen.dart';
 import 'DrawerScreen/drawerWidget.dart';
+import 'barber request Screen/BarberRequestScreen.dart';
 import 'notifaction/notifactionScreen.dart';
 
 class MainPage extends StatefulWidget {
@@ -23,7 +24,8 @@ class _MainPageState extends State<MainPage>
   List<Widget> widgets = [
     HomeScreen(),
     NotifactionScreen(),
-    CreateNewOrderScreen(fromMain: true,),
+    // CreateNewOrderScreen(fromMain: true,),
+    BarberRequestScreen(),
     ChatRoomScreen(),
     OffersScreen(),
   ];

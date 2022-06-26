@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:beauty_salon/common.dart';
 import 'package:beauty_salon/src/MainScreens/DrawerScreen/my%20Reservations%20screens/MyReservationsScreens.dart';
+import 'package:beauty_salon/src/MainScreens/mainPage.dart';
 import 'package:beauty_salon/src/MainWidgets/custom_alert.dart';
 import 'package:beauty_salon/src/MainWidgets/custom_progress_dialog.dart';
 import 'package:beauty_salon/src/MainWidgets/route.dart';
@@ -76,13 +77,14 @@ class BookingProvider extends ChangeNotifier {
 
     if (response.statusCode == 200) {
       print("doooooooooooooooon");
+      // push(MainPage());
       pop();
       BarbersName = null;
       selectedTimeVall = null;
       selectedDateVall = null;
       Phone = null;
       NumberOfPeople = null;
-      total = null;
+      total = "0";
       CustomAlert().toast(title: "تم الحجز بنجاح");
 
       return ErrorModel.fromJson(json.decode(response.body));
@@ -124,13 +126,14 @@ class BookingProvider extends ChangeNotifier {
 
     if (response.statusCode == 200) {
       print("doooooooooooooooon");
-      pop();
+      push(MainPage());
+      // pop();
       BarbersName = null;
       selectedTimeVall = null;
       selectedDateVall = null;
       Phone = null;
       NumberOfPeople = null;
-      total = null;
+      total = "0";
       homeAddressVall = null;
       discountCode = null;
       Notes = null;
@@ -191,7 +194,19 @@ class BookingProvider extends ChangeNotifier {
   //   }
   // }
 
-
+  AllBarbersModel allBarbersModel;
+  allBarbersAPI() async {
+    Response res = await _util.get("Api/get_all_barbers");
+    if (res.statusCode == 200) {
+      print("allBarbersAPI success");
+      allBarbersModel = AllBarbersModel.fromJson(res.data);
+      return  allBarbersModel;
+    } else {
+      print("allBarbersAPI error");
+      allBarbersModel = AllBarbersModel.fromJson(res.data);
+      return allBarbersModel;
+    }
+  }
 
 
 }

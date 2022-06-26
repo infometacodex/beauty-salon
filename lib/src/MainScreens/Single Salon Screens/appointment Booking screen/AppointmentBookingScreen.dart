@@ -13,8 +13,9 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:provider/provider.dart';
 
 class AppointmentBookingScreen extends StatefulWidget {
-  final Store store;
-  const AppointmentBookingScreen({Key key,this.store}) : super(key: key);
+  final  List<StoresService> storesServices;
+  final  String storeId;
+  const AppointmentBookingScreen({Key key,this.storesServices,this.storeId}) : super(key: key);
 
   @override
   _AppointmentBookingScreenState createState() => _AppointmentBookingScreenState();
@@ -212,7 +213,7 @@ class _AppointmentBookingScreenState extends State<AppointmentBookingScreen> {
                       showDialog(
                           context: context,
                           builder: (_) {
-                            return  ShowServicesDialog(store: widget.store,);
+                            return  ShowServicesDialog(storesServices: widget.storesServices,);
                           });
                     },
                     child: Container(
@@ -296,7 +297,7 @@ class _AppointmentBookingScreenState extends State<AppointmentBookingScreen> {
                         CustomAlert().toast(title:tr("يجب اختيار الخدمة"));
                         return;
                       }
-                      snapshot.storeOrderApi2(widget.store.storeId);
+                      snapshot.storeOrderApi2(widget.storeId);
                     },
                     child: Container(
                       height: 44,

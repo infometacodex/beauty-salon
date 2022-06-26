@@ -2,12 +2,12 @@ import 'package:beauty_salon/src/MainScreens/home/widget/HomeOfferCard.dart';
 import 'package:beauty_salon/src/MainScreens/search%20screen/SearchScreen.dart';
 import 'package:beauty_salon/src/MainWidgets/customScaffold.dart';
 import 'package:beauty_salon/src/MainWidgets/route.dart';
+import 'package:beauty_salon/src/provider/Booking/BookingProvider.dart';
 import 'package:beauty_salon/src/provider/Home/HomeProvider.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
-import 'widget/homeSearchWidget.dart';
 import 'widget/HomeTopRatedCard.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -18,7 +18,7 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
-    Provider.of<HomeProvider>(context, listen: false).allBarbersAPI();
+    // Provider.of<HomeProvider>(context, listen: false).allOffersAPI();
     super.initState();
   }
   @override
@@ -79,6 +79,7 @@ class _HomeScreenState extends State<HomeScreen> {
        },
        service: Provider.of<HomeProvider>(context, listen: false).allBarbersAPI(),
        body: Consumer<HomeProvider>(builder: (context, snapshot, child) {
+         Provider.of<BookingProvider>(context, listen: false).allBarbersModel = snapshot.allBarbersModel;
          return  ListView(
            children: [
              Padding(
@@ -203,14 +204,15 @@ class _HomeScreenState extends State<HomeScreen> {
              ),
              Padding(
                padding: const EdgeInsets.only(left: 15,right: 15),
-               child: Container(
+               child: snapshot.allOffersModel.offers.length == 0 ? Container() :
+               Container(
                  height: 150,
                  child: ListView.builder(
                      reverse: true,
                      shrinkWrap: true,
                      scrollDirection: Axis.horizontal,
-                     itemCount: 5,
-                     itemBuilder: (c, index) => HomeOfferCard()),
+                     itemCount: snapshot.allOffersModel.offers.length,
+                     itemBuilder: (c, index) => HomeOfferCard(offer: snapshot.allOffersModel.offers[index],)),
                ),
              ),
              SizedBox(height: 40),

@@ -1,17 +1,22 @@
+import 'package:beauty_salon/src/MainScreens/Single%20Salon%20Screens/SingleSalonOfferScreen.dart';
 import 'package:beauty_salon/src/MainWidgets/networkImage.dart';
 import 'package:beauty_salon/src/MainWidgets/route.dart';
+import 'package:beauty_salon/src/modle/Home/AllOffersModel.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 import '../../../../common.dart';
 
 class HomeOfferCard extends StatelessWidget {
+  final Offer offer;
+  const HomeOfferCard({Key key,this.offer,}) : super(key: key);
   @override
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.all(8.0),
       child: InkWell(
-        // onTap: ()=>push(ProductDetails()),
+        onTap: ()=>push( SingleSalonOfferScreen(offer: offer,)),
         child: Container(
             width: 266,
            decoration:  BoxDecoration(
@@ -35,13 +40,13 @@ class HomeOfferCard extends StatelessWidget {
                     width: 90,
                     decoration:
                         BoxDecoration(borderRadius: BorderRadius.circular(10)),
-                    child: Image.asset(
-                      "assets/images/1.png",
-                      fit: BoxFit.fill,
-                    ),
-                    // CustomImageNetwork(
-                    //     image:
-                    //         "https://image.shutterstock.com/image-illustration/3d-illustration-newly-built-luxury-260nw-1932966368.jpg"),
+                    child:
+                    // Image.asset(
+                    //   "assets/images/1.png",
+                    //   fit: BoxFit.fill,
+                    // ),
+                    CustomImageNetwork(image: AppConfig.MAIN_Image_offer_URL+ offer.offerImg),
+
                   ),
                 ),
               ),
@@ -50,10 +55,10 @@ class HomeOfferCard extends StatelessWidget {
                 padding: const EdgeInsets.all(8.0),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
-                  children: const[
+                  children: [
                      SizedBox(
                        width: 140,
-                       child: Text("صالون السعادة",
+                       child: Text(offer.storeName,
                           style: TextStyle(
                             fontFamily: 'DINNextLTW232',
                             color: Color(0xff46095c),
@@ -65,7 +70,7 @@ class HomeOfferCard extends StatelessWidget {
                     ),
                      ),
                     SizedBox(height: 10,),
-                     Text("%خصم 15",
+                     Text(offer.offerPrice +"%خصم ",
                         style: TextStyle(
                           fontFamily: 'DINNextLTW232',
                           color: Color(0xffd6246a),

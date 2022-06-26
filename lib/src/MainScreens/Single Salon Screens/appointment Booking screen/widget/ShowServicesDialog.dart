@@ -10,8 +10,8 @@ import '../../../../app.dart';
 
 
 class ShowServicesDialog extends StatefulWidget {
-  final Store store;
-  const ShowServicesDialog({Key key,this.store}) : super(key: key);
+  final  List<StoresService> storesServices;
+  const ShowServicesDialog({Key key,this.storesServices}) : super(key: key);
   @override
   _ShowServicesDialogState createState() => new _ShowServicesDialogState();
 }
@@ -82,7 +82,7 @@ class _ShowServicesDialogState extends State<ShowServicesDialog> {
             ),
             Container(
               height: 300,
-              child: widget.store.storesServices.length < 0 ? Center(child:
+              child: widget.storesServices.length < 0 ? Center(child:
               Text(tr("No data to display"),
                   style:const TextStyle(
                     fontFamily: 'DINNextLTW232',
@@ -97,7 +97,7 @@ class _ShowServicesDialogState extends State<ShowServicesDialog> {
                 width: 250,
                 child: ListView.builder(
                     addAutomaticKeepAlives: true,
-                    itemCount:  widget.store.storesServices.length,
+                    itemCount:  widget.storesServices.length,
                     itemBuilder: (c, index) => Padding(
                         padding:
                         const EdgeInsets.only(right: 0, left: 0, top: 10),
@@ -105,17 +105,17 @@ class _ShowServicesDialogState extends State<ShowServicesDialog> {
                           data: ThemeData(
                               unselectedWidgetColor: Color(0xff46095C)),
                           child: CheckboxListTile(
-                              value: widget.store.storesServices[index].isSelected == null ? _accept :
-                              widget.store.storesServices[index].isSelected,
+                              value: widget.storesServices[index].isSelected == null ? _accept :
+                              widget.storesServices[index].isSelected,
                               onChanged: (value) {
                                 setState(() {
-                                  for(var i = 0; i <  widget.store.storesServices.length; i++){
-                                    if( widget.store.storesServices[i].isSelected == null){
-                                      widget.store.storesServices[i].isSelected = false;
+                                  for(var i = 0; i <  widget.storesServices.length; i++){
+                                    if( widget.storesServices[i].isSelected == null){
+                                      widget.storesServices[i].isSelected = false;
                                     }
                                   }
-                                  widget.store.storesServices[index].isSelected = !widget.store.storesServices[index].isSelected;
-                                  _itemChange(widget.store.storesServices[index], widget.store.storesServices[index].isSelected);
+                                  widget.storesServices[index].isSelected = !widget.storesServices[index].isSelected;
+                                  _itemChange(widget.storesServices[index], widget.storesServices[index].isSelected);
                                   print("salmoun"+  Provider.of<BookingProvider>(context, listen: false).serviceSelected.length.toString());
                                 });
                               },
@@ -123,8 +123,8 @@ class _ShowServicesDialogState extends State<ShowServicesDialog> {
                               checkColor: Colors.white,
                               dense: true,
                               title:  Text( lang == "ar" ?
-                              widget.store.storesServices[index].fe2AName + "   " +  widget.store.storesServices[index].servicePrice + tr("SAR"):
-                              widget.store.storesServices[index].fe2ANameEn + "   " +  widget.store.storesServices[index].servicePrice + tr("SAR"),
+                              widget.storesServices[index].fe2AName + "   " +  widget.storesServices[index].servicePrice + tr("SAR"):
+                              widget.storesServices[index].fe2ANameEn + "   " +  widget.storesServices[index].servicePrice + tr("SAR"),
                                   style: TextStyle(
                                     fontFamily: 'DINNextLTW232',
                                     color: Color(0xff3a3a3a),

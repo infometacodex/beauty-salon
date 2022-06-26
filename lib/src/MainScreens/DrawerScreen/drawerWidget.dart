@@ -109,19 +109,19 @@ class _DrawerScreenState extends State<DrawerScreen> {
                           tr("change the language"), Icons.language, () {
                             pop();
                         push(SplashPage());
-                        if (appContext.locale.languageCode == "en"){
-                          supportedLocales[1].languageCode;
-                          context.locale = Locale("ar");
-                          saveSelectLangVaue("ar");
-                          // push(MainPage());
-
-                        }else{
-                          supportedLocales[0].languageCode;
-                          context.locale = Locale("en");
-                          saveSelectLangVaue("en");
-                          // push(MainPage());
-
-                        }
+                        // if (appContext.locale.languageCode == "en"){
+                        //   supportedLocales[1].languageCode;
+                        //   context.locale = Locale("ar");
+                        //   saveSelectLangVaue("ar");
+                        //   // push(MainPage());
+                        //
+                        // }else{
+                        //   supportedLocales[0].languageCode;
+                        //   context.locale = Locale("en");
+                        //   saveSelectLangVaue("en");
+                        //   // push(MainPage());
+                        //
+                        // }
                       }),
                       drawerItem(tr("sign out"), FontAwesomeIcons.signInAlt,
                               () async {

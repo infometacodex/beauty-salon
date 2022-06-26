@@ -339,7 +339,7 @@
     },
     {
       "name": "image_picker_android",
-      "rootUri": "file:///Users/mohamed/Developer/flutter/.pub-cache/hosted/pub.dartlang.org/image_picker_android-0.8.5",
+      "rootUri": "file:///Users/mohamed/Developer/flutter/.pub-cache/hosted/pub.dartlang.org/image_picker_android-0.8.4+13",
       "packageUri": "lib/",
       "languageVersion": "2.14"
     },
@@ -734,7 +734,7 @@
       "languageVersion": "2.10"
     }
   ],
-  "generated": "2022-06-12T12:50:48.156830Z",
+  "generated": "2022-06-20T09:47:33.116714Z",
   "generator": "pub",
   "generatorVersion": "2.15.1"
 }

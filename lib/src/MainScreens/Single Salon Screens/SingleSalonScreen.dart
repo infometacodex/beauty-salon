@@ -419,7 +419,7 @@ class _SingleSalonScreenState extends State<SingleSalonScreen> {
                 padding: const EdgeInsets.only(top: 35,bottom: 30,left: 20,right: 20),
                 child: InkWell(
                   onTap: (){
-                    push(CreateNewOrderScreen(fromMain: false,store: widget.store,));
+                    push(CreateNewOrderScreen(fromMain: false,storeId: widget.store.storeId,storesServices: widget.store.storesServices,));
                   },
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -453,7 +453,7 @@ class _SingleSalonScreenState extends State<SingleSalonScreen> {
                     ),
                     InkWell(
                       onTap: (){
-                        push(AppointmentBookingScreen(store: widget.store,));
+                        push(AppointmentBookingScreen(storeId: widget.store.storeId,storesServices: widget.store.storesServices,));
                       },
                       child: Container(
                         width: 165,

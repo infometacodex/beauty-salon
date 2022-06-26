@@ -15,8 +15,9 @@ import '../../../../common.dart';
 
 class CreateNewOrderScreen extends StatefulWidget {
   final  bool fromMain;
-  final Store store;
-  const CreateNewOrderScreen({Key key,this.fromMain,this.store}) : super(key: key);
+  final  String storeId;
+  final  List<StoresService> storesServices;
+  const CreateNewOrderScreen({Key key,this.fromMain,this.storesServices,this.storeId}) : super(key: key);
 
   @override
   _CreateNewOrderScreenState createState() => _CreateNewOrderScreenState();
@@ -274,7 +275,7 @@ class _CreateNewOrderScreenState extends State<CreateNewOrderScreen> {
                           showDialog(
                               context: context,
                               builder: (_) {
-                                return  ShowServicesDialog(store: widget.store,);
+                                return  ShowServicesDialog(storesServices: widget.storesServices,);
                               });
                         },
                         child: Container(
@@ -319,7 +320,7 @@ class _CreateNewOrderScreenState extends State<CreateNewOrderScreen> {
                     ),
                     child: TextFormField(
                       minLines: null,
-                      maxLines: 7,
+                      // maxLines: 7,
                       style:const  TextStyle(
                         fontFamily: 'DINNextLTW232',
                         color: Color(0xff8a8a8a),
@@ -349,7 +350,7 @@ class _CreateNewOrderScreenState extends State<CreateNewOrderScreen> {
                           borderRadius: BorderRadius.all(Radius.circular(10.0)),
                         ),
                       ),
-                      controller: note,
+                      controller: discountCode,
                       // onChange: (v) => editProfile.editName = v,
 
                     ),
@@ -488,7 +489,7 @@ class _CreateNewOrderScreenState extends State<CreateNewOrderScreen> {
                           CustomAlert().toast(title:tr("يجب اختيار الخدمة"));
                           return;
                         }
-                        snapshot.addOrderToHomeApi(widget.store.storeId);
+                        snapshot.addOrderToHomeApi(widget.storeId);
 
                     },
                     child: Container(
@@ -505,7 +506,8 @@ class _CreateNewOrderScreenState extends State<CreateNewOrderScreen> {
                           )
                       ),
                       child: Center(
-                        child:  Text(tr("Pay the visit fee"),
+                        // child:  Text(tr("Pay the visit fee"),
+                        child:  Text(tr("Reservation"),
                             style:const TextStyle(
                               fontFamily: 'DINNextLTW232',
                               color: Color(0xffffffff),
