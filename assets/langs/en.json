@@ -200,6 +200,22 @@
   "inprogress" : "In Progress",
   "cancelled" : "cancelled",
   "completed" : "completed",
-  "Reservation" : "Reservation"
+  "name" : "Name",
+  "Password does not match" : "Password does not match",
+  "Reservation" : "Reservation",
+  "Salon must be chosen" : "Salon must be chosen",
+  "Choose a salon" : "Choose a salon",
+  "The time of the visit must be determined": "The time of the visit must be determined",
+  "The date of the visit must be specified": "The date of the visit must be specified",
+  "Service must be selected": "Service must be selected",
+  "details": "Details",
+  "show offer": "show offer",
+  "discount percentage": "discount percentage",
+  "Offer details": "Offer details",
+  "": "",
+  "": "",
+  "": "",
+  "": "",
+  "": "",
 
 }

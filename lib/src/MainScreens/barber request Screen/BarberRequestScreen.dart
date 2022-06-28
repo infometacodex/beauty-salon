@@ -136,7 +136,7 @@ class _BarberRequestScreenState extends State<BarberRequestScreen> {
                           floatingLabelBehavior: FloatingLabelBehavior.always,
                         ),
                         value: selectedValue ,
-                        hint: Text("اختر الصالون", style: TextStyle(
+                        hint: Text(tr("Choose a salon"), style: TextStyle(
                           fontFamily: 'DINNextLTW232',
                           color: Color(0xff3a3a3a),
                           fontSize: 15,
@@ -317,7 +317,7 @@ class _BarberRequestScreenState extends State<BarberRequestScreen> {
                       ),
                       InkWell(
                         onTap: (){
-                          selectedValue == null ?  CustomAlert().toast(title:tr("يجب اختيار الصالون")) :
+                          selectedValue == null ?  CustomAlert().toast(title:tr("Salon must be chosen")) :
                           showDialog(
                               context: context,
                               builder: (_) {
@@ -524,15 +524,15 @@ class _BarberRequestScreenState extends State<BarberRequestScreen> {
                         //   return;
                         // }
                         if(snapshot.selectedTimeVall== null){
-                          CustomAlert().toast(title:tr("يجب تحديد وقت الزيارة"));
+                          CustomAlert().toast(title:tr("The time of the visit must be determined"));
                           return;
                         }
                         if(snapshot.selectedDateVall== null){
-                          CustomAlert().toast(title:tr("يجب تحديد تاريخ الزيارة"));
+                          CustomAlert().toast(title:tr(tr("The date of the visit must be specified")));
                           return;
                         }
                         if(snapshot.serviceSelected.length == 0){
-                          CustomAlert().toast(title:tr("يجب اختيار الخدمة"));
+                          CustomAlert().toast(title:tr("Service must be selected"));
                           return;
                         }
                         snapshot.addOrderToHomeApi(selectedValue.storeId);

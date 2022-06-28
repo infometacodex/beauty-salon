@@ -201,5 +201,21 @@
   "inprogress" : "قيد التنفيذ",
   "cancelled" : "ملغاه",
   "completed" : "مكتمل",
-  "Reservation" : "حجز"
+  "Reservation" : "حجز",
+  "Password does not match" : "كلمة المرور غير متطابقة",
+  "name" : "الاسم",
+  "Salon must be chosen" : "يجب اختيار الصالون",
+  "Choose a salon" : "اختر الصالون",
+  "The time of the visit must be determined": "يجب تحديد وقت الزيارة",
+  "The date of the visit must be specified": "يجب تحديد تاريخ الزيارة",
+  "Service must be selected": "يجب اختيار الخدمة",
+  "details": "التفاصيل",
+  "show offer": "مدة العرض",
+  "discount percentage": "نسبة الخصم",
+  "Offer details": "تفاصيل العرض",
+  "": "",
+  "": "",
+  "": "",
+  "": "",
+  "": ""
 }

@@ -340,7 +340,7 @@ class _SingleSalonScreenState extends State<SingleSalonScreen> {
                                   )
                               ),
                               const SizedBox(height: 7,),
-                              const Text("‏15 ريال",
+                               Text(widget.store.storesServices[i].servicePrice+ " " + tr("SAR"),
                                   style: TextStyle(
                                     fontFamily: 'DINNextLTW23',
                                     color: Color(0xffd6246a),

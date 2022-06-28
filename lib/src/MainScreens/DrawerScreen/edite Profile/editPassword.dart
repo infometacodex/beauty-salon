@@ -74,7 +74,7 @@ class _EditPasswordState extends State<EditPassword> {
                       }
                       _form.currentState.save();
                       if (editPass.password != editPass.passwordConfirmation){
-                        CustomAlert().toast(title: "كلمة المرور غير متشابهة");
+                        CustomAlert().toast(title: tr("Password does not match"));
                       }else {
                         editPass.changePassword();
                       }

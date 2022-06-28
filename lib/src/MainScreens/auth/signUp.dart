@@ -93,7 +93,7 @@ class _SignUpScreenState extends State<SignUpScreen>
                     ),
                     // SizedBox(height: isKeyboardShowing ? 140 : 10),
                     RegisterTextField(
-                        hint: "الاسم",
+                        hint: tr("name"),
                         onChange: (v) {login.name = v;},
                         textStyle: const TextStyle(
                           fontFamily: 'DINNextLTW232',
@@ -107,7 +107,7 @@ class _SignUpScreenState extends State<SignUpScreen>
                         type: TextInputType.text),
                     const  SizedBox(height: 20),
                     RegisterTextField(
-                        hint: "رقم الجوال",
+                        hint: tr("phone number"),
                         onChange: (v) {login.phone = v;},
                         fillColor: Colors.white,
                         textStyle: const TextStyle(
@@ -120,7 +120,7 @@ class _SignUpScreenState extends State<SignUpScreen>
                         type: TextInputType.phone),
                     const SizedBox(height: 20),
                     RegisterTextField(
-                        hint: "البريد الالكترونى",
+                        hint: tr("E-mail"),
                         onChange: (v) {login.email = v;},
                         fillColor: Colors.white,
                         textStyle: const TextStyle(
@@ -135,7 +135,7 @@ class _SignUpScreenState extends State<SignUpScreen>
                     const SizedBox(height: 20),
                     RegisterSecureTextField(
                       onChange: (v) {login.password = v;},
-                      label: "كلمة السر",
+                      label: tr("password"),
                       fillColor: Colors.white,
                       textStyle: const TextStyle(
                         fontFamily: 'DINNextLTW232',
@@ -148,7 +148,7 @@ class _SignUpScreenState extends State<SignUpScreen>
                     const SizedBox(height: 20),
                     RegisterSecureTextField(
                       onChange: (v) {login.passwordConfirmation = v;},
-                      label: "تأكيد كلمة السر",
+                      label: tr("password confirmation"),
                       fillColor: Colors.white,
                       textStyle: const TextStyle(
                         fontFamily: 'DINNextLTW232',
@@ -223,7 +223,7 @@ class _SignUpScreenState extends State<SignUpScreen>
                       // onTap: () => push(selectkuafirTypeScreen()),
                       onTap: () {
                         if (login.password != login.passwordConfirmation){
-                          CustomAlert().toast(title: "كلمة المرور غير متطابقة");
+                          CustomAlert().toast(title: tr("Password does not match"));
                           return;
                         }
                         setState(() => autoError = true);

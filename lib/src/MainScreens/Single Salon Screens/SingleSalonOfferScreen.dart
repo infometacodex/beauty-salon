@@ -1,3 +1,5 @@
+import 'dart:html';
+
 import 'package:beauty_salon/src/MainWidgets/networkImage.dart';
 import 'package:beauty_salon/src/MainWidgets/route.dart';
 import 'package:beauty_salon/src/Repository/networkUtlis.dart';
@@ -182,7 +184,7 @@ class _SingleSalonOfferScreenState extends State<SingleSalonOfferScreen> {
               ),
               Padding(
                 padding:const EdgeInsets.only(left: 30, right: 30, top: 20),
-                child: Text(tr("تفاصيل العرض"),
+                child: Text(tr("Offer details"),
                     style:const TextStyle(
                       fontFamily: 'DINNextLTW232',
                       color: Color(0xff202020),
@@ -195,7 +197,7 @@ class _SingleSalonOfferScreenState extends State<SingleSalonOfferScreen> {
               Padding(
                 padding:const EdgeInsets.only(left: 30, right: 30, top: 20),
                 child: Row(children: [
-                  Text("نسبة الخصم",
+                  Text(tr("discount percentage"),
                       style: TextStyle(
                         fontFamily: 'DINNextLTW232',
                         color: Color(0xff202020),
@@ -232,7 +234,7 @@ class _SingleSalonOfferScreenState extends State<SingleSalonOfferScreen> {
                         decoration: const BoxDecoration(shape: BoxShape.circle),
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(11.0),
-                          child: Text("مدة العرض",
+                          child: Text(tr("show offer"),
                               style: TextStyle(
                                 fontFamily: 'DINNextLTW23',
                                 color: Color(0xff3a3a3a),
@@ -251,7 +253,7 @@ class _SingleSalonOfferScreenState extends State<SingleSalonOfferScreen> {
                             const SizedBox(
                               width: 5,
                             ),
-                            Text("من",
+                            Text(tr("From"),
                                 style: TextStyle(
                                   fontFamily: 'DINNextLTW23',
                                   color: Color(0xff3a3a3a),
@@ -283,7 +285,7 @@ class _SingleSalonOfferScreenState extends State<SingleSalonOfferScreen> {
                         child: Row(
                           children: [
 
-                            Text("الي",
+                            Text(tr("To"),
                                 style: TextStyle(
                                   fontFamily: 'DINNextLTW23',
                                   color: Color(0xff3a3a3a),
@@ -314,7 +316,7 @@ class _SingleSalonOfferScreenState extends State<SingleSalonOfferScreen> {
               Padding(
                 padding:const EdgeInsets.only(left: 30, right: 30, bottom: 30),
                 child: Row(children: [
-                  Text("التفاصيل",
+                  Text(tr("details"),
                       style: TextStyle(
                         fontFamily: 'DINNextLTW232',
                         color: Color(0xff202020),
@@ -509,7 +511,7 @@ class _SingleSalonOfferScreenState extends State<SingleSalonOfferScreen> {
                                   )
                               ),
                               const SizedBox(height: 7,),
-                              const Text("‏15 ريال",
+                               Text(widget.offer.storesServices[i].servicePrice + " " + tr("SAR"),
                                   style: TextStyle(
                                     fontFamily: 'DINNextLTW23',
                                     color: Color(0xffd6246a),
