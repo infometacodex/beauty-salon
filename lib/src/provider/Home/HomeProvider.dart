@@ -17,7 +17,6 @@ class HomeProvider extends ChangeNotifier {
     Response res = await _util.get("Api/get_all_barbers");
     if (res.statusCode == 200) {
       print("allBarbersAPI success");
-      allOffersAPI();
        allBarbersModel = AllBarbersModel.fromJson(res.data);
       return  allBarbersModel;
     } else {

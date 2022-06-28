@@ -1,3 +1,4 @@
+
 import 'package:beauty_salon/src/MainScreens/home/widget/HomeOfferCard.dart';
 import 'package:beauty_salon/src/MainScreens/search%20screen/SearchScreen.dart';
 import 'package:beauty_salon/src/MainWidgets/customScaffold.dart';
@@ -18,7 +19,7 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
-    // Provider.of<HomeProvider>(context, listen: false).allOffersAPI();
+    Provider.of<HomeProvider>(context, listen: false).allOffersAPI();
     super.initState();
   }
   @override
@@ -224,3 +225,8 @@ class _HomeScreenState extends State<HomeScreen> {
       );
   }
 }
+
+
+
+
+

@@ -7,14 +7,14 @@
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:1074441332957:android:85fc95a3b17a1c03745334",
+        "mobilesdk_app_id": "1:1074441332957:android:6371c011df6f647b745334",
         "android_client_info": {
           "package_name": "com.elatheer.beauty_salon"
         }
       },
       "oauth_client": [
         {
-          "client_id": "1074441332957-50ru80bt073ra6vroe2a1kv4063mb74n.apps.googleusercontent.com",
+          "client_id": "1074441332957-lh2ll4h2p4ppdv7jq2u44u5fir17gavg.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
             "package_name": "com.elatheer.beauty_salon",

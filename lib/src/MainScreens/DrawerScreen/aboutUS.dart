@@ -13,14 +13,14 @@ class AboutUs extends StatefulWidget {
 }
 
 class _AboutUsState extends State<AboutUs> {
-  @override
-  void initState() {
-    Provider.of<AboutProvider>(context, listen: false).aboutApp();
-    super.initState();
-  }
+  // @override
+  // void initState() {
+  //   Provider.of<AboutProvider>(context, listen: false).aboutApp();
+  //   super.initState();
+  // }
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return CustomScaffold(
       appBar: PreferredSize(
           preferredSize:const Size.fromHeight(105.0),
           child: Stack(
@@ -71,7 +71,7 @@ class _AboutUsState extends State<AboutUs> {
                   )),
             ],
           )),
-      // service: Provider.of<AboutProvider>(context, listen: false).aboutApp(),
+      service: Provider.of<AboutProvider>(context, listen: false).aboutApp(),
       body: Consumer<AboutProvider>(builder: (context, about, child) {
         return SingleChildScrollView(
           child: Column(

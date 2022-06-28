@@ -134,7 +134,7 @@ class _EditProfileState extends State<EditProfile>
                                                     "https://eitrawmaterials.eu/wp-content/uploads/2016/09/person-icon.png")
                                             : CustomImageNetwork(
                                                 image:
-                                                    AppConfig.MAIN_Image_URL +
+                                                    AppConfig.MAIN_UserImage_URL +
                                                         NetworkUtil.userModel
                                                             .member.mImage),
                                       ),

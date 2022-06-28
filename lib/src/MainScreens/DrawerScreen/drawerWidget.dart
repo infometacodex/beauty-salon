@@ -62,7 +62,7 @@ class _DrawerScreenState extends State<DrawerScreen> {
                   const CustomImageNetwork(
                       image:
                       "https://upload.wikimedia.org/wikipedia/commons/a/a0/Andrzej_Person_Kancelaria_Senatu.jpg")
-                :  CustomImageNetwork(image: AppConfig.MAIN_Image_URL + NetworkUtil.userModel.member.mImage))),
+                :  CustomImageNetwork(image: AppConfig.MAIN_UserImage_URL + NetworkUtil.userModel.member.mImage))),
               SizedBox(height: 17),
               Text(
                 "${NetworkUtil.userModel.member.userName}",
@@ -109,19 +109,19 @@ class _DrawerScreenState extends State<DrawerScreen> {
                           tr("change the language"), Icons.language, () {
                             pop();
                         push(SplashPage());
-                        // if (appContext.locale.languageCode == "en"){
-                        //   supportedLocales[1].languageCode;
-                        //   context.locale = Locale("ar");
-                        //   saveSelectLangVaue("ar");
-                        //   // push(MainPage());
-                        //
-                        // }else{
-                        //   supportedLocales[0].languageCode;
-                        //   context.locale = Locale("en");
-                        //   saveSelectLangVaue("en");
-                        //   // push(MainPage());
-                        //
-                        // }
+                        if (appContext.locale.languageCode == "en"){
+                          supportedLocales[1].languageCode;
+                          context.locale = Locale("ar");
+                          saveSelectLangVaue("ar");
+                          // push(MainPage());
+
+                        }else{
+                          supportedLocales[0].languageCode;
+                          context.locale = Locale("en");
+                          saveSelectLangVaue("en");
+                          // push(MainPage());
+
+                        }
                       }),
                       drawerItem(tr("sign out"), FontAwesomeIcons.signInAlt,
                               () async {

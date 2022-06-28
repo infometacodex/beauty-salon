@@ -1,5 +1,6 @@
 import 'package:beauty_salon/src/Repository/firebaseNotifications.dart';
 import 'package:beauty_salon/src/Repository/networkUtlis.dart';
+import 'package:beauty_salon/src/provider/Home/HomeProvider.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
@@ -8,6 +9,7 @@ import 'package:beauty_salon/src/MainScreens/auth/widget/authBody.dart';
 import 'package:beauty_salon/src/MainWidgets/route.dart';
 import 'package:beauty_salon/src/MainWidgets/customMove.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:provider/provider.dart';
 
 import '../mainPage.dart';
 
@@ -21,6 +23,8 @@ class _selectkuafirTypeScreenState extends State<selectkuafirTypeScreen> {
   void initState() {
     // TODO: implement initState
     super.initState();
+
+      Provider.of<HomeProvider>(context, listen: false).allOffersAPI();
 
     LocalNotificationService.initialize(context);
 
