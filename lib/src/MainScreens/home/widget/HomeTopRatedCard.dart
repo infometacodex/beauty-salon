@@ -94,7 +94,7 @@ class HomeTopRatedCard extends StatelessWidget {
                             child:Image.asset("assets/images/rate.png",fit: BoxFit.fill,)
                          ),
                           const SizedBox(width: 5),
-                           Text(store.rating.toDouble().toString(),
+                           Text(store.rating.toDouble().toStringAsFixed(1),
                              style: TextStyle(
                                fontFamily: 'DINNextLTW232',
                                color: Color(0xffffad1e),
