@@ -1,4 +1,3 @@
-import 'dart:html';
 
 import 'package:beauty_salon/src/MainWidgets/networkImage.dart';
 import 'package:beauty_salon/src/MainWidgets/route.dart';
@@ -257,7 +256,7 @@ class _SingleSalonOfferScreenState extends State<SingleSalonOfferScreen> {
                                 style: TextStyle(
                                   fontFamily: 'DINNextLTW23',
                                   color: Color(0xff3a3a3a),
-                                  fontSize: 15,
+                                  fontSize: 13,
                                   fontWeight: FontWeight.w400,
                                   fontStyle: FontStyle.normal,
                                   letterSpacing: 0.36,
@@ -270,7 +269,7 @@ class _SingleSalonOfferScreenState extends State<SingleSalonOfferScreen> {
                                 style: TextStyle(
                                   fontFamily: 'DINNextLTW23',
                                   color: Color(0xff3a3a3a),
-                                  fontSize: 15,
+                                  fontSize: 13,
                                   fontWeight: FontWeight.w400,
                                   fontStyle: FontStyle.normal,
                                   letterSpacing: 0.36,
@@ -289,7 +288,7 @@ class _SingleSalonOfferScreenState extends State<SingleSalonOfferScreen> {
                                 style: TextStyle(
                                   fontFamily: 'DINNextLTW23',
                                   color: Color(0xff3a3a3a),
-                                  fontSize: 15,
+                                  fontSize: 13,
                                   fontWeight: FontWeight.w400,
                                   fontStyle: FontStyle.normal,
                                   letterSpacing: 0.36,
@@ -302,7 +301,7 @@ class _SingleSalonOfferScreenState extends State<SingleSalonOfferScreen> {
                                 style: TextStyle(
                                   fontFamily: 'DINNextLTW23',
                                   color: Color(0xff3a3a3a),
-                                  fontSize: 15,
+                                  fontSize: 13,
                                   fontWeight: FontWeight.w400,
                                   fontStyle: FontStyle.normal,
                                   letterSpacing: 0.36,
@@ -432,8 +431,8 @@ class _SingleSalonOfferScreenState extends State<SingleSalonOfferScreen> {
                          SizedBox(
                           width: 5,
                         ),
-                         Text(lang == "ar" ? widget.offer.storesDays[index].dayN + " - " + widget.offer.storesDays[index].fromT + tr("to") + widget.offer.storesDays[index].toT
-                             : widget.offer.storesDays[index].dayNEn + " - " + widget.offer.storesDays[index].fromT + tr("to") + widget.offer.storesDays[index].toT,
+                         Text(lang == "ar" ? widget.offer.storesDays[index].dayN.toString() + " - " + widget.offer.storesDays[index].fromT.toString() + tr("to") + widget.offer.storesDays[index].toT.toString()
+                             : widget.offer.storesDays[index].dayNEn.toString() + " - " + widget.offer.storesDays[index].fromT.toString() + tr("to") + widget.offer.storesDays[index].toT.toString(),
                              style: TextStyle(
                               fontFamily: 'DINNextLTW23',
                               color: Color(0xff3a3a3a),

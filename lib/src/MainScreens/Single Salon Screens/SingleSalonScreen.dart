@@ -261,8 +261,8 @@ class _SingleSalonScreenState extends State<SingleSalonScreen> {
                          SizedBox(
                           width: 5,
                         ),
-                         Text(lang == "ar" ? widget.store.storesDays[index].dayN + " - " + widget.store.storesDays[index].fromT + tr("to") + widget.store.storesDays[index].toT
-                             : widget.store.storesDays[index].dayNEn + " - " + widget.store.storesDays[index].fromT + tr("to") + widget.store.storesDays[index].toT,
+                         Text(lang == "ar" ? widget.store.storesDays[index].dayN.toString() + " - " + widget.store.storesDays[index].fromT.toString() + tr("to") + widget.store.storesDays[index].toT.toString()
+                             : widget.store.storesDays[index].dayNEn.toString() + " - " + widget.store.storesDays[index].fromT.toString() + tr("to") + widget.store.storesDays[index].toT.toString(),
                              style: TextStyle(
                               fontFamily: 'DINNextLTW23',
                               color: Color(0xff3a3a3a),

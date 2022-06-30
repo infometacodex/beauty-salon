@@ -474,19 +474,19 @@ class _CreateNewOrderScreenState extends State<CreateNewOrderScreen> {
                         }
                         _form.currentState.save();
                         if(!_accept){
-                          CustomAlert().toast(title:tr("يجب الموافقة علي الشروط والاحكام"));
+                          CustomAlert().toast(title:tr("You must agree to the terms and conditions"));
                           return;
                         }
                         if(snapshot.selectedTimeVall== null){
-                          CustomAlert().toast(title:tr("يجب تحديد وقت الزيارة"));
+                          CustomAlert().toast(title:tr("The time of the visit must be determined"));
                           return;
                         }
                         if(snapshot.selectedDateVall== null){
-                          CustomAlert().toast(title:tr("يجب تحديد تاريخ الزيارة"));
+                          CustomAlert().toast(title:tr("The date of the visit must be specified"));
                           return;
                         }
                         if(snapshot.serviceSelected.length == 0){
-                          CustomAlert().toast(title:tr("يجب اختيار الخدمة"));
+                          CustomAlert().toast(title:tr("Service must be selected"));
                           return;
                         }
                         snapshot.addOrderToHomeApi(widget.storeId);

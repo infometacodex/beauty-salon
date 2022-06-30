@@ -286,15 +286,15 @@ class _AppointmentBookingScreenState extends State<AppointmentBookingScreen> {
                       }
                       _form.currentState.save();
                       if(snapshot.selectedTimeVall== null){
-                        CustomAlert().toast(title:tr("يجب تحديد وقت الزيارة"));
+                        CustomAlert().toast(title:tr("The time of the visit must be determined"));
                         return;
                       }
                       if(snapshot.selectedDateVall== null){
-                        CustomAlert().toast(title:tr("يجب تحديد تاريخ الزيارة"));
+                        CustomAlert().toast(title:tr("The date of the visit must be specified"));
                         return;
                       }
                       if(snapshot.serviceSelected.length == 0){
-                        CustomAlert().toast(title:tr("يجب اختيار الخدمة"));
+                        CustomAlert().toast(title:tr("Service must be selected"));
                         return;
                       }
                       snapshot.storeOrderApi2(widget.storeId);

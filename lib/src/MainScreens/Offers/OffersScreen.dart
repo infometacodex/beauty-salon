@@ -146,11 +146,11 @@ class _OffersScreenState extends State<OffersScreen> {
                                               child: Row(
                                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                                 children: [
-                                                  Text("نهاية العرض : " + snapshot.allOffersModel.offers[index].toDate,
+                                                  Text(tr("the end of the show") + snapshot.allOffersModel.offers[index].toDate,
                                                       style: TextStyle(
                                                         fontFamily: 'DINNextLTW232',
                                                         color: Color(0xff8a8a8a),
-                                                        fontSize: 13,
+                                                        fontSize: 11,
                                                         fontWeight: FontWeight.w400,
                                                         fontStyle: FontStyle.normal,
                                                         letterSpacing: 0.36,

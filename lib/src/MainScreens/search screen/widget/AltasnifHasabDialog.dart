@@ -68,7 +68,7 @@ class _AltasnifHasabDialogState extends State<AltasnifHasabDialog> {
             Container(
               height: 300,
               child: Provider.of<HomeProvider>(context, listen: false).ServiceList.length < 0 ? Center(child:
-              Text(tr("لا يوجد بيانات لعرضها"),
+              Text(tr("No data to display"),
                   style:const TextStyle(
                     fontFamily: 'DINNextLTW232',
                     color: Color(0xff46095c),
