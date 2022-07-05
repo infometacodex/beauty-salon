@@ -141,33 +141,33 @@ class _SingleSalonScreenState extends State<SingleSalonScreen> {
                                   },
                                 ),
                               )),
-                          Container(
-                            width: 180,
-                            height: 35,
-                            decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(10),
-                                gradient: const LinearGradient(
-                                  colors: [
-                                    Color(0xffd6246a),
-                                    Color(0xff46095c)
-                                  ],
-                                  stops: [0, 1],
-                                  begin: Alignment(-0.99, -0.10),
-                                  end: Alignment(0.99, 0.10),
-                                  // angle: 96,
-                                  // scale: undefined,
-                                )),
-                            child:  Center(
-                              child: Text(tr("Messaging"),
-                                  style:const TextStyle(
-                                    fontFamily: 'DINNextLTW232',
-                                    color: Color(0xffffffff),
-                                    fontSize: 13,
-                                    fontWeight: FontWeight.w500,
-                                    fontStyle: FontStyle.normal,
-                                  )),
-                            ),
-                          )
+                          // Container(
+                          //   width: 180,
+                          //   height: 35,
+                          //   decoration: BoxDecoration(
+                          //       borderRadius: BorderRadius.circular(10),
+                          //       gradient: const LinearGradient(
+                          //         colors: [
+                          //           Color(0xffd6246a),
+                          //           Color(0xff46095c)
+                          //         ],
+                          //         stops: [0, 1],
+                          //         begin: Alignment(-0.99, -0.10),
+                          //         end: Alignment(0.99, 0.10),
+                          //         // angle: 96,
+                          //         // scale: undefined,
+                          //       )),
+                          //   child:  Center(
+                          //     child: Text(tr("Messaging"),
+                          //         style:const TextStyle(
+                          //           fontFamily: 'DINNextLTW232',
+                          //           color: Color(0xffffffff),
+                          //           fontSize: 13,
+                          //           fontWeight: FontWeight.w500,
+                          //           fontStyle: FontStyle.normal,
+                          //         )),
+                          //   ),
+                          // )
                         ],
                       ),
                     )

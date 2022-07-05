@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:beauty_salon/src/Repository/firebaseNotifications.dart';
 import 'package:beauty_salon/src/Repository/lang/language_screen.dart';
@@ -18,6 +19,13 @@ Future<void> main() async {
 
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp();
+  // if (Platform.isIOS) {
+  //   await Firebase.initializeApp(
+  //     options: DefaultFirebaseOptions.currentPlatform,
+  //   );
+  // } else {
+  //   await Firebase.initializeApp();
+  // }
   await EasyLocalization.ensureInitialized();
   SharedPreferences _prefs = await SharedPreferences.getInstance();
   String data = _prefs.getString("userData");

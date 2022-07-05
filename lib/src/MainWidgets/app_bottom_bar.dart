@@ -88,17 +88,18 @@ class _AppBottomBarState extends State<AppBottomBar> {
               ),
             ),
             BottomNavigationBarItem(
-              label: tr("Messeges"),
+              // label: tr("Messeges"),
+              label: tr("Orders"),
               icon: Padding(
                 padding: const EdgeInsets.all(8.0),
-                child: SvgPicture.asset("assets/icon/Messeges.svg", color: disActiveColor),
+                // child: SvgPicture.asset("assets/icon/Messeges.svg", color: disActiveColor),
+                child: Icon(Icons.article_outlined,color: disActiveColor,)
               ),
               activeIcon: Padding(
                 padding: const EdgeInsets.all(8.0),
-                child: SvgPicture.asset(
-                  "assets/icon/Messeges.svg",
-                  color: activeColor,
-                ),
+                // child: SvgPicture.asset("assets/icon/Messeges.svg", color: activeColor,),
+                  child: Icon(Icons.article_outlined,color: activeColor,)
+
               ),
             ),
             BottomNavigationBarItem(
