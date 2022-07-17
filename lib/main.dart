@@ -18,7 +18,8 @@ final GlobalKey<NavigatorState> navigator = GlobalKey<NavigatorState>();
 Future<void> main() async {
 
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp();
+  // await Firebase.initializeApp();
+  await init();
   // if (Platform.isIOS) {
   //   await Firebase.initializeApp(
   //     options: DefaultFirebaseOptions.currentPlatform,
@@ -59,7 +60,7 @@ Future<void> main() async {
         child: MyApp()),
   );
 }
-// Future init() async {
-//   WidgetsFlutterBinding.ensureInitialized();
-//   await Firebase.initializeApp();
-// }
+Future init() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp();
+}
