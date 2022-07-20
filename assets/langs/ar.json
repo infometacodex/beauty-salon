@@ -210,8 +210,13 @@
   "The date of the visit must be specified": "يجب تحديد تاريخ الزيارة",
   "Service must be selected": "يجب اختيار الخدمة",
   "details": "التفاصيل",
+  "rate": "تقيم",
+  "rate2": "التقيم",
+  "view ratings": "عرض التقيمات",
+  "You must evaluate first": "يجب التقيم اولا",
   "show offer": "مدة العرض",
   "discount percentage": "نسبة الخصم",
   "Offer details": "تفاصيل العرض",
+  "Show location on the map": "عرض الموقع علي الخريطة",
   "the end of the show": "نهاية العرض : "
 }

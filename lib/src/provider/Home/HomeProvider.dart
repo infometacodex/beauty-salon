@@ -3,6 +3,7 @@ import 'package:beauty_salon/src/MainWidgets/custom_alert.dart';
 import 'package:beauty_salon/src/MainWidgets/custom_progress_dialog.dart';
 import 'package:beauty_salon/src/Repository/networkUtlis.dart';
 import 'package:beauty_salon/src/modle/Home/AllBarbersModel.dart';
+import 'package:beauty_salon/src/modle/Home/AllCommentsRatesModel.dart';
 import 'package:beauty_salon/src/modle/Home/AllOffersModel.dart';
 import 'package:beauty_salon/src/modle/auth/userModle.dart';
 import 'package:beauty_salon/src/provider/GetServicesModel.dart';
@@ -39,11 +40,11 @@ class HomeProvider extends ChangeNotifier {
     }
   }
   ContactUsModel contactUsModel;
-  addRateApi(String storeId,String userId,String rate) async {
+  addRateApi(String storeId,String userId,String rate,String comment) async {
     CustomProgressDialog().showProgressDialog();
     Response res = await _util.post("Api/add_rate",
         body: FormData.fromMap(
-            {"user_id_fk": storeId,"store_id_fk": userId, "rate": rate,}));
+            {"user_id_fk": storeId,"store_id_fk": userId, "rate": rate,"comment": comment}));
     if (res.statusCode == 200) {
       CustomProgressDialog().hidePr();
       print("add_rate success");
@@ -57,7 +58,21 @@ class HomeProvider extends ChangeNotifier {
       return ContactUsModel.fromJson(res.data);
     }
   }
-
+  AllCommentsRatesModel allCommentsRatesModel;
+  AllCommentsRatesAPI(String store_id_fk) async {
+    Response res = await _util.post("Api/store_comments_rate",
+        body: FormData.fromMap(
+            {"store_id_fk": store_id_fk}));
+    if (res.statusCode == 200) {
+      print("All Comments Rates success");
+      allCommentsRatesModel = AllCommentsRatesModel.fromJson(res.data);
+      return  allOffersModel;
+    } else {
+      print("All Comments Rates error");
+      allCommentsRatesModel = AllCommentsRatesModel.fromJson(res.data);
+      return allOffersModel;
+    }
+  }
 
   List<Store> searchBarberList = [];
   String searchWord;

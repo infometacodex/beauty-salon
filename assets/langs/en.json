@@ -209,9 +209,14 @@
   "The date of the visit must be specified": "The date of the visit must be specified",
   "Service must be selected": "Service must be selected",
   "details": "Details",
+  "rate": "Rate",
+  "rate2": "The Rate",
+  "You must evaluate first": "You must evaluate first",
+  "view ratings": "View Ratings",
   "show offer": "show offer",
   "discount percentage": "discount percentage",
   "Offer details": "Offer details",
+  "Show location on the map": "Show location on the map",
   "the end of the show": "End of show :"
 
 }

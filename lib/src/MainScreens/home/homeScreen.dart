@@ -137,28 +137,43 @@ class _HomeScreenState extends State<HomeScreen> {
 
                        )
                    ),
-                   InkWell(
-                       onTap: (){
-
-                       },
-                       child: Text(tr("view all"),
-                           style:const TextStyle(
-                             fontFamily: 'DINNextLTW232',
-                             color: Color(0xff46095c),
-                             fontSize: 15,
-                             fontWeight: FontWeight.w500,
-                             fontStyle: FontStyle.normal,
-                             letterSpacing: 0.36,
-
-                           )
-                       )
-                   ),
+                   // InkWell(
+                   //     onTap: (){
+                   //
+                   //     },
+                   //     child: Text(tr("view all"),
+                   //         style:const TextStyle(
+                   //           fontFamily: 'DINNextLTW232',
+                   //           color: Color(0xff46095c),
+                   //           fontSize: 15,
+                   //           fontWeight: FontWeight.w500,
+                   //           fontStyle: FontStyle.normal,
+                   //           letterSpacing: 0.36,
+                   //
+                   //         )
+                   //     )
+                   // ),
                  ],),
              ),
              const SizedBox(height: 10),
              Padding(
                padding: const EdgeInsets.only(left: 15,right: 15),
-               child: Container(
+               child: snapshot.allBarbersModel.stores.isEmpty ?
+               Container(
+                 child: Center(
+                 child: Text(tr("No data to display"),
+                     style:const TextStyle(
+                       fontFamily: 'DINNextLTW232',
+                       color: Color(0xff202020),
+                       fontSize: 18,
+                       fontWeight: FontWeight.w700,
+                       fontStyle: FontStyle.normal,
+                       letterSpacing: 0.528,
+
+                     )
+                 ),
+               ),):
+               Container(
                  height: 250,
                  child: ListView.builder(
                      reverse: true,
@@ -205,7 +220,7 @@ class _HomeScreenState extends State<HomeScreen> {
              ),
              Padding(
                padding: const EdgeInsets.only(left: 15,right: 15),
-               child: snapshot.allOffersModel.offers.length == 0 ? Container() :
+               child: snapshot.allOffersModel.offers.isEmpty ? Container() :
                Container(
                  height: 150,
                  child: ListView.builder(

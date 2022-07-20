@@ -1,4 +1,5 @@
 
+import 'package:beauty_salon/src/MainWidgets/custom_alert.dart';
 import 'package:beauty_salon/src/MainWidgets/networkImage.dart';
 import 'package:beauty_salon/src/MainWidgets/route.dart';
 import 'package:beauty_salon/src/Repository/networkUtlis.dart';
@@ -10,11 +11,13 @@ import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:provider/provider.dart';
 import 'package:smooth_star_rating/smooth_star_rating.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../common.dart';
 import '../../app.dart';
 import 'Create  new order Screen/CreateNewOrderScreen.dart';
 import 'appointment Booking screen/AppointmentBookingScreen.dart';
+import 'comments Screen/commentsScreen.dart';
 
 class SingleSalonOfferScreen extends StatefulWidget {
   final Offer offer;
@@ -26,8 +29,17 @@ class SingleSalonOfferScreen extends StatefulWidget {
 
 class _SingleSalonOfferScreenState extends State<SingleSalonOfferScreen> {
   var rating = 0.0;
+  double ratingValue;
+  final rateComment = TextEditingController();
   var lang = appContext.locale.languageCode;
-
+  static void openMap(double latitude,double longitude) async{
+    String googleUrl = 'https://www.google.com/maps/search/?api=1&query=$latitude,$longitude';
+    if(await  (googleUrl) != null) {
+      await launch(googleUrl);
+    } else {
+      throw 'Could not open the map.';
+    }
+  }
   @override
   Widget build(BuildContext context) {
     rating = widget.offer.rating.toDouble();
@@ -89,28 +101,28 @@ class _SingleSalonOfferScreenState extends State<SingleSalonOfferScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               SizedBox(
-                height: 200,
+                height: 250,
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: [
                     ClipRRect(
                       borderRadius: BorderRadius.circular(10),
                       child: Padding(
-                        padding: const EdgeInsets.all(8.0),
-                        child:
-                        ClipRRect(
-                          borderRadius: BorderRadius.circular(8.0),
-                          child: Image.network(AppConfig.MAIN_Image_URL+widget.offer.mainImage, width: 110,height: 160,fit: BoxFit.fill,),
+                          padding: const EdgeInsets.all(8.0),
+                          child:
+                          ClipRRect(
+                            borderRadius: BorderRadius.circular(8.0),
+                            child: Image.network(AppConfig.MAIN_Image_URL+widget.offer.mainImage, width: 110,height: 160,fit: BoxFit.fill,),
 
-                        )
+                          )
                       ),
                     ),
                     SizedBox(
-                      height: 160,
+                      height: 240,
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.spaceAround,
                         children: [
-                           Text(tr("You can rate the barber"),
+                          Text(tr("You can rate the barber"),
                               style:const TextStyle(
                                 fontFamily: 'DINNextLTW232',
                                 color: Color(0xff3a3a3a),
@@ -137,13 +149,128 @@ class _SingleSalonOfferScreenState extends State<SingleSalonOfferScreen> {
                                   spacing: 2.0,
                                   onRated: (value) {
                                     print("rating value -> $value");
-                                   if(NetworkUtil.userModel.member.userId != null ){
-                                     Provider.of<HomeProvider>(context, listen: false).addRateApi(widget.offer.storeId, NetworkUtil.userModel.member.userId, value.toString());
-                                   }
-
+                                    ratingValue = value;
                                   },
                                 ),
                               )),
+                          Container(
+                            height: 50,
+                            width: 180,
+                            decoration:  BoxDecoration(
+                                border: Border.all(width: 1,color: Color(0xff707070)),
+                                color: Color(0xffffffff),
+                                borderRadius: BorderRadius.circular(10)
+                            ),
+                            child: TextFormField(
+                              minLines: null,
+                              // maxLines: 7,
+                              style:const  TextStyle(
+                                fontFamily: 'DINNextLTW232',
+                                color: Color(0xff8a8a8a),
+                                fontSize: 15,
+                                fontWeight: FontWeight.w400,
+                                fontStyle: FontStyle.normal,
+                              ),
+                              decoration: InputDecoration(
+                                disabledBorder: UnderlineInputBorder(
+                                  borderSide: BorderSide(color: Colors.transparent),
+                                  borderRadius: BorderRadius.circular(10.0),
+                                ),
+                                enabledBorder: OutlineInputBorder(
+                                  borderSide: BorderSide(color: Colors.transparent),
+                                  borderRadius: BorderRadius.circular(10.0),
+                                ),
+                                focusedErrorBorder: UnderlineInputBorder(
+                                  borderSide: BorderSide(color: Colors.transparent),
+                                  borderRadius: BorderRadius.circular(10.0),
+                                ),
+                                focusedBorder: OutlineInputBorder(
+                                  borderSide: BorderSide( color: Colors.transparent),
+                                  borderRadius: BorderRadius.circular(10.0),
+                                ),
+                                hintText: tr("rate2"),
+                                border: OutlineInputBorder(
+                                  borderRadius: BorderRadius.all(Radius.circular(10.0)),
+                                ),
+                              ),
+                              controller: rateComment,
+                            ),
+                          ),
+                          Row(
+                            children: [
+                              InkWell(
+                                onTap: (){
+                                  // rate
+                                  if (ratingValue != null) {
+                                    if(NetworkUtil.userModel.member.userId != null ){
+                                      Provider.of<HomeProvider>(context, listen: false).addRateApi(widget.offer.storeId, NetworkUtil.userModel.member.userId, ratingValue.toString(),rateComment.text ?? "");
+                                    }
+                                  }else{
+                                    CustomAlert().toast(title: "You must evaluate first");
+                                  }
+
+                                },
+                                child: Container(
+                                  width: 90,
+                                  height: 35,
+                                  decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(10),
+                                      gradient: const LinearGradient(
+                                        colors: [
+                                          Color(0xffd6246a),
+                                          Color(0xff46095c)
+                                        ],
+                                        stops: [0, 1],
+                                        begin: Alignment(-0.99, -0.10),
+                                        end: Alignment(0.99, 0.10),
+                                      )),
+                                  child:  Center(
+                                    child: Text(tr("rate"),
+                                        style:const TextStyle(
+                                          fontFamily: 'DINNextLTW232',
+                                          color: Color(0xffffffff),
+                                          fontSize: 13,
+                                          fontWeight: FontWeight.w500,
+                                          fontStyle: FontStyle.normal,
+                                        )),
+                                  ),
+                                ),
+                              ),
+                              SizedBox(width: 10,),
+                              InkWell(
+                                onTap: (){
+                                  push(CommentsScreen(storeIdFk: widget.offer.storeIdFk,));
+                                },
+                                child: Container(
+                                  width: 90,
+                                  height: 35,
+                                  decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(10),
+                                      gradient: const LinearGradient(
+                                        colors: [
+                                          Color(0xffd6246a),
+                                          Color(0xff46095c)
+                                        ],
+                                        stops: [0, 1],
+                                        begin: Alignment(-0.99, -0.10),
+                                        end: Alignment(0.99, 0.10),
+                                        // angle: 96,
+                                        // scale: undefined,
+                                      )),
+                                  child:  Center(
+                                    child: Text(tr("view ratings"),
+                                        style:const TextStyle(
+                                          fontFamily: 'DINNextLTW232',
+                                          color: Color(0xffffffff),
+                                          fontSize: 13,
+                                          fontWeight: FontWeight.w500,
+                                          fontStyle: FontStyle.normal,
+                                        )),
+                                  ),
+                                ),
+                              )
+                            ],
+                          ),
                           // Container(
                           //   width: 180,
                           //   height: 35,
@@ -389,7 +516,40 @@ class _SingleSalonOfferScreenState extends State<SingleSalonOfferScreen> {
                               fontWeight: FontWeight.w400,
                               fontStyle: FontStyle.normal,
                               letterSpacing: 0.36,
-                            )))
+                            ))),
+                    const SizedBox(width: 5,),
+                    InkWell(
+                      onTap: (){
+                        openMap(double.parse(widget.offer.latitude),double.parse(widget.offer.longtitude));
+                      },
+                      child: Container(
+                        width: 170,
+                        height: 38,
+                        decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(10),
+                            gradient: const LinearGradient(
+                              colors: [
+                                Color(0xffd6246a),
+                                Color(0xff46095c)
+                              ],
+                              stops: [0, 1],
+                              begin: Alignment(-0.99, -0.10),
+                              end: Alignment(0.99, 0.10),
+                              // angle: 96,
+                              // scale: undefined,
+                            )),
+                        child:  Center(
+                          child: Text(tr("Show location on the map"),
+                              style:const TextStyle(
+                                fontFamily: 'DINNextLTW232',
+                                color: Color(0xffffffff),
+                                fontSize: 13,
+                                fontWeight: FontWeight.w500,
+                                fontStyle: FontStyle.normal,
+                              )),
+                        ),
+                      ),
+                    )
                   ],
                 ),
               ),

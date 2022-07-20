@@ -46,6 +46,8 @@ class Offer {
     this.mainImage,
     this.address,
     this.addressEn,
+    this.latitude,
+    this.longtitude,
     this.phone,
     this.status,
     this.storesDays,
@@ -72,6 +74,8 @@ class Offer {
   String mainImage;
   String address;
   String addressEn;
+  String latitude;
+  String longtitude;
   String phone;
   String status;
   List<StoresDay> storesDays;
@@ -98,6 +102,8 @@ class Offer {
     mainImage: json["main_image"] == null ? null : json["main_image"],
     address: json["address"] == null ? null : json["address"],
     addressEn: json["address_en"] == null ? null : json["address_en"],
+    latitude: json["latitude"] == null ? null : json["latitude"],
+    longtitude: json["longtitude"] == null ? null : json["longtitude"],
     phone: json["phone"] == null ? null : json["phone"],
     status: json["status"] == null ? null : json["status"],
     storesDays: json["stores_days"] == null ? null : List<StoresDay>.from(json["stores_days"].map((x) => StoresDay.fromJson(x))),
@@ -125,6 +131,8 @@ class Offer {
     "main_image": mainImage == null ? null : mainImage,
     "address": address == null ? null : address,
     "address_en": addressEn == null ? null : addressEn,
+    "latitude": latitude == null ? null : latitude,
+    "longtitude": longtitude == null ? null : longtitude,
     "phone": phone == null ? null : phone,
     "status": status == null ? null : status,
     "stores_days": storesDays == null ? null : List<dynamic>.from(storesDays.map((x) => x.toJson())),
