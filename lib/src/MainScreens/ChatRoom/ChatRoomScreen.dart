@@ -97,7 +97,7 @@ class _ChatRoomScreenState extends State<ChatRoomScreen> {
                     left: 8, right: 8, top: 8, bottom: 30),
                 child: ListView.builder(
                     addAutomaticKeepAlives: true,
-                    itemCount: 10,
+                    itemCount: 1,
                     itemBuilder: (c, index) =>
                         Padding(
                             padding: const EdgeInsets.only(
@@ -143,18 +143,18 @@ class _ChatRoomScreenState extends State<ChatRoomScreen> {
 
                                               ),
                                           ),
-                                           SizedBox(height: 7,),
-                                           Text("هذا النص هو مثال على ....",
-                                              style: TextStyle(
-                                                fontFamily: 'DINNextLTW232',
-                                                color: Color(0xff3a3a3a),
-                                                fontSize: 15,
-                                                fontWeight: FontWeight.w400,
-                                                fontStyle: FontStyle.normal,
-                                                letterSpacing: 0.36,
-
-                                              )
-                                          ),
+                                          //  SizedBox(height: 7,),
+                                          //  Text("هذا النص هو مثال على ....",
+                                          //     style: TextStyle(
+                                          //       fontFamily: 'DINNextLTW232',
+                                          //       color: Color(0xff3a3a3a),
+                                          //       fontSize: 15,
+                                          //       fontWeight: FontWeight.w400,
+                                          //       fontStyle: FontStyle.normal,
+                                          //       letterSpacing: 0.36,
+                                          //
+                                          //     )
+                                          // ),
                                           SizedBox(height: 7,),
                                           Text("11:14 AM",
                                               style: TextStyle(
