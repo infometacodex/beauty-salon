@@ -1,14 +1,17 @@
-
-import 'package:beauty_salon/src/MainScreens/ChatRoom/chat/models/chat_model.dart';
 import 'package:beauty_salon/src/Repository/networkUtlis.dart';
+import 'package:beauty_salon/src/provider/chat/chateProvider.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:socket_io_client/socket_io_client.dart';
 
+import 'models/chat_model.dart';
+
 class ChatScreen extends StatefulWidget {
-  final String username;
+  final String StoreName;
+  final String StoreId;
   const ChatScreen({
     Key key,
-    @required this.username,
+    @required this.StoreName,this.StoreId
   }) : super(key: key);
 
   @override
@@ -34,28 +37,24 @@ class _ChatScreenState extends State<ChatScreen> {
   void initState() {
     try {
       socket =
-          io("https://blooming-coast-89347.herokuapp.com/", <String, dynamic>{
-        "transports": ["websocket"],
-        "autoConnect": false,
-      });
+          io("http://nossl.alatheer.site:3000?user_id=7&username=r", <String, dynamic>{
+            "transports": ["websocket"],
+            "autoConnect": false,
+          });
 
       socket.connect();
 
-      socket.on('connect', (data) {
+      socket.on('send_private_msg', (data) {
         debugPrint('connected');
         print(socket.connected);
-        print("socket.connected");
+        print(socket.id);
       });
 
-      socket.on('message', (data) {
+      socket.on('send_private_msg', (data) {
         var message = ChatModel.fromJson(data);
-        if (message.to ==  NetworkUtil.userModel.member.userId || message.from == NetworkUtil.userModel.member.userId){
-          setStateIfMounted(() {
-            _messages.add(message);
-          });
-        }
-
-        print(",kjhgfdxzxcfghj" + message.to.toString());
+        setStateIfMounted(() {
+          _messages.add(message);
+        });
       });
 
       socket.onDisconnect((_) => debugPrint('disconnect'));
@@ -104,9 +103,8 @@ class _ChatScreenState extends State<ChatScreen> {
                                 children: _messages.map((message) {
                                   print(message);
                                   return ChatBubble(
-                                    date: message.sentAt,
+                                    // date: message.sentAt,
                                     message: message.message,
-                                    // isMe: message.id == socket.id,
                                     isMe: message.id == socket.id,
                                   );
                                 }).toList()),
@@ -149,19 +147,22 @@ class _ChatScreenState extends State<ChatScreen> {
                             String message = _messageController.text.trim();
 
                             socket.emit(
-                                "message",
+                                "send_private_msg",
                                 ChatModel(
-                                        id: socket.id,
-                                        from: NetworkUtil.userModel.member.userId,
-                                        to: "4",
-                                        message: message,
-                                        username: widget.username,
-                                        sentAt: DateTime.now()
-                                            .toLocal()
-                                            .toString()
-                                            .substring(0, 16))
+                                  to: "3",
+                                  id: socket.id,
+                                  message: message,
+                                  // username: widget.username,
+                                  // sentAt: DateTime.now()
+                                  //     .toLocal()
+                                  //     .toString()
+                                  //     .substring(0, 16)
+                                )
                                     .toJson());
-                            print("ggggggggg" + socket.id.toString());
+                            Provider.of<ChateProvider>(context, listen: false).sendMessage( NetworkUtil.userModel.member.userId,  widget.StoreId, message);
+                            setState(() {
+                              _messages.add(ChatModel(id: socket.id ,to:"3" ,message: message));
+                            });
                             _messageController.clear();
                           }
                         },
@@ -200,9 +201,9 @@ class ChatBubble extends StatelessWidget {
       margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       child: Column(
         mainAxisAlignment:
-            isMe ? MainAxisAlignment.end : MainAxisAlignment.start,
+        isMe ? MainAxisAlignment.end : MainAxisAlignment.start,
         crossAxisAlignment:
-            isMe ? CrossAxisAlignment.end : CrossAxisAlignment.start,
+        isMe ? CrossAxisAlignment.end : CrossAxisAlignment.start,
         children: <Widget>[
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
@@ -212,17 +213,17 @@ class ChatBubble extends StatelessWidget {
               color: isMe ? const Color(0xFFE3D8FF) : const Color(0xFFFFFFFF),
               borderRadius: isMe
                   ? const BorderRadius.only(
-                      topRight: Radius.circular(11),
-                      topLeft: Radius.circular(11),
-                      bottomRight: Radius.circular(0),
-                      bottomLeft: Radius.circular(11),
-                    )
+                topRight: Radius.circular(11),
+                topLeft: Radius.circular(11),
+                bottomRight: Radius.circular(0),
+                bottomLeft: Radius.circular(11),
+              )
                   : const BorderRadius.only(
-                      topRight: Radius.circular(11),
-                      topLeft: Radius.circular(11),
-                      bottomRight: Radius.circular(11),
-                      bottomLeft: Radius.circular(0),
-                    ),
+                topRight: Radius.circular(11),
+                topLeft: Radius.circular(11),
+                bottomRight: Radius.circular(11),
+                bottomLeft: Radius.circular(0),
+              ),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -233,7 +234,7 @@ class ChatBubble extends StatelessWidget {
                   textAlign: TextAlign.start,
                   softWrap: true,
                   style:
-                      const TextStyle(color: Color(0xFF2E1963), fontSize: 14),
+                  const TextStyle(color: Color(0xFF2E1963), fontSize: 14),
                 ),
                 Align(
                   alignment: Alignment.centerRight,

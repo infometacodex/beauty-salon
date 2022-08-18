@@ -2,6 +2,7 @@ import 'package:beauty_salon/src/provider/Booking/BookingProvider.dart';
 import 'package:beauty_salon/src/provider/Home/HomeProvider.dart';
 import 'package:beauty_salon/src/provider/Notifactions/NotifactionsProvider.dart';
 import 'package:beauty_salon/src/provider/Reservations/ReservationsProvider.dart';
+import 'package:beauty_salon/src/provider/chat/chateProvider.dart';
 import 'package:beauty_salon/src/provider/genral/aboutProvider.dart';
 import 'package:beauty_salon/src/splach_page.dart';
 import 'package:country_code_picker/country_localizations.dart';
@@ -28,6 +29,7 @@ class MyApp extends StatelessWidget {
           ChangeNotifierProvider(create: (_) => BookingProvider()),
           ChangeNotifierProvider(create: (_) => NotifactionsProvider()),
           ChangeNotifierProvider(create: (_) => ReservationsProvider()),
+          ChangeNotifierProvider(create: (_) => ChateProvider()),
           StreamProvider<ConnectivityStatus>(
               create: (_) =>
               ConnectivityService().connectionStatusController.stream,

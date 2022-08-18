@@ -3,12 +3,14 @@ import 'package:beauty_salon/src/MainWidgets/app_empty.dart';
 import 'package:beauty_salon/src/MainWidgets/customScaffold.dart';
 import 'package:beauty_salon/src/MainWidgets/networkImage.dart';
 import 'package:beauty_salon/src/MainWidgets/route.dart';
+import 'package:beauty_salon/src/provider/Home/HomeProvider.dart';
 import 'package:beauty_salon/src/provider/Reservations/ReservationsProvider.dart';
 import 'package:dropdown_button2/custom_dropdown_button2.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../common.dart';
 import '../../app.dart';
 import 'chat/chat_screen.dart';
 
@@ -18,27 +20,27 @@ class ChatRoomScreen extends StatefulWidget {
 }
 
 class _ChatRoomScreenState extends State<ChatRoomScreen> {
-  void initState() {
-    Provider.of<ReservationsProvider>(context, listen: false).orderType =
-        "home";
-    Provider.of<ReservationsProvider>(context, listen: false).orderStatus = "";
-    Provider.of<ReservationsProvider>(context, listen: false)
-        .getOrderStatusAPI();
-    super.initState();
-  }
+  // void initState() {
+  //   Provider.of<ReservationsProvider>(context, listen: false).orderType =
+  //       "home";
+  //   Provider.of<ReservationsProvider>(context, listen: false).orderStatus = "";
+  //   Provider.of<ReservationsProvider>(context, listen: false)
+  //       .getOrderStatusAPI();
+  //   super.initState();
+  // }
 
-  final List<String> items = [
-    tr('neworder'),
-    tr('inprogress'),
-    tr('cancelled'),
-    tr('completed')
-  ];
+  // final List<String> items = [
+  //   tr('neworder'),
+  //   tr('inprogress'),
+  //   tr('cancelled'),
+  //   tr('completed')
+  // ];
   var lang = appContext.locale.languageCode;
   String selectedValue;
   @override
 
   Widget build(BuildContext context) {
-    return Scaffold(
+    return CustomScaffold(
         appBar: PreferredSize(
             preferredSize: Size.fromHeight(105.0),
             child: Stack(
@@ -91,27 +93,30 @@ class _ChatRoomScreenState extends State<ChatRoomScreen> {
               ],
             )
         ),
-        body: SafeArea(
-            child: Padding(
-                padding: const EdgeInsets.only(
-                    left: 8, right: 8, top: 8, bottom: 30),
-                child: ListView.builder(
-                    addAutomaticKeepAlives: true,
-                    itemCount: 1,
-                    itemBuilder: (c, index) =>
-                        Padding(
-                            padding: const EdgeInsets.only(
-                                right: 15.0, left: 15, top: 10),
-                            child: GestureDetector(
-                              onTap: (){
-                                Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                        builder: (context) => ChatScreen(
-                                          // username: "mohamed".trim(),
-                                        )));
-                              },
-                              child: Container(
+        service: Provider.of<HomeProvider>(context, listen: false).allBarbersAPI(),
+        body: Consumer<HomeProvider>(builder: (context, snapshot, child) {
+          return  SafeArea(
+              child: Padding(
+                  padding: const EdgeInsets.only(
+                      left: 8, right: 8, top: 8, bottom: 30),
+                  child: ListView.builder(
+                      addAutomaticKeepAlives: true,
+                      itemCount:  snapshot.allBarbersModel.stores.length,
+                      itemBuilder: (c, index) =>
+                          Padding(
+                              padding: const EdgeInsets.only(
+                                  right: 15.0, left: 15, top: 10),
+                              child: GestureDetector(
+                                onTap: (){
+                                  Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                          builder: (context) => ChatScreen(
+                                            StoreName: snapshot.allBarbersModel.stores[index].storeName,
+                                            StoreId: snapshot.allBarbersModel.stores[index].storeId,
+                                          )));
+                                },
+                                child: Container(
                                   decoration:  BoxDecoration(
                                     color: const Color(0xffffffff),
                                     borderRadius: BorderRadius.circular(10),
@@ -124,15 +129,15 @@ class _ChatRoomScreenState extends State<ChatRoomScreen> {
                                     ) ],
 
                                   ),
-                                child: Padding(
-                                  padding: const EdgeInsets.all(8.0),
-                                  child: Row(
-                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      Column(
-                                        crossAxisAlignment: CrossAxisAlignment.start,
-                                        children: const [
-                                           Text("صالون السعادة",
+                                  child: Padding(
+                                    padding: const EdgeInsets.all(8.0),
+                                    child: Row(
+                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        Column(
+                                          crossAxisAlignment: CrossAxisAlignment.start,
+                                          children: [
+                                            Text(snapshot.allBarbersModel.stores[index].storeName,
                                               style: TextStyle(
                                                 fontFamily: 'DINNextLTW232',
                                                 color: Color(0xff46095c),
@@ -142,56 +147,58 @@ class _ChatRoomScreenState extends State<ChatRoomScreen> {
                                                 letterSpacing: 0.432,
 
                                               ),
-                                          ),
-                                          //  SizedBox(height: 7,),
-                                          //  Text("هذا النص هو مثال على ....",
-                                          //     style: TextStyle(
-                                          //       fontFamily: 'DINNextLTW232',
-                                          //       color: Color(0xff3a3a3a),
-                                          //       fontSize: 15,
-                                          //       fontWeight: FontWeight.w400,
-                                          //       fontStyle: FontStyle.normal,
-                                          //       letterSpacing: 0.36,
-                                          //
-                                          //     )
-                                          // ),
-                                          SizedBox(height: 7,),
-                                          Text("11:14 AM",
-                                              style: TextStyle(
-                                                fontFamily: 'DINNextLTW232',
-                                                color: Color(0xff8a8a8a),
-                                                fontSize: 13,
-                                                fontWeight: FontWeight.w400,
-                                                fontStyle: FontStyle.normal,
-                                                letterSpacing: 0.312,
-
-                                              )
-                                          )
-                                        ],
-                                      ),
-                                      Container(
-                                        height: 80,
-                                        width: 80,
-                                        decoration: BoxDecoration(
-                                            color: Colors.black,
-                                            border: Border.all(color: Colors.white,width: 3),
-                                            borderRadius: BorderRadius.circular(80)),
-                                        child: ClipRRect(
-                                          borderRadius: BorderRadius.circular(80),
-
-                                          child: CustomImageNetwork(
-                                              image:
-                                              "https://upload.wikimedia.org/wikipedia/commons/a/a0/Andrzej_Person_Kancelaria_Senatu.jpg"),
+                                            ),
+                                            //  SizedBox(height: 7,),
+                                            //  Text("هذا النص هو مثال على ....",
+                                            //     style: TextStyle(
+                                            //       fontFamily: 'DINNextLTW232',
+                                            //       color: Color(0xff3a3a3a),
+                                            //       fontSize: 15,
+                                            //       fontWeight: FontWeight.w400,
+                                            //       fontStyle: FontStyle.normal,
+                                            //       letterSpacing: 0.36,
+                                            //
+                                            //     )
+                                            // ),
+                                            SizedBox(height: 7,),
+                                            // Text("11:14 AM",
+                                            //     style: TextStyle(
+                                            //       fontFamily: 'DINNextLTW232',
+                                            //       color: Color(0xff8a8a8a),
+                                            //       fontSize: 13,
+                                            //       fontWeight: FontWeight.w400,
+                                            //       fontStyle: FontStyle.normal,
+                                            //       letterSpacing: 0.312,
+                                            //
+                                            //     )
+                                            // )
+                                          ],
                                         ),
-                                      ),
-                                    ],
+                                        Container(
+                                          height: 80,
+                                          width: 80,
+                                          decoration: BoxDecoration(
+                                              color: Colors.black,
+                                              border: Border.all(color: Colors.white,width: 3),
+                                              borderRadius: BorderRadius.circular(80)),
+                                          child: ClipRRect(
+                                            borderRadius: BorderRadius.circular(80),
+
+                                          //   child: CustomImageNetwork(
+                                          //       image:
+                                          //       "https://upload.wikimedia.org/wikipedia/commons/a/a0/Andrzej_Person_Kancelaria_Senatu.jpg"),
+                                            child:Image.network(AppConfig.MAIN_Image_URL+snapshot.allBarbersModel.stores[index].mainImage,fit: BoxFit.fill,),
+                                            ),
+                                          ),
+                                      ],
+                                    ),
                                   ),
                                 ),
-                              ),
-                            )
-                        ))
-            )
-        )
+                              )
+                          ))
+              )
+          );
+        })
     );
   }
 }

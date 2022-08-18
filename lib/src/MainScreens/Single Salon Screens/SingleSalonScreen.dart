@@ -276,7 +276,8 @@ class _SingleSalonScreenState extends State<SingleSalonScreen> {
                                   context,
                                   MaterialPageRoute(
                                       builder: (context) => ChatScreen(
-                                        // username: "mohamed".trim(),
+                                        StoreName:  widget.store.storeName,
+                                        StoreId:  widget.store.storeId,
                                       )));
                             },
                             child: Container(
