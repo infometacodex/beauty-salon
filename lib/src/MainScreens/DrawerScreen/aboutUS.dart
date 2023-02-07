@@ -13,11 +13,6 @@ class AboutUs extends StatefulWidget {
 }
 
 class _AboutUsState extends State<AboutUs> {
-  // @override
-  // void initState() {
-  //   Provider.of<AboutProvider>(context, listen: false).aboutApp();
-  //   super.initState();
-  // }
   @override
   Widget build(BuildContext context) {
     return CustomScaffold(
@@ -101,17 +96,6 @@ class _AboutUsState extends State<AboutUs> {
                 ),
 
 
-                // Text( "about.aboutModle.appInfo.aboutApp",
-                //   style: TextStyle(
-                //       fontFamily: 'DINNextLTW232',
-                //       color: Color(0xff202020),
-                //       fontSize: 17,
-                //       fontWeight: FontWeight.w400,
-                //       fontStyle: FontStyle.normal,
-                //
-                //
-                //     )
-                // ),
               )
             ],
           ),

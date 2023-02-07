@@ -171,10 +171,6 @@ class _DrawerScreenState extends State<DrawerScreen> {
                     ? Icon(icon, color: Color(0xff3a3a3a),)
                     : Image.asset("assets/images/calendar.png",
                   height: 30,)
-                // SvgPicture.asset(
-                //         "assets/images/calendar.png",
-                //         height: 30,
-                //       ),
               ],
             ),
           ),

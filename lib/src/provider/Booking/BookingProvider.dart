@@ -145,54 +145,6 @@ class BookingProvider extends ChangeNotifier {
       throw Exception(res.message);
     }
   }
-  // ErrorModel errorModel;
-  // storeOrderApi(String store_id_fk) async {
-  //
-  //   for (var i = 0; i < serviceSelected.length; i++) {
-  //     ServiceDetail00 data = ServiceDetail00();
-  //     data.servicePrice = serviceSelected[i].servicePrice;
-  //     data.serviceIdFk = serviceSelected[i].serviceIdFk;
-  //     serviceDetail.add(data);
-  //   }
-  //   print("kjhgf"+serviceDetail.toString());
-  //   CustomProgressDialog().showProgressDialog();
-  //   Response res = await _util.post("Api/add_order",
-  //       body: FormData.fromMap(
-  //           {"store_id_fk": store_id_fk,
-  //             "order_time": selectedTimeVall,
-  //             "order_date": selectedDateVall,
-  //             "customer_id": NetworkUtil.userModel.member.userId,
-  //             "customer_mob": Phone,
-  //             "customer_name": NetworkUtil.userModel.member.userName,
-  //             "customer_address": NetworkUtil.userModel.member.userCity == null ? "" : NetworkUtil.userModel.member.userCity,
-  //             "num_persons": NumberOfPeople,
-  //             "type_visit": "1",
-  //             "total":total,
-  //             "service_details": serviceDetail
-  //           }));
-  //   if (res.statusCode == 200) {
-  //     CustomProgressDialog().hidePr();
-  //     print("storeOrder success");
-  //     errorModel = ErrorModel.fromJson(res.data);
-  //     print("storeOrder " + errorModel.message.toString());
-  //
-  //     CustomAlert().toast(title: "تم الحجز بنجاح");
-  //     pop();
-  //      BarbersName = null;
-  //      selectedTimeVall = null;
-  //      selectedDateVall = null;
-  //      Phone = null;
-  //      NumberOfPeople = null;
-  //      total = null;
-  //     // push(MyReservationsScreens());
-  //     // return ErrorModel.fromJson(res.data);
-  //   } else {
-  //     CustomProgressDialog().hidePr();
-  //     print("storeOrder error");
-  //     errorModel = ErrorModel.fromJson(res.data);
-  //     // return ErrorModel.fromJson(res.data);
-  //   }
-  // }
 
   AllBarbersModel allBarbersModel;
   allBarbersAPI() async {

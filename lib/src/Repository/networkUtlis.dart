@@ -48,7 +48,6 @@ class NetworkUtil with ChangeNotifier {
       {Map headers, FormData body, encoding}) async {
     var response;
     dio.options.baseUrl = AppConfig.MAIN_API_URL;
-    // print("userModle.data[0].accessToken ${userModle.data[0].accessToken}");
     try {
       response = await dio.post(
         url,
@@ -60,84 +59,12 @@ class NetworkUtil with ChangeNotifier {
                   "content-type":"application/json",
                   "lang": appContext.locale.languageCode,
                   "type":KuafirTypeSelected,//1 as man  2 as women
-                  // "Authorization":
-                  //     "Bearer ${userModel == null ? null : userModel.token}",
-                  // "Content-Language": localization.currentLanguage.toString(),
                 },
             requestEncoder: encoding),
         onSendProgress: (int sent, int total) {
           final progress = sent / total;
           print('progress: $progress ($sent/$total)');
         },
-      );
-    } on DioError catch (e) {
-      if (e.response != null) {
-        response = e.response;
-        print("response: " + e.response.toString());
-      } else {}
-    }
-    return handleResponse(response, navigator.currentContext);
-  }
-
-  Future<Response> put(String url,
-      {Map headers, FormData body, encoding}) async {
-    var response;
-    dio.options.baseUrl = AppConfig.MAIN_API_URL;
-    // print("userModle.data[0].accessToken ${userModle.data[0].accessToken}");
-    try {
-      response = await dio.put(
-        url,
-        data: body,
-        options: Options(
-            headers: headers ??
-                {
-                  "Accept":"application/json",
-                  "content-type":"application/json",
-                  "lang": appContext.locale.languageCode,
-                  "type":KuafirTypeSelected,//1 as man  2 as women
-                  "Authorization":
-                  "Bearer ${userModel == null ? null : userModel.token}",
-                  // "Content-Language": localization.currentLanguage.toString(),
-                  // "Content-Country": 1,
-                  // "x-api-key": "mwDA9w"
-                },
-            requestEncoder: encoding),
-        onSendProgress: (int sent, int total) {
-          final progress = sent / total;
-          print('progress: $progress ($sent/$total)');
-        },
-      );
-    } on DioError catch (e) {
-      if (e.response != null) {
-        response = e.response;
-        print("response: " + e.response.toString());
-      } else {}
-    }
-    return handleResponse(response, navigator.currentContext);
-  }
-
-
-  Future<Response> delete(String url,
-      {Map headers, FormData body, encoding}) async {
-    var response;
-    dio.options.baseUrl = AppConfig.MAIN_API_URL;
-    // print("userModle.data[0].accessToken ${userModle.data[0].accessToken}");
-    try {
-      response = await dio.delete(
-        url,
-        data: body,
-        options: Options(
-            headers: headers ??
-                {
-                  "Accept":"application/json",
-                  "content-type":"application/json",
-                  "Authorization":
-                  "Bearer ${userModel == null ? null : userModel.token}",
-                  // "Content-Language": localization.currentLanguage.toString(),
-                  // "Content-Country": 1,
-                  // "x-api-key": "mwDA9w"
-                },
-            requestEncoder: encoding),
       );
     } on DioError catch (e) {
       if (e.response != null) {

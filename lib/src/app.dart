@@ -40,23 +40,11 @@ class MyApp extends StatelessWidget {
             CountryLocalizations.delegate, ...context.localizationDelegates,
           ],
           supportedLocales: context.supportedLocales,
-          // locale:Locale('en'),// context.locale,
           locale: context.locale,
 
           debugShowCheckedModeBanner: false,
           title: '',
           navigatorKey: navigator,
-          // theme: ThemeData(
-          //     fontFamily: "din-next-lt-w23-medium",
-          //     textTheme: const TextTheme(
-          //         headline1: TextStyle(
-          //             fontSize: 20,
-          //             fontWeight: FontWeight.bold,
-          //             color: Colors.black),
-          //         headline2:
-          //             TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
-          //         bodyText1: TextStyle(fontSize: 10, color: Colors.grey),
-          //         bodyText2: TextStyle(fontSize: 10, color: Colors.black))),
           home: SplashPage(),
         ),
       ),

@@ -96,11 +96,6 @@ class _MyReservationsScreensState extends State<MyReservationsScreens> {
               child: Container(
                 height: 44,
                 width: MediaQuery.of(context).size.width,
-                // decoration:  BoxDecoration(
-                //     border: Border.all(color: Colors.black45),
-                //     color: Color(0xffffffff),
-                //     borderRadius: BorderRadius.circular(10)
-                // ),
                 child: CustomDropdownButton2(
                   hint: tr("status"),
                   dropdownItems: items,

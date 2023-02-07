@@ -137,22 +137,6 @@ class _HomeScreenState extends State<HomeScreen> {
 
                        )
                    ),
-                   // InkWell(
-                   //     onTap: (){
-                   //
-                   //     },
-                   //     child: Text(tr("view all"),
-                   //         style:const TextStyle(
-                   //           fontFamily: 'DINNextLTW232',
-                   //           color: Color(0xff46095c),
-                   //           fontSize: 15,
-                   //           fontWeight: FontWeight.w500,
-                   //           fontStyle: FontStyle.normal,
-                   //           letterSpacing: 0.36,
-                   //
-                   //         )
-                   //     )
-                   // ),
                  ],),
              ),
              const SizedBox(height: 10),

@@ -58,18 +58,4 @@ class _HomeSearchWidgetState extends State<HomeSearchWidget> {
     );
   }
 
-//   final List<Filter> filters = [
-//     Filter(id: 0, title: "الأكثر مشاهدة"),
-//     Filter(id: 1, title: "الاحدث"),
-//     Filter(id: 2, title: "السعر من الأقل الى الاعلى"),
-//     Filter(id: 3, title: "السعر من الاعلى الى الاقل"),
-//     Filter(id: 4, title: "المساحة من الأقل الى الاعلى"),
-//     Filter(id: 5, title: "المساحة من الاعلى الى الاقل"),
-//   ];
-// }
-//
-// class Filter {
-//   int id;
-//   String title;
-//   Filter({this.id, this.title});
 }

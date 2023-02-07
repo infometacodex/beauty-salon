@@ -163,36 +163,6 @@ class _ContactUsState extends State<ContactUs> {
                       ),
                     ),
                   ),
-                  // Padding(
-                  //   padding: const EdgeInsets.only(top: 5, bottom: 5),
-                  //   child: InkWell(
-                  //     onTap: () => launch("tel://01017261153"),
-                  //     child: Container(
-                  //       height: 50,
-                  //       decoration: BoxDecoration(
-                  //           color:const Color(0xffffffff),
-                  //           border: Border.all(color:const Color(0xff707070)),
-                  //           borderRadius: BorderRadius.circular(10)),
-                  //       child: Padding(
-                  //         padding: const EdgeInsets.only(left: 15, right: 15),
-                  //         child: Row(
-                  //           mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  //           children:const [
-                  //             Text("01017261153",
-                  //                 style: TextStyle(
-                  //                   fontFamily: 'DINNextLTW232',
-                  //                   color: Color(0xff202020),
-                  //                   fontSize: 17,
-                  //                   fontWeight: FontWeight.w400,
-                  //                   fontStyle: FontStyle.normal,
-                  //                 )),
-                  //             Icon(Icons.call_outlined)
-                  //           ],
-                  //         ),
-                  //       ),
-                  //     ),
-                  //   ),
-                  // ),
                   const SizedBox(
                     height: 25,
                   ),
@@ -239,9 +209,4 @@ class _ContactUsState extends State<ContactUs> {
         })
       );
   }
-
-  // _sendWhatsApp() async {
-  //   var url = "https://wa.me/${0106669586}";
-  //   await canLaunch(url) ? launch(url) : print('No WhatsAPP');
-  // }
 }

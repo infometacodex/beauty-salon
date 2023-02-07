@@ -152,11 +152,6 @@ class _ChatScreenState extends State<ChatScreen> {
                                   to: "3",
                                   id: socket.id,
                                   message: message,
-                                  // username: widget.username,
-                                  // sentAt: DateTime.now()
-                                  //     .toLocal()
-                                  //     .toString()
-                                  //     .substring(0, 16)
                                 )
                                     .toJson());
                             Provider.of<ChateProvider>(context, listen: false).sendMessage( NetworkUtil.userModel.member.userId,  widget.StoreId, message);

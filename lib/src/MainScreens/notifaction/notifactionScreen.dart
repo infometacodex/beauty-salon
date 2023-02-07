@@ -101,10 +101,6 @@ class _NotifactionScreenState extends State<NotifactionScreen> {
                                     Row(
                                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                         children: [
-                                          // Text(
-                                          //   "${DateTime.now().day} / ${DateTime.now().month}/ ${DateTime.now().year}",
-                                          //   style: TextStyle(color: Colors.grey),
-                                          // ),
                                           Text(snapshot.notifactionsModel.notification[index].dateAr.toString(),
                                             style: TextStyle(color: Colors.grey),
                                           ),

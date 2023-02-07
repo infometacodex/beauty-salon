@@ -41,14 +41,12 @@ Future<void> main() async {
   if (data != null) {
     NetworkUtil.userModel = UserModel.fromJson(json.decode(data));
     print(" user data ${NetworkUtil.userModel.member} done");
-    // print(" token ${NetworkUtil.userModel.data.token} done");
   } else {
     NetworkUtil.userModel = UserModel(token: null,success: null,message: null,member: Member(userId: null,userCity: null,userEmail: null,userName: null,userPhone: null,status: null));
   }
 
 
-  // NetworkUtil.userModel = UserModel(message: "",token: "",member: Member());
-  
+
   runApp(
     EasyLocalization(
         supportedLocales: supportedLocales,

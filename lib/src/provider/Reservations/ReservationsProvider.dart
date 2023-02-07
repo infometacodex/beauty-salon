@@ -15,7 +15,6 @@ class ReservationsProvider extends ChangeNotifier {
 
   GetUserOrdersModel getUserOrdersModel;
   myReservationsAPI() async {
-    // CustomProgressDialog().showProgressDialog();
     Response res = await _util.post("Api/get_user_orders",
         body: FormData.fromMap(
             {"customer_id": NetworkUtil.userModel.member.userId,"order_type":orderType,"order_status":orderStatus}));

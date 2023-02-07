@@ -51,7 +51,7 @@
     },
     {
       "name": "collection",
-      "rootUri": "file:///Users/mohamed/Developer/flutter/.pub-cache/hosted/pub.dartlang.org/collection-1.15.0",
+      "rootUri": "file:///Users/mohamed/Developer/flutter/.pub-cache/hosted/pub.dartlang.org/collection-1.16.0",
       "packageUri": "lib/",
       "languageVersion": "2.12"
     },
@@ -135,7 +135,7 @@
     },
     {
       "name": "easy_localization",
-      "rootUri": "file:///Users/mohamed/Developer/flutter/.pub-cache/hosted/pub.dartlang.org/easy_localization-3.0.0",
+      "rootUri": "file:///Users/mohamed/Developer/flutter/.pub-cache/hosted/pub.dartlang.org/easy_localization-3.0.1",
       "packageUri": "lib/",
       "languageVersion": "2.12"
     },
@@ -251,7 +251,7 @@
       "name": "flutter_localizations",
       "rootUri": "file:///Users/mohamed/Developer/flutter/packages/flutter_localizations",
       "packageUri": "lib/",
-      "languageVersion": "2.12"
+      "languageVersion": "2.17"
     },
     {
       "name": "flutter_phone_direct_caller",
@@ -287,7 +287,7 @@
       "name": "flutter_web_plugins",
       "rootUri": "file:///Users/mohamed/Developer/flutter/packages/flutter_web_plugins",
       "packageUri": "lib/",
-      "languageVersion": "2.12"
+      "languageVersion": "2.17"
     },
     {
       "name": "fluttertoast",
@@ -369,9 +369,9 @@
     },
     {
       "name": "js",
-      "rootUri": "file:///Users/mohamed/Developer/flutter/.pub-cache/hosted/pub.dartlang.org/js-0.6.3",
+      "rootUri": "file:///Users/mohamed/Developer/flutter/.pub-cache/hosted/pub.dartlang.org/js-0.6.4",
       "packageUri": "lib/",
-      "languageVersion": "2.12"
+      "languageVersion": "2.16"
     },
     {
       "name": "logging",
@@ -384,6 +384,12 @@
       "rootUri": "file:///Users/mohamed/Developer/flutter/.pub-cache/hosted/pub.dartlang.org/lottie-1.2.2",
       "packageUri": "lib/",
       "languageVersion": "2.12"
+    },
+    {
+      "name": "material_color_utilities",
+      "rootUri": "file:///Users/mohamed/Developer/flutter/.pub-cache/hosted/pub.dartlang.org/material_color_utilities-0.1.4",
+      "packageUri": "lib/",
+      "languageVersion": "2.13"
     },
     {
       "name": "meta",
@@ -417,7 +423,7 @@
     },
     {
       "name": "path",
-      "rootUri": "file:///Users/mohamed/Developer/flutter/.pub-cache/hosted/pub.dartlang.org/path-1.8.0",
+      "rootUri": "file:///Users/mohamed/Developer/flutter/.pub-cache/hosted/pub.dartlang.org/path-1.8.1",
       "packageUri": "lib/",
       "languageVersion": "2.12"
     },
@@ -699,7 +705,7 @@
     },
     {
       "name": "vector_math",
-      "rootUri": "file:///Users/mohamed/Developer/flutter/.pub-cache/hosted/pub.dartlang.org/vector_math-2.1.1",
+      "rootUri": "file:///Users/mohamed/Developer/flutter/.pub-cache/hosted/pub.dartlang.org/vector_math-2.1.2",
       "packageUri": "lib/",
       "languageVersion": "2.14"
     },
@@ -734,7 +740,7 @@
       "languageVersion": "2.10"
     }
   ],
-  "generated": "2022-07-26T08:17:51.904759Z",
+  "generated": "2023-02-07T15:03:42.899573Z",
   "generator": "pub",
-  "generatorVersion": "2.15.1"
+  "generatorVersion": "2.17.0"
 }

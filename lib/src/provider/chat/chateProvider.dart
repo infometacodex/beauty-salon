@@ -17,7 +17,6 @@ class ChateProvider extends ChangeNotifier {
 
 
   sendMessage(String fromUserId, String toUserId ,String message) async {
-    // CustomProgressDialog().showProgressDialog();
     Response response = await _utils.post("Chat/save_message",
         body: FormData.fromMap({"from_user_id": fromUserId, "to_user_id": toUserId, "message" :message}));
 

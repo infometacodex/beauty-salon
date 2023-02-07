@@ -180,10 +180,6 @@ class _OffersScreenState extends State<OffersScreen> {
                                           decoration:
                                           BoxDecoration(borderRadius: BorderRadius.circular(10)),
                                           child:
-                                          // Image.asset(
-                                          //   "assets/images/1.png",
-                                          //   fit: BoxFit.fill,
-                                          // ),
                                           CustomImageNetwork(image: AppConfig.MAIN_Image_offer_URL+ snapshot.allOffersModel.offers[index].offerImg),),
                                       ],
                                     ),

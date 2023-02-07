@@ -20,21 +20,6 @@ class ChatRoomScreen extends StatefulWidget {
 }
 
 class _ChatRoomScreenState extends State<ChatRoomScreen> {
-  // void initState() {
-  //   Provider.of<ReservationsProvider>(context, listen: false).orderType =
-  //       "home";
-  //   Provider.of<ReservationsProvider>(context, listen: false).orderStatus = "";
-  //   Provider.of<ReservationsProvider>(context, listen: false)
-  //       .getOrderStatusAPI();
-  //   super.initState();
-  // }
-
-  // final List<String> items = [
-  //   tr('neworder'),
-  //   tr('inprogress'),
-  //   tr('cancelled'),
-  //   tr('completed')
-  // ];
   var lang = appContext.locale.languageCode;
   String selectedValue;
   @override
@@ -148,30 +133,8 @@ class _ChatRoomScreenState extends State<ChatRoomScreen> {
 
                                               ),
                                             ),
-                                            //  SizedBox(height: 7,),
-                                            //  Text("هذا النص هو مثال على ....",
-                                            //     style: TextStyle(
-                                            //       fontFamily: 'DINNextLTW232',
-                                            //       color: Color(0xff3a3a3a),
-                                            //       fontSize: 15,
-                                            //       fontWeight: FontWeight.w400,
-                                            //       fontStyle: FontStyle.normal,
-                                            //       letterSpacing: 0.36,
-                                            //
-                                            //     )
-                                            // ),
                                             SizedBox(height: 7,),
-                                            // Text("11:14 AM",
-                                            //     style: TextStyle(
-                                            //       fontFamily: 'DINNextLTW232',
-                                            //       color: Color(0xff8a8a8a),
-                                            //       fontSize: 13,
-                                            //       fontWeight: FontWeight.w400,
-                                            //       fontStyle: FontStyle.normal,
-                                            //       letterSpacing: 0.312,
-                                            //
-                                            //     )
-                                            // )
+
                                           ],
                                         ),
                                         Container(

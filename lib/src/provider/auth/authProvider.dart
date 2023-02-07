@@ -81,10 +81,6 @@ class AuthProvider extends ChangeNotifier {
     userModel = UserModel.fromJson(response.data);
     if (response.statusCode == 200) {
       if (userModel.success == 1) {
-        // SharedPreferences _prefs = await SharedPreferences.getInstance();
-        // _prefs.setString("userData", json.encode(userModel.toJson()));
-        // NetworkUtil.userModel = userModel;
-        // print("User Data" + _prefs.get("userData"));
         CustomAlert().toast(title: "تم التسجيل بنجاح يمكنك تسجيل الدخول");
         CustomProgressDialog().hidePr();
         // pushAndRemoveUntil(selectkuafirTypeScreen());
@@ -164,23 +160,6 @@ class AuthProvider extends ChangeNotifier {
   }
 
 
-  // String newPhone;
-  // changePhone() async {
-  //   CustomProgressDialog().showProgressDialog();
-  //   Response response = await _utils.post("change_phone",
-  //       body: FormData.fromMap({"current_phone": phone, "phone": newPhone}));
-  //
-  //   if (response.statusCode == 200) {
-  //     print("change_phone sucsseful");
-  //     userModel = UserModel.fromJson(response.data);
-  //     CustomProgressDialog().hidePr();
-  //   } else {
-  //     print("change_phone login");
-  //     userModel = UserModel.fromJson(response.data);
-  //     CustomProgressDialog().hidePr();
-  //     CustomAlert().toast(title: userModel.message);
-  //   }
-  // }
 
 
 }
