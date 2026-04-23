@@ -7,7 +7,7 @@ class ItemLanguage extends StatelessWidget {
   final Function onChanged;
 
   ItemLanguage(
-      {@required this.name,@required this.value,@required this.groupValue,@required this.onChanged});
+      {required this.name, required this.value, required this.groupValue, required this.onChanged});
 
   @override
   Widget build(BuildContext context) {
@@ -16,7 +16,7 @@ class ItemLanguage extends StatelessWidget {
         RadioListTile(
           title: Text(
             name,
-            style: Theme.of(context).textTheme.caption.copyWith(fontSize: 18,fontWeight: FontWeight.bold),
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(fontSize: 18,fontWeight: FontWeight.bold),
           ),
           groupValue: groupValue,
           value: value,

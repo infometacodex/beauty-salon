@@ -106,7 +106,7 @@ class _ContactUsState extends State<ContactUs> {
                   Padding(
                     padding: const EdgeInsets.only(top: 20, bottom: 10),
                     child: InkWell(
-                      onTap: () => launch("tel://" + about.aboutModle.appInfo.mobile),
+                      onTap: () => launch("tel://" + (about.aboutModle?.appInfo?.mobile ?? "")),
                       child: Container(
                         height: 50,
                         decoration: BoxDecoration(
@@ -118,7 +118,7 @@ class _ContactUsState extends State<ContactUs> {
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Text( about.aboutModle.appInfo.mobile,
+                              Text( about.aboutModle?.appInfo?.mobile ?? "",
                                   style: TextStyle(
                                     fontFamily: 'DINNextLTW232',
                                     color: Color(0xff202020),
@@ -136,7 +136,7 @@ class _ContactUsState extends State<ContactUs> {
                   Padding(
                     padding: const EdgeInsets.only(top: 5, bottom: 10),
                     child: InkWell(
-                      onTap: () => launch("tel://" + about.aboutModle.appInfo.telepon),
+                      onTap: () => launch("tel://" + (about.aboutModle?.appInfo?.telepon ?? "")),
                       child: Container(
                         height: 50,
                         decoration: BoxDecoration(
@@ -148,7 +148,7 @@ class _ContactUsState extends State<ContactUs> {
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Text( about.aboutModle.appInfo.telepon,
+                              Text( about.aboutModle?.appInfo?.telepon ?? "",
                                   style: TextStyle(
                                     fontFamily: 'DINNextLTW232',
                                     color: Color(0xff202020),
@@ -188,7 +188,7 @@ class _ContactUsState extends State<ContactUs> {
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Text(about.aboutModle.appInfo.email,
+                            Text(about.aboutModle?.appInfo?.email ?? "",
                                 style: TextStyle(
                                   fontFamily: 'DINNextLTW232',
                                   color: Color(0xff202020),

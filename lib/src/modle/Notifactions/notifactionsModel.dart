@@ -11,8 +11,8 @@ class NotifactionsModel {
     this.notification,
   });
 
-  int success;
-  List<Notification> notification;
+  int? success;
+  List<Notification>? notification;
 
   factory NotifactionsModel.fromJson(Map<String, dynamic> json) => NotifactionsModel(
     success: json["success"] == null ? null : json["success"],
@@ -20,8 +20,8 @@ class NotifactionsModel {
   );
 
   Map<String, dynamic> toJson() => {
-    "success": success == null ? null : success,
-    "notification": notification == null ? null : List<dynamic>.from(notification.map((x) => x.toJson())),
+    "success": success,
+    "notification": notification == null ? null : List<dynamic>.from(notification!.map((x) => x.toJson())),
   };
 }
 
@@ -40,15 +40,15 @@ class Notification {
     this.seenTime,
   });
 
-  String id;
-  String userIdFk;
-  String title;
-  String msgId;
-  String body;
-  String timeAr;
-  String dateAr;
-  String dateS;
-  String seen;
+  String? id;
+  String? userIdFk;
+  String? title;
+  String? msgId;
+  String? body;
+  String? timeAr;
+  String? dateAr;
+  String? dateS;
+  String? seen;
   dynamic seenDate;
   dynamic seenTime;
 
@@ -67,15 +67,15 @@ class Notification {
   );
 
   Map<String, dynamic> toJson() => {
-    "id": id == null ? null : id,
-    "user_id_fk": userIdFk == null ? null : userIdFk,
-    "title": title == null ? null : title,
-    "msg_id": msgId == null ? null : msgId,
-    "body": body == null ? null : body,
-    "time_ar": timeAr == null ? null : timeAr,
-    "date_ar": dateAr == null ? null : dateAr,
-    "date_s": dateS == null ? null : dateS,
-    "seen": seen == null ? null : seen,
+    "id": id,
+    "user_id_fk": userIdFk,
+    "title": title,
+    "msg_id": msgId,
+    "body": body,
+    "time_ar": timeAr,
+    "date_ar": dateAr,
+    "date_s": dateS,
+    "seen": seen,
     "seen_date": seenDate,
     "seen_time": seenTime,
   };

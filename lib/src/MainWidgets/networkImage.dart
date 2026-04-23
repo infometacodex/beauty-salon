@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
 class CustomImageNetwork extends StatelessWidget {
-  final String image;
+  final String? image;
 
-  const CustomImageNetwork({Key key, @required this.image}) : super(key: key);
+  const CustomImageNetwork({Key? key, required this.image}) : super(key: key);
   @override
   Widget build(BuildContext context) {
     if (image == null) {
@@ -11,10 +11,10 @@ class CustomImageNetwork extends StatelessWidget {
     }
     try {
       return Image.network(
-        image,
+        image!,
         fit: BoxFit.cover,
         errorBuilder:
-            (BuildContext context, Object exception, StackTrace stackTrace) {
+            (BuildContext context, Object exception, StackTrace? stackTrace) {
           print('Error Handler');
           return Container(
             child: Icon(
@@ -24,13 +24,13 @@ class CustomImageNetwork extends StatelessWidget {
           );
         },
         loadingBuilder: (BuildContext context, Widget child,
-            ImageChunkEvent loadingProgress) {
+            ImageChunkEvent? loadingProgress) {
           if (loadingProgress == null) return child;
           return Center(
             child: CircularProgressIndicator(
               value: loadingProgress.expectedTotalBytes != null
                   ? loadingProgress.cumulativeBytesLoaded /
-                      loadingProgress.expectedTotalBytes
+                      loadingProgress.expectedTotalBytes!
                   : null,
             ),
           );

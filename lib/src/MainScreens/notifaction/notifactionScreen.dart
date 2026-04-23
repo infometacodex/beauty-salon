@@ -77,10 +77,10 @@ class _NotifactionScreenState extends State<NotifactionScreen> {
           return SafeArea(
               child:Padding(
                   padding: const EdgeInsets.only(left: 8,right: 8,top: 8,bottom: 30),
-                  child:  snapshot.notifactionsModel.notification.length == 0 ? AppEmpty():
+                  child:  (snapshot.notifactionsModel?.notification?.length ?? 0) == 0 ? AppEmpty():
                   ListView.builder(
                       addAutomaticKeepAlives: true,
-                      itemCount: snapshot.notifactionsModel.notification.length,
+                      itemCount: snapshot.notifactionsModel!.notification!.length,
                       itemBuilder: (c, index) => Padding(
                           padding: const EdgeInsets.only(right: 15.0, left: 15, top: 10),
                           child:  Container(
@@ -101,13 +101,13 @@ class _NotifactionScreenState extends State<NotifactionScreen> {
                                     Row(
                                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                         children: [
-                                          Text(snapshot.notifactionsModel.notification[index].dateAr.toString(),
+                                          Text(snapshot.notifactionsModel!.notification![index].dateAr.toString(),
                                             style: TextStyle(color: Colors.grey),
                                           ),
                                         ]),
                                     Padding(
                                       padding: const EdgeInsets.all(8.0),
-                                      child: Text(snapshot.notifactionsModel.notification[index].title,
+                                      child: Text(snapshot.notifactionsModel!.notification![index].title ?? "",
                                           style: TextStyle(
                                             fontFamily: 'DINNextLTW232',
                                             color: Color(0xff46095c),
@@ -124,7 +124,7 @@ class _NotifactionScreenState extends State<NotifactionScreen> {
                                       child: Container(
                                           width: MediaQuery.of(context).size.width - 60,
                                           child: Text(
-                                              snapshot.notifactionsModel.notification[index].body,
+                                              snapshot.notifactionsModel!.notification![index].body ?? "",
                                               style: TextStyle(
                                                 fontFamily: 'DINNextLTW232',
                                                 color: Color(0xff3a3a3a),

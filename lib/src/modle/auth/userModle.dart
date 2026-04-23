@@ -7,10 +7,10 @@ class UserModel {
     this.message,
   });
 
-  Member member;
-  String token;
-  int success;
-  String message;
+  Member? member;
+  String? token;
+  int? success;
+  String? message;
 
   factory UserModel.fromJson(Map<String, dynamic> json) => UserModel(
     member: json["member"] == null ? null : Member.fromJson(json["member"]),
@@ -20,7 +20,7 @@ class UserModel {
   );
 
   Map<String, dynamic> toJson() => {
-    "member": member == null ? null : member.toJson(),
+    "member": member == null ? null : member!.toJson(),
     "token": token == null ? null : token,
     "success": success == null ? null : success,
     "message": message == null ? null : message,
@@ -38,22 +38,22 @@ class Member {
     this.mImage,
   });
 
-  String userId;
-  String userName;
-  String userPhone;
-  String userEmail;
+  String? userId;
+  String? userName;
+  String? userPhone;
+  String? userEmail;
   dynamic userCity;
-  String status;
-  String mImage;
+  String? status;
+  String? mImage;
 
   factory Member.fromJson(Map<String, dynamic> json) => Member(
-    userId: json["user_id"] == null ? null : json["user_id"],
-    userName: json["user_name"] == null ? null : json["user_name"],
-    userPhone: json["user_phone"] == null ? null : json["user_phone"],
-    userEmail: json["user_email"] == null ? null : json["user_email"],
+    userId: json["user_id"] == null ? null : json["user_id"].toString(),
+    userName: json["user_name"] == null ? null : json["user_name"].toString(),
+    userPhone: json["user_phone"] == null ? null : json["user_phone"].toString(),
+    userEmail: json["user_email"] == null ? null : json["user_email"].toString(),
     userCity: json["user_city"],
-    status: json["status"] == null ? null : json["status"],
-    mImage: json["m_image"] == null ? null : json["m_image"],
+    status: json["status"] == null ? null : json["status"].toString(),
+    mImage: json["m_image"] == null ? null : json["m_image"].toString(),
   );
 
   Map<String, dynamic> toJson() => {
@@ -74,8 +74,8 @@ class ContactUsModel {
     this.message,
   });
 
-  int success;
-  String message;
+  int? success;
+  String? message;
 
   factory ContactUsModel.fromJson(Map<String, dynamic> json) => ContactUsModel(
     success: json["success"] == null ? null : json["success"],
@@ -87,9 +87,6 @@ class ContactUsModel {
     "message": message == null ? null : message,
   };
 }
-// To parse this JSON data, do
-//
-//     final errorModel = errorModelFromJson(jsonString);
 
 class ErrorModel {
   ErrorModel({
@@ -97,8 +94,8 @@ class ErrorModel {
     this.status,
   });
 
-  String message;
-  String status;
+  String? message;
+  String? status;
 
   factory ErrorModel.fromJson(Map<String, dynamic> json) => ErrorModel(
     message: json["message"] == null ? null : json["message"],
@@ -111,17 +108,12 @@ class ErrorModel {
   };
 }
 
-
-
-//
-//      UpdateTokenModel
-
 class UpdateTokenModel {
   UpdateTokenModel({
     this.success,
   });
 
-  int success;
+  int? success;
 
   factory UpdateTokenModel.fromJson(Map<String, dynamic> json) => UpdateTokenModel(
     success: json["success"] == null ? null : json["success"],

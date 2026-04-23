@@ -2,17 +2,17 @@ import 'package:flutter/material.dart';
 
 import '../../main.dart';
 
-push(Widget child) => Navigator.of(navigator.currentContext)
+push(Widget child) => Navigator.of(navigator.currentContext!)
     .push(MaterialPageRoute(builder: (context) => child));
 
-replacement(Widget child) => Navigator.of(navigator.currentContext)
+replacement(Widget child) => Navigator.of(navigator.currentContext!)
     .pushReplacement(MaterialPageRoute(builder: (context) => child));
 
 pushAndRemoveUntil(Widget child) =>
-    Navigator.of(navigator.currentContext).pushAndRemoveUntil(
+    Navigator.of(navigator.currentContext!).pushAndRemoveUntil(
         MaterialPageRoute(builder: (context) => child), (route) => false);
 
-pushReplacement(Widget child) => Navigator.of(navigator.currentContext)
+pushReplacement(Widget child) => Navigator.of(navigator.currentContext!)
     .pushReplacement(MaterialPageRoute(builder: (context) => child));
 pop() =>
-    Navigator.of(navigator.currentContext).pop();
+    Navigator.of(navigator.currentContext!).pop();

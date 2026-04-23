@@ -5,7 +5,7 @@ import 'package:beauty_salon/src/MainWidgets/networkImage.dart';
 import 'package:beauty_salon/src/MainWidgets/route.dart';
 import 'package:beauty_salon/src/provider/Home/HomeProvider.dart';
 import 'package:beauty_salon/src/provider/Reservations/ReservationsProvider.dart';
-import 'package:dropdown_button2/custom_dropdown_button2.dart';
+import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -21,7 +21,7 @@ class ChatRoomScreen extends StatefulWidget {
 
 class _ChatRoomScreenState extends State<ChatRoomScreen> {
   var lang = appContext.locale.languageCode;
-  String selectedValue;
+  String? selectedValue;
   @override
 
   Widget build(BuildContext context) {
@@ -86,7 +86,7 @@ class _ChatRoomScreenState extends State<ChatRoomScreen> {
                       left: 8, right: 8, top: 8, bottom: 30),
                   child: ListView.builder(
                       addAutomaticKeepAlives: true,
-                      itemCount:  snapshot.allBarbersModel.stores.length,
+                      itemCount:  snapshot.allBarbersModel?.stores?.length ?? 0,
                       itemBuilder: (c, index) =>
                           Padding(
                               padding: const EdgeInsets.only(
@@ -97,8 +97,8 @@ class _ChatRoomScreenState extends State<ChatRoomScreen> {
                                       context,
                                       MaterialPageRoute(
                                           builder: (context) => ChatScreen(
-                                            StoreName: snapshot.allBarbersModel.stores[index].storeName,
-                                            StoreId: snapshot.allBarbersModel.stores[index].storeId,
+                                            StoreName: snapshot.allBarbersModel!.stores![index].storeName ?? "",
+                                            StoreId: snapshot.allBarbersModel!.stores![index].storeId ?? "",
                                           )));
                                 },
                                 child: Container(
@@ -122,7 +122,7 @@ class _ChatRoomScreenState extends State<ChatRoomScreen> {
                                         Column(
                                           crossAxisAlignment: CrossAxisAlignment.start,
                                           children: [
-                                            Text(snapshot.allBarbersModel.stores[index].storeName,
+                                            Text(snapshot.allBarbersModel!.stores![index].storeName ?? "",
                                               style: TextStyle(
                                                 fontFamily: 'DINNextLTW232',
                                                 color: Color(0xff46095c),
@@ -150,7 +150,9 @@ class _ChatRoomScreenState extends State<ChatRoomScreen> {
                                           //   child: CustomImageNetwork(
                                           //       image:
                                           //       "https://upload.wikimedia.org/wikipedia/commons/a/a0/Andrzej_Person_Kancelaria_Senatu.jpg"),
-                                            child:Image.network(AppConfig.MAIN_Image_URL+snapshot.allBarbersModel.stores[index].mainImage,fit: BoxFit.fill,),
+                                            child: snapshot.allBarbersModel!.stores![index].mainImage != null 
+                                                ? Image.network(AppConfig.MAIN_Image_URL + snapshot.allBarbersModel!.stores![index].mainImage!, fit: BoxFit.fill)
+                                                : Container(),
                                             ),
                                           ),
                                       ],

@@ -1,5 +1,3 @@
-import 'dart:ffi';
-
 import 'package:beauty_salon/src/MainScreens/Single%20Salon%20Screens/appointment%20Booking%20screen/widget/ShowServicesDialog.dart';
 import 'package:beauty_salon/src/MainWidgets/customScaffold.dart';
 import 'package:beauty_salon/src/MainWidgets/custom_alert.dart';
@@ -41,13 +39,13 @@ class _BarberRequestScreenState extends State<BarberRequestScreen> {
   var selectedDateVall = tr("Date of visit2");
 
   // String selectedValue;
-  Store selectedValue;
+  Store? selectedValue;
 
   @override
   Widget build(BuildContext context) {
     Provider.of<BookingProvider>(context, listen: false).total = "0";
     print("jhgfdfghjk"+
-        NetworkUtil.KuafirTypeSelected
+        (NetworkUtil.KuafirTypeSelected ?? "")
       );
     return Scaffold(
       appBar: PreferredSize(
@@ -136,18 +134,17 @@ class _BarberRequestScreenState extends State<BarberRequestScreen> {
                           floatingLabelBehavior: FloatingLabelBehavior.always,
                         ),
                         value: selectedValue ,
-                        hint: Text(tr("Choose a salon"), style: TextStyle(
+                        hint: Text(tr("Choose a salon"), style:const TextStyle(
                           fontFamily: 'DINNextLTW232',
                           color: Color(0xff3a3a3a),
                           fontSize: 15,
                           fontWeight: FontWeight.w400,
                           fontStyle: FontStyle.normal,
                         ),),
-                        items: snapshot.allBarbersModel.stores
-                            .map((label) => DropdownMenuItem(
+                        items: snapshot.allBarbersModel?.stores?.map((label) => DropdownMenuItem<Store>(
                           child: Container(
-                              child: Text(label.storeName,
-                                  style: TextStyle(
+                              child: Text(label.storeName ?? "",
+                                  style:const TextStyle(
                                     fontFamily: 'DINNextLTW232',
                                     color: Color(0xff3a3a3a),
                                     fontSize: 15,
@@ -157,11 +154,11 @@ class _BarberRequestScreenState extends State<BarberRequestScreen> {
                               )
                           ),
                           value: label,
-                        ))
-                            .toList(),
+                        )).toList() ?? [],
                         onChanged: (value) {
-                          selectedValue = value;
-                          // setState(() => selectedID = value);
+                          setState(() {
+                             selectedValue = value;
+                          });
                         },
                       ),
                     ),
@@ -270,7 +267,7 @@ class _BarberRequestScreenState extends State<BarberRequestScreen> {
                 const SizedBox(height: 15,),
                 SimpleTextField(
                   fillColor: Colors.white,
-                  hint: NetworkUtil.userModel.member == null ?  tr("phone number") :  NetworkUtil.userModel.member.userPhone,
+                  hint: NetworkUtil.userModel?.member == null ?  tr("phone number") :  NetworkUtil.userModel!.member!.userPhone!,
                   type: TextInputType.number,
                   textStyle:const TextStyle(
                     fontFamily: 'DINNextLTW232',
@@ -321,7 +318,7 @@ class _BarberRequestScreenState extends State<BarberRequestScreen> {
                           showDialog(
                               context: context,
                               builder: (_) {
-                                return  ShowServicesDialog(storesServices: selectedValue.storesServices);
+                                return  ShowServicesDialog(storesServices: selectedValue?.storesServices ?? []);
                               });
                         },
                         child: Container(
@@ -514,11 +511,11 @@ class _BarberRequestScreenState extends State<BarberRequestScreen> {
                       Provider.of<BookingProvider>(context, listen: false).Notes = note.text;
                       Provider.of<BookingProvider>(context, listen: false).discountCode = discountCode.text;
                         setState(() => autoError = true);
-                        final isValid = _form.currentState.validate();
+                        final isValid = _form.currentState?.validate() ?? false;
                         if (!isValid) {
                           return;
                         }
-                        _form.currentState.save();
+                        _form.currentState?.save();
                         // if(!_accept){
                         //   CustomAlert().toast(title:tr("يجب الموافقة علي الشروط والاحكام"));
                         //   return;
@@ -535,7 +532,11 @@ class _BarberRequestScreenState extends State<BarberRequestScreen> {
                           CustomAlert().toast(title:tr("Service must be selected"));
                           return;
                         }
-                        snapshot.addOrderToHomeApi(selectedValue.storeId);
+                        if(selectedValue == null){
+                          CustomAlert().toast(title:tr("Salon must be chosen"));
+                          return;
+                        }
+                        snapshot.addOrderToHomeApi(selectedValue!.storeId!);
 
                     },
                     child: Container(
@@ -576,12 +577,12 @@ class _BarberRequestScreenState extends State<BarberRequestScreen> {
     );
   }
   Future<void> _selectTime(BuildContext context) async {
-    final TimeOfDay picked_s = await showTimePicker(
+    final TimeOfDay? picked_s = await showTimePicker(
         context: context,
-        initialTime: selectedTime, builder: (BuildContext context, Widget child) {
+        initialTime: selectedTime, builder: (BuildContext context, Widget? child) {
       return MediaQuery(
         data: MediaQuery.of(context).copyWith(alwaysUse24HourFormat: false),
-        child: child,
+        child: child!,
       );});
 
     if (picked_s != null && picked_s != selectedTime )
@@ -592,7 +593,7 @@ class _BarberRequestScreenState extends State<BarberRequestScreen> {
       });
   }
   _selectDate(BuildContext context) async {
-    final DateTime selected = await showDatePicker(
+    final DateTime? selected = await showDatePicker(
       context: context,
       initialDate: selectedDate,
       firstDate: DateTime(selectedDate.year,selectedDate.month,selectedDate.day),

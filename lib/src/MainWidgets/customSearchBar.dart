@@ -5,7 +5,7 @@ class CustomSearchBar extends StatefulWidget {
   final ValueChanged<bool> onSearch;
   final bool cheackSearsh;
 
-  const CustomSearchBar({Key key, this.onSearch, this.cheackSearsh})
+  const CustomSearchBar({Key? key, required this.onSearch, required this.cheackSearsh})
       : super(key: key);
   @override
   _CustomSearchBarState createState() => _CustomSearchBarState();
@@ -13,7 +13,7 @@ class CustomSearchBar extends StatefulWidget {
 
 class _CustomSearchBarState extends State<CustomSearchBar> {
   TextEditingController controller = TextEditingController();
-  Timer _typingTimer;
+  Timer? _typingTimer;
   bool _isTyping = false;
   void _runTimer(String searchKey) {
     if (_typingTimer != null && _typingTimer.isActive) _typingTimer.cancel();
@@ -80,7 +80,7 @@ class _CustomSearchBarState extends State<CustomSearchBar> {
             Container(
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(12),
-                color: Theme.of(context).accentColor,
+                color: Theme.of(context).colorScheme.secondary,
               ),
               child: InkWell(
                   onTap: () {

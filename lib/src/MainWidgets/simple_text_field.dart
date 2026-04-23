@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 
 class SimpleTextField extends StatefulWidget {
-  final TextInputType type;
-  final String hint;
-  final Function onChange;
-  final String init;
-  final double padding;
-  final TextStyle hintStyle;
-  final TextStyle textStyle;
-  final Icon prefixIcon;
-  final Color fillColor;
-  final Color borderSideColor;
+  final TextInputType? type;
+  final String? hint;
+  final void Function(String)? onChange;
+  final String? init;
+  final double? padding;
+  final TextStyle? hintStyle;
+  final TextStyle? textStyle;
+  final Icon? prefixIcon;
+  final Color? fillColor;
+  final Color? borderSideColor;
 
   const SimpleTextField(
       {this.type,
@@ -49,8 +49,8 @@ class _SimpleTextFieldState extends State<SimpleTextField> {
             onFieldSubmitted: (v) {},
             onChanged: widget.onChange,
             validator: (value) {
-              if (value.isEmpty) {
-                return "${widget.hint} مطلوب";
+              if (value == null || value.isEmpty) {
+                return "${widget.hint ?? ''} مطلوب";
               }
               return null;
             },

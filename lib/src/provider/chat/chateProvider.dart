@@ -12,7 +12,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class ChateProvider extends ChangeNotifier {
-  ContactUsModel contactUsModel;
+  ContactUsModel? contactUsModel;
   NetworkUtil _utils = new NetworkUtil();
 
 
@@ -22,20 +22,20 @@ class ChateProvider extends ChangeNotifier {
 
     if (response.statusCode == 200) {
       contactUsModel = ContactUsModel.fromJson(response.data);
-      if (contactUsModel.success == 1) {
+      if (contactUsModel?.success == 1) {
         print("sendMessage sucsseful");
         // CustomProgressDialog().hidePr();
 
       } else {
         print("error sendMessage");
-        CustomAlert().toast(title: contactUsModel.message);
+        CustomAlert().toast(title: contactUsModel?.message ?? "");
         // CustomProgressDialog().hidePr();
       }
     } else {
       print("error login");
       contactUsModel = ContactUsModel.fromJson(response.data);
       // CustomProgressDialog().hidePr();
-      CustomAlert().toast(title: contactUsModel.message);
+      CustomAlert().toast(title: contactUsModel?.message ?? "");
     }
   }
 

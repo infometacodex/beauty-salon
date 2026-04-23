@@ -6,14 +6,14 @@ import 'image_picker_handler.dart';
 
 // ignore: must_be_immutable
 class ImagePickerDialog extends StatelessWidget {
-  ImagePickerHandler _listener;
-  AnimationController _controller;
-  BuildContext context;
+  late ImagePickerHandler _listener;
+  late AnimationController _controller;
+  late BuildContext context;
 
   ImagePickerDialog(this._listener, this._controller);
 
-  Animation<double> _drawerContentsOpacity;
-  Animation<Offset> _drawerDetailsPosition;
+  late Animation<double> _drawerContentsOpacity;
+  late Animation<Offset> _drawerDetailsPosition;
 
   void initState() {
     _drawerContentsOpacity = new CurvedAnimation(

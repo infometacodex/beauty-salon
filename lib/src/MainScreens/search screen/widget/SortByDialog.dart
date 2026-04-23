@@ -78,7 +78,7 @@ class _SortByDialogState extends State<SortByDialog> {
                   groupValue: val,
                   onChanged: (value) {
                     setState(() {
-                      val = value;
+                      val = value ?? 1;
                     });
                   },
                   activeColor: const Color(0xff46095c),
@@ -104,7 +104,7 @@ class _SortByDialogState extends State<SortByDialog> {
                   groupValue: val,
                   onChanged: (value) {
                     setState(() {
-                      val = value;
+                      val = value ?? 2;
                     });
                   },
                   activeColor: const Color(0xff46095c),

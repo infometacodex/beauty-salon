@@ -1,45 +1,56 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:progress_dialog/progress_dialog.dart';
 
 import '../../main.dart';
 
 class CustomProgressDialog {
-  ProgressDialog pr;
+  static bool _isShown = false;
 
   void showProgressDialog() {
-    pr = ProgressDialog(navigator.currentContext,
-        isDismissible: false, type: ProgressDialogType.Normal);
-    pr.style(message: 'Showing some progress...');
-    pr.style(
-      message: '              يرجى الانتظار',
-      borderRadius: 10.0,
-      backgroundColor: Colors.white,
-      progressWidget: Padding(
-        padding: const EdgeInsets.all(10.0),
-        child: SpinKitThreeBounce(
-          color: Theme.of(navigator.currentContext).primaryColor,
-          size: 25,
+    if (_isShown) return;
+    _isShown = true;
+    showDialog(
+      context: navigator.currentContext!,
+      barrierDismissible: false,
+      builder: (context) => WillPopScope(
+        onWillPop: () async => false,
+        child: Center(
+          child: Container(
+            padding: EdgeInsets.all(20),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                SpinKitThreeBounce(
+                  color: Theme.of(context).primaryColor,
+                  size: 25,
+                ),
+                SizedBox(height: 15),
+                Text(
+                  'يرجى الانتظار',
+                  style: TextStyle(
+                    color: Theme.of(context).primaryColor,
+                    fontSize: 15.0,
+                    fontFamily: 'cairo',
+                    fontWeight: FontWeight.w600,
+                    decoration: TextDecoration.none,
+                  ),
+                ),
+              ],
+            ),
+          ),
         ),
       ),
-      elevation: 10.0,
-      insetAnimCurve: Curves.easeInOut,
-      progressTextStyle: TextStyle(
-          color: Theme.of(navigator.currentContext).primaryColor,
-          fontSize: 8.0,
-          fontFamily: 'cairo',
-          fontWeight: FontWeight.w400),
-      messageTextStyle: TextStyle(
-          color: Theme.of(navigator.currentContext).primaryColor,
-          fontSize: 15.0,
-          fontFamily: 'cairo',
-          fontWeight: FontWeight.w600),
     );
-    pr.show();
   }
 
-  hidePr() {
-    pr = ProgressDialog(navigator.currentContext);
-    pr.hide();
+  void hidePr() {
+    if (_isShown) {
+      Navigator.pop(navigator.currentContext!);
+      _isShown = false;
+    }
   }
 }

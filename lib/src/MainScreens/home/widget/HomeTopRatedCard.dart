@@ -12,7 +12,7 @@ import 'package:flutter/material.dart';
 class HomeTopRatedCard extends StatelessWidget {
   final Store store;
 
-  const HomeTopRatedCard({Key key,this.store,}) : super(key: key);
+  const HomeTopRatedCard({Key? key, required this.store}) : super(key: key);
   @override
   Widget build(BuildContext context) {
     var lang = appContext.locale.languageCode;
@@ -45,7 +45,7 @@ class HomeTopRatedCard extends StatelessWidget {
                         BoxDecoration(borderRadius: BorderRadius.circular(10)),
                     child:ClipRRect(
                       borderRadius: BorderRadius.circular(10),
-                      child: Image.network(AppConfig.MAIN_Image_URL+store.mainImage,fit: BoxFit.fill,),
+                      child: Image.network(AppConfig.MAIN_Image_URL+(store.mainImage ?? ""),fit: BoxFit.fill,),
                     )
                   ),
                 ),
@@ -66,15 +66,15 @@ class HomeTopRatedCard extends StatelessWidget {
                             ),
                           child: ClipRRect(
                             borderRadius: BorderRadius.circular(11.0),
-                            child: CustomImageNetwork(image: AppConfig.MAIN_Image_URL+store.mainImage),
+                            child: CustomImageNetwork(image: AppConfig.MAIN_Image_URL+(store.mainImage ?? "")),
 
                             // child: Image.asset("assets/images/4.png", fit: BoxFit.fill,),
                           )
                         ),
                         const SizedBox(width: 5,),
                         Text( lang == "ar" ?
-                        store.storeName.length > 20 ? '${store.storeName.substring(0, 20)}...' : store.storeName
-                            :store.storeNameEn.length > 20 ? '${store.storeNameEn.substring(0, 20)}...' : store.storeNameEn,
+                        (store.storeName?.length ?? 0) > 20 ? '${store.storeName?.substring(0, 20)}...' : (store.storeName ?? "")
+                            : (store.storeNameEn?.length ?? 0) > 20 ? '${store.storeNameEn?.substring(0, 20)}...' : (store.storeNameEn ?? ""),
                             style: TextStyle(
                               fontFamily: 'DINNextLTW232',
                               color: Color(0xff46095c),
@@ -94,7 +94,7 @@ class HomeTopRatedCard extends StatelessWidget {
                             child:Image.asset("assets/images/rate.png",fit: BoxFit.fill,)
                          ),
                           const SizedBox(width: 5),
-                           Text(store.rating.toDouble().toStringAsFixed(1),
+                           Text((store.rating ?? 0).toDouble().toStringAsFixed(1),
                              style: TextStyle(
                                fontFamily: 'DINNextLTW232',
                                color: Color(0xffffad1e),
@@ -132,8 +132,8 @@ class HomeTopRatedCard extends StatelessWidget {
                         const SizedBox(width: 5,),
 
                          Text( lang == "ar" ?
-                             store.address.length > 40 ? '${store.address.substring(0, 40)}...' : store.address
-                             :store.addressEn.length > 40 ? '${store.addressEn.substring(0, 40)}...' : store.addressEn,
+                             (store.address?.length ?? 0) > 40 ? '${store.address?.substring(0, 40)}...' : (store.address ?? "")
+                             : (store.addressEn?.length ?? 0) > 40 ? '${store.addressEn?.substring(0, 40)}...' : (store.addressEn ?? ""),
                               style: TextStyle(
                               fontFamily: 'DINNextLTW23',
                               color: Color(0xff3a3a3a),

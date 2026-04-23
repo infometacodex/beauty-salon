@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
 
 class AppEmpty extends StatefulWidget {
-  final String text;
+  final String? text;
 
-  const AppEmpty({Key key, this.text}) : super(key: key);
+  const AppEmpty({Key? key, this.text}) : super(key: key);
 
   @override
   _AppEmptyState createState() => _AppEmptyState();

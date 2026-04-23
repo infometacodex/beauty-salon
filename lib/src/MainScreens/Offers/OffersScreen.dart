@@ -80,13 +80,13 @@ class _OffersScreenState extends State<OffersScreen> {
               child: Padding(
                   padding: const EdgeInsets.only(
                       left: 8, right: 8, top: 8, bottom: 30),
-                  child: snapshot.allOffersModel.offers.length == 0 ? AppEmpty() :
+                  child: (snapshot.allOffersModel?.offers?.length ?? 0) == 0 ? AppEmpty() :
                   ListView.builder(
                       addAutomaticKeepAlives: true,
-                      itemCount: snapshot.allOffersModel.offers.length,
+                      itemCount: snapshot.allOffersModel!.offers!.length,
                       itemBuilder: (c, index) =>
                           InkWell(
-                            onTap: ()=>push( SingleSalonOfferScreen(offer: snapshot.allOffersModel.offers[index],)),
+                            onTap: ()=>push( SingleSalonOfferScreen(offer: snapshot.allOffersModel!.offers![index],)),
                             child: Padding(
                                 padding: const EdgeInsets.only(
                                     right: 15.0, left: 15, top: 10),
@@ -111,7 +111,7 @@ class _OffersScreenState extends State<OffersScreen> {
                                         Column(
                                           crossAxisAlignment: CrossAxisAlignment.start,
                                           children:  [
-                                             Text(snapshot.allOffersModel.offers[index].storeName,
+                                             Text(snapshot.allOffersModel!.offers![index].storeName ?? "",
                                               style: TextStyle(
                                                 fontFamily: 'DINNextLTW232',
                                                 color: Color(0xff46095c),
@@ -126,7 +126,7 @@ class _OffersScreenState extends State<OffersScreen> {
 
                                             SizedBox(
                                               width: MediaQuery.of(context).size.width *0.6,
-                                              child: Text(snapshot.allOffersModel.offers[index].offerDetails,
+                                              child: Text(snapshot.allOffersModel!.offers![index].offerDetails ?? "",
                                                   maxLines: 2,
                                                   overflow: TextOverflow.ellipsis,
                                                   style: TextStyle(
@@ -146,7 +146,7 @@ class _OffersScreenState extends State<OffersScreen> {
                                               child: Row(
                                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                                 children: [
-                                                  Text(tr("the end of the show") + snapshot.allOffersModel.offers[index].toDate,
+                                                  Text(tr("the end of the show") + (snapshot.allOffersModel?.offers?[index].toDate ?? ""),
                                                       style: TextStyle(
                                                         fontFamily: 'DINNextLTW232',
                                                         color: Color(0xff8a8a8a),
@@ -157,7 +157,7 @@ class _OffersScreenState extends State<OffersScreen> {
 
                                                       )
                                                   ),
-                                                  Text( snapshot.allOffersModel.offers[index].offerPrice +"%خصم ",
+                                                  Text( (snapshot.allOffersModel?.offers?[index].offerPrice ?? "") +"%خصم ",
                                                       style: TextStyle(
                                                         fontFamily: 'DINNextLTW232',
                                                         color: Color(0xffd6246a),
@@ -180,7 +180,7 @@ class _OffersScreenState extends State<OffersScreen> {
                                           decoration:
                                           BoxDecoration(borderRadius: BorderRadius.circular(10)),
                                           child:
-                                          CustomImageNetwork(image: AppConfig.MAIN_Image_offer_URL+ snapshot.allOffersModel.offers[index].offerImg),),
+                                          CustomImageNetwork(image: AppConfig.MAIN_Image_offer_URL+ (snapshot.allOffersModel?.offers?[index].offerImg ?? "")),),
                                       ],
                                     ),
                                   ),

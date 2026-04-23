@@ -9,7 +9,7 @@ import 'package:rflutter_alert/rflutter_alert.dart';
 class MyReservationCard extends StatefulWidget {
   final Order order;
 
-  const MyReservationCard({Key key,this.order,}) : super(key: key);
+  const MyReservationCard({Key? key,required this.order,}) : super(key: key);
   @override
   State<MyReservationCard> createState() => _MyReservationCardState();
 }
@@ -51,7 +51,7 @@ class _MyReservationCardState extends State<MyReservationCard> {
                             fontStyle: FontStyle.normal,
                             letterSpacing: 0.36,
                           )),
-                       Text(tr(widget.order.orderId),
+                       Text(tr(widget.order.orderId ?? ""),
                           style: TextStyle(
                             fontFamily: 'DINNextLTW232',
                             color: Color(0xff46095c),
@@ -76,7 +76,7 @@ class _MyReservationCardState extends State<MyReservationCard> {
                             fontStyle: FontStyle.normal,
                             letterSpacing: 0.36,
                           )),
-                       Text(tr(widget.order.status),
+                       Text(tr(widget.order.status ?? ""),
                           style: TextStyle(
                             fontFamily: 'DINNextLTW232',
                             color: Colors.green, //Color(0xff46095c)
@@ -101,7 +101,7 @@ class _MyReservationCardState extends State<MyReservationCard> {
                             fontStyle: FontStyle.normal,
                             letterSpacing: 0.36,
                           )),
-                       Text(widget.order.storeName,
+                       Text(widget.order.storeName ?? "",
                           style: TextStyle(
                             fontFamily: 'DINNextLTW232',
                             color: Color(0xff46095c),
@@ -126,7 +126,7 @@ class _MyReservationCardState extends State<MyReservationCard> {
                             fontStyle: FontStyle.normal,
                             letterSpacing: 0.36,
                           )),
-                       Text(widget.order.orderDate,
+                       Text(widget.order.orderDate ?? "",
                           style: TextStyle(
                             fontFamily: 'DINNextLTW232',
                             color: Color(0xff46095c),
@@ -151,7 +151,7 @@ class _MyReservationCardState extends State<MyReservationCard> {
                             fontStyle: FontStyle.normal,
                             letterSpacing: 0.36,
                           )),
-                       Text(widget.order.orderTime,
+                       Text(widget.order.orderTime ?? "",
                           style: TextStyle(
                             fontFamily: 'DINNextLTW232',
                             color: Color(0xff3a3a3a),
@@ -170,7 +170,7 @@ class _MyReservationCardState extends State<MyReservationCard> {
                     children: [
                       InkWell(
                         onTap: (){
-                          Provider.of<ReservationsProvider>(context, listen: false).cancelOrderAPI(widget.order.orderId);
+                           Provider.of<ReservationsProvider>(context, listen: false).cancelOrderAPI(widget.order.orderId ?? "");
                         },
                         child: Container(
                             width: 192,
@@ -249,7 +249,7 @@ class _MyReservationCardState extends State<MyReservationCard> {
                     fontStyle: FontStyle.normal,
                     letterSpacing: 0.36,
                   )),
-               Text(tr(widget.order.status),
+               Text(tr(widget.order.status ?? ""),
                   style: TextStyle(
                     fontFamily: 'DINNextLTW232',
                     color: Colors.green, //Color(0xff46095c)
@@ -274,7 +274,7 @@ class _MyReservationCardState extends State<MyReservationCard> {
                     fontStyle: FontStyle.normal,
                     letterSpacing: 0.36,
                   )),
-              Text(order.orderId,
+              Text(order.orderId ?? "",
                   style: TextStyle(
                     fontFamily: 'DINNextLTW232',
                     color: Color(0xff46095c),
@@ -300,7 +300,7 @@ class _MyReservationCardState extends State<MyReservationCard> {
                     fontStyle: FontStyle.normal,
                     letterSpacing: 0.36,
                   )),
-               Text(order.storeName,
+               Text(order.storeName ?? "",
                   style: TextStyle(
                     fontFamily: 'DINNextLTW232',
                     color: Color(0xff3a3a3a),
@@ -325,7 +325,7 @@ class _MyReservationCardState extends State<MyReservationCard> {
                     fontStyle: FontStyle.normal,
                     letterSpacing: 0.36,
                   )),
-               Text(order.orderDate,
+               Text(order.orderDate ?? "",
                   style: TextStyle(
                     fontFamily: 'DINNextLTW232',
                     color: Color(0xff3a3a3a),
@@ -350,7 +350,7 @@ class _MyReservationCardState extends State<MyReservationCard> {
                     fontStyle: FontStyle.normal,
                     letterSpacing: 0.36,
                   )),
-               Text(order.orderTime,
+               Text(order.orderTime ?? "",
                   style: TextStyle(
                     fontFamily: 'DINNextLTW232',
                     color: Color(0xff3a3a3a),
@@ -375,7 +375,7 @@ class _MyReservationCardState extends State<MyReservationCard> {
                     fontStyle: FontStyle.normal,
                     letterSpacing: 0.36,
                   )),
-               Text(order.details[0].quantity,
+               Text(order.details?[0].quantity ?? "",
                   style: TextStyle(
                     fontFamily: 'DINNextLTW232',
                     color: Color(0xff3a3a3a),
@@ -404,10 +404,10 @@ class _MyReservationCardState extends State<MyReservationCard> {
                     )),
               ),
               Column(
-                children: order.details.map((date) {
-                  int index = order.details.indexOf(date); // use index if you want.
+                children: (order.details ?? []).map((date) {
+                  int index = order.details!.indexOf(date); // use index if you want.
                   print(index);
-                  return Text(date.fe2AName,
+                  return Text(date.fe2AName ?? "",
                       style: TextStyle(
                         fontFamily: 'DINNextLTW232',
                         color: Color(0xff3a3a3a),
@@ -499,7 +499,7 @@ class _MyReservationCardState extends State<MyReservationCard> {
           InkWell(
              onTap: (){
                pop();
-               Provider.of<ReservationsProvider>(context, listen: false).cancelOrderAPI(order.orderId);
+               Provider.of<ReservationsProvider>(context, listen: false).cancelOrderAPI(order.orderId ?? "");
              },
              child: Container(
                 width: 280,

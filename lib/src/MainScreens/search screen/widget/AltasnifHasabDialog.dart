@@ -105,8 +105,8 @@ class _AltasnifHasabDialogState extends State<AltasnifHasabDialog> {
                               checkColor: Colors.white,
                               dense: true,
                               title:  Text( lang == "ar" ?
-                                  Provider.of<HomeProvider>(context, listen: false).ServiceList[index].fe2AName :
-                                  Provider.of<HomeProvider>(context, listen: false).ServiceList[index].fe2ANameEn,
+                                  (Provider.of<HomeProvider>(context, listen: false).ServiceList[index].fe2AName ?? "") :
+                                  (Provider.of<HomeProvider>(context, listen: false).ServiceList[index].fe2ANameEn ?? ""),
                                   style: TextStyle(
                                     fontFamily: 'DINNextLTW232',
                                     color: Color(0xff3a3a3a),

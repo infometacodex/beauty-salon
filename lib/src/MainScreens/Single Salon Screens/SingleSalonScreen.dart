@@ -9,7 +9,7 @@ import 'package:beauty_salon/src/provider/Home/HomeProvider.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:smooth_star_rating/smooth_star_rating.dart';
+import 'package:smooth_star_rating_null_safety/smooth_star_rating_null_safety.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../common.dart';
@@ -20,7 +20,7 @@ import 'comments Screen/commentsScreen.dart';
 
 class SingleSalonScreen extends StatefulWidget {
   final Store store;
-  const SingleSalonScreen({Key key,this.store}) : super(key: key);
+  const SingleSalonScreen({Key? key, required this.store}) : super(key: key);
 
   @override
   _SingleSalonScreenState createState() => _SingleSalonScreenState();
@@ -28,12 +28,12 @@ class SingleSalonScreen extends StatefulWidget {
 
 class _SingleSalonScreenState extends State<SingleSalonScreen> {
   var rating = 0.0;
-  double ratingValue;
+  double? ratingValue;
   final rateComment = TextEditingController();
   var lang = appContext.locale.languageCode;
   static void openMap(double latitude,double longitude) async{
   String googleUrl = 'https://www.google.com/maps/search/?api=1&query=$latitude,$longitude';
-    if(await canLaunch(googleUrl) != null) {
+    if(await canLaunch(googleUrl)) {
       await launch(googleUrl);
     } else {
       throw 'Could not open the map.';
@@ -41,7 +41,7 @@ class _SingleSalonScreenState extends State<SingleSalonScreen> {
   }
   @override
   Widget build(BuildContext context) {
-    rating = widget.store.rating.toDouble();
+    rating = (widget.store.rating ?? 0).toDouble();
     return Scaffold(
         appBar: PreferredSize(
             preferredSize: const Size.fromHeight(105.0),
@@ -59,8 +59,8 @@ class _SingleSalonScreenState extends State<SingleSalonScreen> {
                   child: Align(
                       alignment: Alignment.bottomCenter,
                       child:
-                      Text(lang == "ar" ? widget.store.storeName.length > 25 ? '${widget.store.storeName.substring(0, 25)}...' : widget.store.storeName
-                        : widget.store.storeNameEn.length > 25 ? '${widget.store.storeNameEn.substring(0, 25)}...' : widget.store.storeNameEn,
+                      Text(lang == "ar" ? (widget.store.storeName?.length ?? 0) > 25 ? '${widget.store.storeName?.substring(0, 25)}...' : (widget.store.storeName ?? "")
+                        : (widget.store.storeNameEn?.length ?? 0) > 25 ? '${widget.store.storeNameEn?.substring(0, 25)}...' : (widget.store.storeNameEn ?? ""),
                         style: TextStyle(
                           fontFamily: 'DINNextLTW232',
                           color: Color(0xffffffff),
@@ -111,7 +111,7 @@ class _SingleSalonScreenState extends State<SingleSalonScreen> {
                         child:
                         ClipRRect(
                           borderRadius: BorderRadius.circular(8.0),
-                          child: Image.network(AppConfig.MAIN_Image_URL+widget.store.mainImage, width: 110,height: 160,fit: BoxFit.fill,),
+                          child: Image.network(AppConfig.MAIN_Image_URL+(widget.store.mainImage ?? ""), width: 110,height: 160,fit: BoxFit.fill,),
 
                         )
                       ),
@@ -136,7 +136,6 @@ class _SingleSalonScreenState extends State<SingleSalonScreen> {
                               child: Center(
                                 child: SmoothStarRating(
                                   rating: rating,
-                                  isReadOnly: false,
                                   size: 30,
                                   color: Colors.amber,
                                   borderColor: const Color(0xff202020),
@@ -146,7 +145,7 @@ class _SingleSalonScreenState extends State<SingleSalonScreen> {
                                   starCount: 5,
                                   allowHalfRating: true,
                                   spacing: 2.0,
-                                  onRated: (value) {
+                                  onRatingChanged: (value) {
                                     print("rating value -> $value");
                                     ratingValue = value;
                                   },
@@ -201,8 +200,8 @@ class _SingleSalonScreenState extends State<SingleSalonScreen> {
                                 onTap: (){
                                   // rate
                                   if (ratingValue != null) {
-                                  if(NetworkUtil.userModel.member.userId != null ){
-                                  Provider.of<HomeProvider>(context, listen: false).addRateApi(widget.store.storeId, NetworkUtil.userModel.member.userId, ratingValue.toString(),rateComment.text ?? "");
+                                  if(NetworkUtil.userModel?.member?.userId != null ){
+                                  Provider.of<HomeProvider>(context, listen: false).addRateApi(widget.store.storeId ?? "", NetworkUtil.userModel!.member!.userId!, ratingValue.toString(),rateComment.text);
                                   }
                                   }else{
                                     CustomAlert().toast(title: "You must evaluate first");
@@ -238,7 +237,7 @@ class _SingleSalonScreenState extends State<SingleSalonScreen> {
                               SizedBox(width: 10,),
                               InkWell(
                                 onTap: (){
-                                  push(CommentsScreen(storeIdFk: widget.store.storeId,));
+                                  push(CommentsScreen(storeIdFk: widget.store.storeId ?? "",));
                                 },
                                 child: Container(
                                   width: 90,
@@ -276,8 +275,8 @@ class _SingleSalonScreenState extends State<SingleSalonScreen> {
                                   context,
                                   MaterialPageRoute(
                                       builder: (context) => ChatScreen(
-                                        StoreName:  widget.store.storeName,
-                                        StoreId:  widget.store.storeId,
+                                        StoreName:  widget.store.storeName ?? "",
+                                        StoreId:  widget.store.storeId ?? "",
                                       )));
                             },
                             child: Container(
@@ -351,7 +350,7 @@ class _SingleSalonScreenState extends State<SingleSalonScreen> {
                     ),
                     Flexible(
                         child: Text(lang == "ar" ?
-                        widget.store.address : widget.store.addressEn,
+                        (widget.store.address ?? "") : (widget.store.addressEn ?? ""),
                             style: TextStyle(
                               fontFamily: 'DINNextLTW23',
                               color: Color(0xff3a3a3a),
@@ -363,7 +362,7 @@ class _SingleSalonScreenState extends State<SingleSalonScreen> {
                     const SizedBox(width: 5,),
                     InkWell(
                       onTap: (){
-                        openMap(double.parse(widget.store.latitude),double.parse(widget.store.longtitude));
+                        openMap(double.parse(widget.store.latitude ?? "0"),double.parse(widget.store.longtitude ?? "0"));
                       },
                       child: Container(
                         width: 170,
@@ -412,13 +411,13 @@ class _SingleSalonScreenState extends State<SingleSalonScreen> {
                       letterSpacing: 0.528,
                     )),
               ),
-              widget.store.storesDays.length == 0 ? Container() :
+              (widget.store.storesDays?.length ?? 0) == 0 ? Container() :
               ListView.builder(
                 shrinkWrap: true,
                 primary: false,
                 physics: const NeverScrollableScrollPhysics(),
                   addAutomaticKeepAlives: true,
-                  itemCount: widget.store.storesDays.length,
+                  itemCount: widget.store.storesDays!.length,
                   itemBuilder: (c, index) => Padding(
                     padding: const EdgeInsets.only(left: 30, right: 30, top: 20),
                     child: Row(
@@ -434,8 +433,8 @@ class _SingleSalonScreenState extends State<SingleSalonScreen> {
                          SizedBox(
                           width: 5,
                         ),
-                         Text(lang == "ar" ? widget.store.storesDays[index].dayN.toString() + " - " + widget.store.storesDays[index].fromT.toString() + tr("to") + widget.store.storesDays[index].toT.toString()
-                             : widget.store.storesDays[index].dayNEn.toString() + " - " + widget.store.storesDays[index].fromT.toString() + tr("to") + widget.store.storesDays[index].toT.toString(),
+                         Text(lang == "ar" ? (widget.store.storesDays![index].dayN?.toString() ?? "") + " - " + (widget.store.storesDays![index].fromT?.toString() ?? "") + tr("to") + (widget.store.storesDays![index].toT?.toString() ?? "")
+                             : (widget.store.storesDays![index].dayNEn?.toString() ?? "") + " - " + (widget.store.storesDays![index].fromT?.toString() ?? "") + tr("to") + (widget.store.storesDays![index].toT?.toString() ?? ""),
                              style: TextStyle(
                               fontFamily: 'DINNextLTW23',
                               color: Color(0xff3a3a3a),
@@ -451,7 +450,7 @@ class _SingleSalonScreenState extends State<SingleSalonScreen> {
                 color: Color(0xffe9e8e8),
                 height: 1,
               ),
-              widget.store.storesServices.length == 0 ? Container():
+              (widget.store.storesServices?.length ?? 0) == 0 ? Container():
               Padding(
                 padding:
                 const EdgeInsets.only(left: 30, right: 30, top: 20, bottom: 20),
@@ -465,7 +464,7 @@ class _SingleSalonScreenState extends State<SingleSalonScreen> {
                       letterSpacing: 0.528,
                     )),
               ),
-              widget.store.storesServices.length == 0 ? Container():
+              (widget.store.storesServices?.length ?? 0) == 0 ? Container():
               Padding(
                 padding: const   EdgeInsets.only(left: 20, right: 20),
                 child: GridView(
@@ -476,7 +475,7 @@ class _SingleSalonScreenState extends State<SingleSalonScreen> {
                     crossAxisCount: 3,
                     mainAxisExtent: 150.0,
                   ),
-                  children: List<Widget>.generate(widget.store.storesServices.length, (int i) {
+                  children: List<Widget>.generate(widget.store.storesServices!.length, (int i) {
                     return Builder(builder: (BuildContext context) {
                       // Text('$i'),
                       return Padding(
@@ -499,10 +498,10 @@ class _SingleSalonScreenState extends State<SingleSalonScreen> {
                               SizedBox(
                                 height: 60,
                                 // child: Image.asset("assets/images/grooming.png"),
-                                child: Image.network(AppConfig.MAIN_ImageServices_URL + widget.store.storesServices[i].fe2AImage,fit: BoxFit.fill,),
+                                child: Image.network(AppConfig.MAIN_ImageServices_URL + (widget.store.storesServices![i].fe2AImage ?? ""),fit: BoxFit.fill,),
                               ),
                               const SizedBox(height: 7,),
-                               Text(lang == "ar" ? widget.store.storesServices[i].fe2AName:widget.store.storesServices[i].fe2ANameEn,
+                               Text(lang == "ar" ? (widget.store.storesServices![i].fe2AName ?? ""):(widget.store.storesServices![i].fe2ANameEn ?? ""),
                                   style: TextStyle(
                                     fontFamily: 'DINNextLTW232',
                                     color: Color(0xff3a3a3a),
@@ -513,7 +512,7 @@ class _SingleSalonScreenState extends State<SingleSalonScreen> {
                                   )
                               ),
                               const SizedBox(height: 7,),
-                               Text(widget.store.storesServices[i].servicePrice+ " " + tr("SAR"),
+                               Text((widget.store.storesServices![i].servicePrice ?? "") + " " + tr("SAR"),
                                   style: TextStyle(
                                     fontFamily: 'DINNextLTW23',
                                     color: Color(0xffd6246a),
@@ -536,7 +535,7 @@ class _SingleSalonScreenState extends State<SingleSalonScreen> {
                 color: Color(0xffe9e8e8),
                 height: 1,
               ),
-              widget.store.storesImages.length == 0 ? Container():
+              (widget.store.storesImages?.length ?? 0) == 0 ? Container():
               Padding(
                 padding:
                 const EdgeInsets.only(left: 30, right: 30, top: 20, bottom: 20),
@@ -550,7 +549,7 @@ class _SingleSalonScreenState extends State<SingleSalonScreen> {
                       letterSpacing: 0.528,
                     )),
               ),
-              widget.store.storesImages.length == 0 ? Container():
+              (widget.store.storesImages?.length ?? 0) == 0 ? Container():
               Padding(
                 padding: const EdgeInsets.only(left: 20, right: 20),
                 child: GridView(
@@ -561,7 +560,7 @@ class _SingleSalonScreenState extends State<SingleSalonScreen> {
                     crossAxisCount: 3,
                     mainAxisExtent: 150.0,
                   ),
-                  children: List<Widget>.generate(widget.store.storesImages.length, (int i) {
+                  children: List<Widget>.generate(widget.store.storesImages!.length, (int i) {
                     return Builder(builder: (BuildContext context) {
                       // Text('$i'),
                       return Padding(
@@ -580,7 +579,7 @@ class _SingleSalonScreenState extends State<SingleSalonScreen> {
                             ),
                             child: ClipRRect(
                               borderRadius: BorderRadius.circular(10),
-                              child: Image.network(AppConfig.MAIN_Image_URL+widget.store.storesImages[i].imageName,fit: BoxFit.fill,),
+                              child: Image.network(AppConfig.MAIN_Image_URL+(widget.store.storesImages![i].imageName ?? ""),fit: BoxFit.fill,),
                             )
                         ),
                       );
@@ -592,7 +591,7 @@ class _SingleSalonScreenState extends State<SingleSalonScreen> {
                 padding: const EdgeInsets.only(top: 35,bottom: 30,left: 20,right: 20),
                 child: InkWell(
                   onTap: (){
-                    push(CreateNewOrderScreen(fromMain: false,storeId: widget.store.storeId,storesServices: widget.store.storesServices,));
+                    push(CreateNewOrderScreen(fromMain: false,storeId: widget.store.storeId ?? "",storesServices: widget.store.storesServices ?? [],));
                   },
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -626,7 +625,7 @@ class _SingleSalonScreenState extends State<SingleSalonScreen> {
                     ),
                     InkWell(
                       onTap: (){
-                        push(AppointmentBookingScreen(storeId: widget.store.storeId,storesServices: widget.store.storesServices,));
+                        push(AppointmentBookingScreen(storeId: widget.store.storeId ?? "",storesServices: widget.store.storesServices ?? [],));
                       },
                       child: Container(
                         width: 165,

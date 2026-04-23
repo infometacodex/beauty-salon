@@ -23,14 +23,14 @@ import '../../app.dart';
 class BookingProvider extends ChangeNotifier {
   NetworkUtil _util = new NetworkUtil();
 
-  String BarbersName;
-  String selectedTimeVall;
-  String selectedDateVall;
-  String homeAddressVall;
-  String discountCode;
-  String Notes;
-  String Phone =  NetworkUtil.userModel.member.userPhone;
-  String NumberOfPeople = "1";
+  String? BarbersName;
+  String? selectedTimeVall;
+  String? selectedDateVall;
+  String? homeAddressVall;
+  String? discountCode;
+  String? Notes;
+  String? Phone =  NetworkUtil.userModel?.member?.userPhone;
+  String? NumberOfPeople = "1";
   String total = "0";
   final List<StoresService> serviceSelected = [];
   final List<ServiceDetail> serviceDetail = [];
@@ -38,9 +38,9 @@ class BookingProvider extends ChangeNotifier {
   calculatTotalServicePrice() {
    var subTotal = 0.0;
     for (var i = 0; i < serviceSelected.length; i++) {
-      subTotal = subTotal + double.parse(serviceSelected[i].servicePrice);
+      subTotal = subTotal + double.parse(serviceSelected[i].servicePrice ?? "0");
     }
-   total = (subTotal * double.parse(NumberOfPeople)).toString();
+   total = (subTotal * double.parse(NumberOfPeople ?? "1")).toString();
     print("kjhjkl"+ total );
     notifyListeners();
   }
@@ -51,10 +51,10 @@ class BookingProvider extends ChangeNotifier {
     bodys.storeIdFk = store_id_fk;
     bodys.orderTime = selectedTimeVall;
     bodys.orderDate = selectedDateVall;
-    bodys.customerId = NetworkUtil.userModel.member.userId;
+    bodys.customerId = NetworkUtil.userModel?.member?.userId;
     bodys.customerMob = Phone;
-    bodys.customerName = NetworkUtil.userModel.member.userName;
-    bodys.customerAddress = "NetworkUtil.userModel.member.userCity";
+    bodys.customerName = NetworkUtil.userModel?.member?.userName;
+    bodys.customerAddress = "NetworkUtil.userModel?.member?.userCity";
     bodys.numPersons = NumberOfPeople;
     bodys.typeVisit = "1";
     bodys.total = total;
@@ -72,7 +72,7 @@ class BookingProvider extends ChangeNotifier {
       "Accept":"application/json",
       "content-type":"application/json",
       "lang": appContext.locale.languageCode,
-      "type":NetworkUtil.KuafirTypeSelected,//1 as man  2 as women
+      "type":NetworkUtil.KuafirTypeSelected ?? "",//1 as man  2 as women
     });
 
     if (response.statusCode == 200) {
@@ -99,9 +99,9 @@ class BookingProvider extends ChangeNotifier {
     bodys.storeIdFk = store_id_fk;
     bodys.orderTime = selectedTimeVall;
     bodys.orderDate = selectedDateVall;
-    bodys.customerId = NetworkUtil.userModel.member.userId;
+    bodys.customerId = NetworkUtil.userModel?.member?.userId;
     bodys.customerMob = Phone;
-    bodys.customerName = NetworkUtil.userModel.member.userName;
+    bodys.customerName = NetworkUtil.userModel?.member?.userName;
     bodys.customerAddress = homeAddressVall;
     bodys.numPersons = NumberOfPeople;
     bodys.promoCodeFk = discountCode;
@@ -121,7 +121,7 @@ class BookingProvider extends ChangeNotifier {
       "Accept":"application/json",
       "content-type":"application/json",
       "lang": appContext.locale.languageCode,
-      "type":NetworkUtil.KuafirTypeSelected//1 as man  2 as women
+      "type":NetworkUtil.KuafirTypeSelected ?? ""//1 as man  2 as women
     });
 
     if (response.statusCode == 200) {
@@ -146,7 +146,7 @@ class BookingProvider extends ChangeNotifier {
     }
   }
 
-  AllBarbersModel allBarbersModel;
+  AllBarbersModel? allBarbersModel;
   allBarbersAPI() async {
     Response res = await _util.get("Api/get_all_barbers");
     if (res.statusCode == 200) {

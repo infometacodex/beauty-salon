@@ -1,5 +1,3 @@
-import 'dart:ffi';
-
 import 'package:beauty_salon/src/MainScreens/Single%20Salon%20Screens/appointment%20Booking%20screen/widget/ShowServicesDialog.dart';
 import 'package:beauty_salon/src/MainWidgets/custom_alert.dart';
 import 'package:beauty_salon/src/MainWidgets/route.dart';
@@ -14,10 +12,15 @@ import 'package:provider/provider.dart';
 import '../../../../common.dart';
 
 class CreateNewOrderScreen extends StatefulWidget {
-  final  bool fromMain;
-  final  String storeId;
-  final  List<StoresService> storesServices;
-  const CreateNewOrderScreen({Key key,this.fromMain,this.storesServices,this.storeId}) : super(key: key);
+  final bool fromMain;
+  final String storeId;
+  final List<StoresService> storesServices;
+  const CreateNewOrderScreen(
+      {Key? key,
+      required this.fromMain,
+      required this.storesServices,
+      required this.storeId})
+      : super(key: key);
 
   @override
   _CreateNewOrderScreenState createState() => _CreateNewOrderScreenState();
@@ -41,7 +44,7 @@ class _CreateNewOrderScreenState extends State<CreateNewOrderScreen> {
   Widget build(BuildContext context) {
 
     print("jhgfdfghjk"+
-        NetworkUtil.KuafirTypeSelected
+        (NetworkUtil.KuafirTypeSelected ?? "")
       );
     return Scaffold(
       appBar: PreferredSize(
@@ -225,7 +228,7 @@ class _CreateNewOrderScreenState extends State<CreateNewOrderScreen> {
                 const SizedBox(height: 15,),
                 SimpleTextField(
                   fillColor: Colors.white,
-                  hint: NetworkUtil.userModel.member == null ?  tr("phone number") :  NetworkUtil.userModel.member.userPhone,
+                  hint: NetworkUtil.userModel?.member == null ?  tr("phone number") :  NetworkUtil.userModel?.member?.userPhone ?? "",
                   type: TextInputType.number,
                   textStyle:const TextStyle(
                     fontFamily: 'DINNextLTW232',
@@ -468,11 +471,11 @@ class _CreateNewOrderScreenState extends State<CreateNewOrderScreen> {
                       Provider.of<BookingProvider>(context, listen: false).Notes = note.text;
                       Provider.of<BookingProvider>(context, listen: false).discountCode = discountCode.text;
                         setState(() => autoError = true);
-                        final isValid = _form.currentState.validate();
+                        final isValid = _form.currentState?.validate() ?? false;
                         if (!isValid) {
                           return;
                         }
-                        _form.currentState.save();
+                        _form.currentState?.save();
                         if(!_accept){
                           CustomAlert().toast(title:tr("You must agree to the terms and conditions"));
                           return;
@@ -530,12 +533,12 @@ class _CreateNewOrderScreenState extends State<CreateNewOrderScreen> {
     );
   }
   Future<void> _selectTime(BuildContext context) async {
-    final TimeOfDay picked_s = await showTimePicker(
+    final TimeOfDay? picked_s = await showTimePicker(
         context: context,
-        initialTime: selectedTime, builder: (BuildContext context, Widget child) {
+        initialTime: selectedTime, builder: (BuildContext context, Widget? child) {
       return MediaQuery(
         data: MediaQuery.of(context).copyWith(alwaysUse24HourFormat: false),
-        child: child,
+        child: child!,
       );});
 
     if (picked_s != null && picked_s != selectedTime )
@@ -546,7 +549,7 @@ class _CreateNewOrderScreenState extends State<CreateNewOrderScreen> {
       });
   }
   _selectDate(BuildContext context) async {
-    final DateTime selected = await showDatePicker(
+    final DateTime? selected = await showDatePicker(
       context: context,
       initialDate: selectedDate,
       firstDate: DateTime(selectedDate.year,selectedDate.month,selectedDate.day),

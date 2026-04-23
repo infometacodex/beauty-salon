@@ -7,7 +7,7 @@ import 'package:rflutter_alert/rflutter_alert.dart';
 class MyOrdersCard extends StatefulWidget {
   final Order order;
 
-  const MyOrdersCard({Key key,this.order,}) : super(key: key);
+  const MyOrdersCard({Key? key, required this.order}) : super(key: key);
   @override
   State<MyOrdersCard> createState() => _MyOrdersCardState();
 }
@@ -52,7 +52,7 @@ class _MyOrdersCardState extends State<MyOrdersCard> {
                                 fontStyle: FontStyle.normal,
                                 letterSpacing: 0.36,
                               )),
-                           Text(widget.order.orderId,
+                           Text(widget.order.orderId ?? "",
                               style: TextStyle(
                                 fontFamily: 'DINNextLTW232',
                                 color: Color(0xff46095c),
@@ -74,7 +74,7 @@ class _MyOrdersCardState extends State<MyOrdersCard> {
                                 fontStyle: FontStyle.normal,
                                 letterSpacing: 0.36,
                               )),
-                           Text(tr(widget.order.status),
+                           Text(tr(widget.order.status ?? ""),
                               style: TextStyle(
                                 fontFamily: 'DINNextLTW232',
                                 color: Color(0xff46095c), //green
@@ -102,10 +102,10 @@ class _MyOrdersCardState extends State<MyOrdersCard> {
                             letterSpacing: 0.36,
                           )),
                       Column(
-                        children: widget.order.details.map((date) {
-                          int index =  widget.order.details.indexOf(date); // use index if you want.
+                        children: (widget.order.details ?? []).map((date) {
+                          int index =  widget.order.details!.indexOf(date); // use index if you want.
                           print(index);
-                          return Text(date.fe2AName,
+                          return Text(date.fe2AName ?? "",
                               style: TextStyle(
                                 fontFamily: 'DINNextLTW232',
                                 color: Color(0xff3a3a3a),
@@ -132,7 +132,7 @@ class _MyOrdersCardState extends State<MyOrdersCard> {
                             fontStyle: FontStyle.normal,
                             letterSpacing: 0.36,
                           )),
-                       Text( widget.order.orderDate,
+                       Text( widget.order.orderDate ?? "",
                           style: TextStyle(
                             fontFamily: 'DINNextLTW232',
                             color: Color(0xff3a3a3a),
@@ -157,7 +157,7 @@ class _MyOrdersCardState extends State<MyOrdersCard> {
                             fontStyle: FontStyle.normal,
                             letterSpacing: 0.36,
                           )),
-                        Text( widget.order.orderTime,
+                        Text( widget.order.orderTime ?? "",
                           style: TextStyle(
                             fontFamily: 'DINNextLTW232',
                             color: Color(0xff3a3a3a),
@@ -214,7 +214,7 @@ class _MyOrdersCardState extends State<MyOrdersCard> {
                       fontStyle: FontStyle.normal,
                       letterSpacing: 0.36,
                     )),
-                 Text(tr(widget.order.status),
+                  Text(tr(widget.order.status ?? ""),
                     style: TextStyle(
                       fontFamily: 'DINNextLTW232',
                       color: Color(0xff46095c), //green
@@ -239,7 +239,7 @@ class _MyOrdersCardState extends State<MyOrdersCard> {
                       fontStyle: FontStyle.normal,
                       letterSpacing: 0.36,
                     )),
-                  Text(widget.order.orderId,
+                  Text(widget.order.orderId ?? "",
                     style: TextStyle(
                       fontFamily: 'DINNextLTW232',
                       color: Color(0xff46095c),
@@ -266,10 +266,10 @@ class _MyOrdersCardState extends State<MyOrdersCard> {
                       letterSpacing: 0.36,
                     )),
                 Column(
-                  children: widget.order.details.map((date) {
-                    int index = widget.order.details.indexOf(date); // use index if you want.
+                  children: (widget.order.details ?? []).map((date) {
+                    int index = widget.order.details!.indexOf(date); // use index if you want.
                     print(index);
-                    return Text(date.fe2AName,
+                    return Text(date.fe2AName ?? "",
                         style: TextStyle(
                           fontFamily: 'DINNextLTW232',
                           color: Color(0xff3a3a3a),
@@ -296,7 +296,7 @@ class _MyOrdersCardState extends State<MyOrdersCard> {
                       fontStyle: FontStyle.normal,
                       letterSpacing: 0.36,
                     )),
-                 Text(widget.order.orderDate,
+                 Text(widget.order.orderDate ?? "",
                     style: TextStyle(
                       fontFamily: 'DINNextLTW232',
                       color: Color(0xff3a3a3a),
@@ -321,7 +321,7 @@ class _MyOrdersCardState extends State<MyOrdersCard> {
                       fontStyle: FontStyle.normal,
                       letterSpacing: 0.36,
                     )),
-                 Text(widget.order.orderTime,
+                 Text(widget.order.orderTime ?? "",
                     style: TextStyle(
                       fontFamily: 'DINNextLTW232',
                       color: Color(0xff3a3a3a),
@@ -346,7 +346,7 @@ class _MyOrdersCardState extends State<MyOrdersCard> {
                       fontStyle: FontStyle.normal,
                       letterSpacing: 0.36,
                     )),
-                 Text(widget.order.storeName,
+                 Text(widget.order.storeName ?? "",
                     style: TextStyle(
                       fontFamily: 'DINNextLTW232',
                       color: Color(0xff3a3a3a),
@@ -374,7 +374,7 @@ class _MyOrdersCardState extends State<MyOrdersCard> {
 
               ],
             ),
-             Text(widget.order.customerAddress,
+             Text(widget.order.customerAddress ?? "",
               style: TextStyle(
                 fontFamily: 'DINNextLTW232',
                 color: Color(0xff3a3a3a),
@@ -398,7 +398,7 @@ class _MyOrdersCardState extends State<MyOrdersCard> {
                       fontStyle: FontStyle.normal,
                       letterSpacing: 0.36,
                     )),
-                 Text( widget.order.allSum + tr("SAR"),
+                 Text( (widget.order.allSum ?? "") + tr("SAR"),
                     style:const TextStyle(
                       fontFamily: 'DINNextLTW232',
                       color: Color(0xff3a3a3a),
@@ -423,7 +423,7 @@ class _MyOrdersCardState extends State<MyOrdersCard> {
                       fontStyle: FontStyle.normal,
                       letterSpacing: 0.36,
                     )),
-                 Text(widget.order.details[0].quantity,
+                 Text((widget.order.details != null && widget.order.details!.isNotEmpty) ? (widget.order.details![0].quantity ?? "") : "",
                     style: TextStyle(
                       fontFamily: 'DINNextLTW232',
                       color: Color(0xff3a3a3a),

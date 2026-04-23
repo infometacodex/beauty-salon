@@ -1,19 +1,20 @@
 import 'package:flutter/material.dart';
 
 class RegisterTextField extends StatefulWidget {
-  final TextInputType type;
-  final String hint;
-  final Function onChange;
-  final String init;
-  final double padding;
-  final TextStyle hintStyle;
-  final TextStyle textStyle;
-  final Icon prefixIcon;
-  final Color fillColor;
-  final Color borderSideColor;
+  final TextInputType? type;
+  final String? hint;
+  final void Function(String)? onChange;
+  final String? init;
+  final double? padding;
+  final TextStyle? hintStyle;
+  final TextStyle? textStyle;
+  final Icon? prefixIcon;
+  final Color? fillColor;
+  final Color? borderSideColor;
 
   const RegisterTextField(
-      {this.type,
+      {Key? key,
+      this.type,
       this.hint,
       this.onChange,
       this.init,
@@ -23,7 +24,7 @@ class RegisterTextField extends StatefulWidget {
       this.prefixIcon,
       this.fillColor,
       this.borderSideColor,
-      });
+      }) : super(key: key);
 
   @override
   _RegisterTextFieldState createState() => _RegisterTextFieldState();
@@ -49,8 +50,8 @@ class _RegisterTextFieldState extends State<RegisterTextField> {
             onFieldSubmitted: (v) {},
             onChanged: widget.onChange,
             validator: (value) {
-              if (value.isEmpty) {
-                return "${widget.hint} مطلوب";
+              if (value == null || value.isEmpty) {
+                return "${widget.hint ?? ''} مطلوب";
               }
               return null;
             },

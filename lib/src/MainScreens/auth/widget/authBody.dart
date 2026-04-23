@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
 class AuthBody extends StatelessWidget {
-  final Widget authChild;
+  final Widget? authChild;
   final bool resize;
 
-  const AuthBody({Key key, this.authChild, this.resize = false})
+  const AuthBody({Key? key, this.authChild, this.resize = false})
       : super(key: key);
 
   @override

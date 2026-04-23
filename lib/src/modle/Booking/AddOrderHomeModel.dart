@@ -18,19 +18,19 @@ class AddOrderHomeModel {
     this.serviceDetails,
   });
 
-  String storeIdFk;
-  String barberName;
-  String orderTime;
-  String orderDate;
-  String customerId;
-  String customerMob;
-  String customerName;
-  String customerAddress;
-  String numPersons;
-  String promoCodeFk;
-  String terms;
-  String total;
-  List<ServiceDetail> serviceDetails;
+  String? storeIdFk;
+  String? barberName;
+  String? orderTime;
+  String? orderDate;
+  String? customerId;
+  String? customerMob;
+  String? customerName;
+  String? customerAddress;
+  String? numPersons;
+  String? promoCodeFk;
+  String? terms;
+  String? total;
+  List<ServiceDetail>? serviceDetails;
 
   factory AddOrderHomeModel.fromJson(Map<String, dynamic> json) => AddOrderHomeModel(
     storeIdFk: json["store_id_fk"] == null ? null : json["store_id_fk"],
@@ -49,19 +49,19 @@ class AddOrderHomeModel {
   );
 
   Map<String, dynamic> toJson() => {
-    "store_id_fk": storeIdFk == null ? null : storeIdFk,
-    "barber_name": barberName == null ? null : barberName,
-    "order_time": orderTime == null ? null : orderTime,
-    "order_date": orderDate == null ? null : orderDate,
-    "customer_id": customerId == null ? null : customerId,
-    "customer_mob": customerMob == null ? null : customerMob,
-    "customer_name": customerName == null ? null : customerName,
-    "customer_address": customerAddress == null ? null : customerAddress,
-    "num_persons": numPersons == null ? null : numPersons,
-    "promo_code_fk": promoCodeFk == null ? null : promoCodeFk,
-    "terms": terms == null ? null : terms,
-    "total": total == null ? null : total,
-    "service_details": serviceDetails == null ? null : List<dynamic>.from(serviceDetails.map((x) => x.toJson())),
+    "store_id_fk": storeIdFk,
+    "barber_name": barberName,
+    "order_time": orderTime,
+    "order_date": orderDate,
+    "customer_id": customerId,
+    "customer_mob": customerMob,
+    "customer_name": customerName,
+    "customer_address": customerAddress,
+    "num_persons": numPersons,
+    "promo_code_fk": promoCodeFk,
+    "terms": terms,
+    "total": total,
+    "service_details": serviceDetails == null ? null : List<dynamic>.from(serviceDetails!.map((x) => x.toJson())),
   };
 }
 

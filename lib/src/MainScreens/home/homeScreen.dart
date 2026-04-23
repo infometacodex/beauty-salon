@@ -142,7 +142,7 @@ class _HomeScreenState extends State<HomeScreen> {
              const SizedBox(height: 10),
              Padding(
                padding: const EdgeInsets.only(left: 15,right: 15),
-               child: snapshot.allBarbersModel.stores.isEmpty ?
+               child: (snapshot.allBarbersModel?.stores ?? []).isEmpty ?
                Container(
                  child: Center(
                  child: Text(tr("No data to display"),
@@ -163,8 +163,8 @@ class _HomeScreenState extends State<HomeScreen> {
                      reverse: true,
                      shrinkWrap: true,
                      scrollDirection: Axis.horizontal,
-                     itemCount: snapshot.allBarbersModel.stores.length,
-                     itemBuilder: (c, index) => HomeTopRatedCard(store: snapshot.allBarbersModel.stores[index],)),
+                     itemCount: (snapshot.allBarbersModel?.stores ?? []).length,
+                     itemBuilder: (c, index) => HomeTopRatedCard(store: (snapshot.allBarbersModel?.stores ?? [])[index],)),
                ),
              ),
              const SizedBox(height: 10),
@@ -204,15 +204,15 @@ class _HomeScreenState extends State<HomeScreen> {
              ),
              Padding(
                padding: const EdgeInsets.only(left: 15,right: 15),
-               child: snapshot.allOffersModel.offers.isEmpty ? Container() :
+               child: (snapshot.allOffersModel?.offers ?? []).isEmpty ? Container() :
                Container(
                  height: 150,
                  child: ListView.builder(
                      reverse: true,
                      shrinkWrap: true,
                      scrollDirection: Axis.horizontal,
-                     itemCount: snapshot.allOffersModel.offers.length,
-                     itemBuilder: (c, index) => HomeOfferCard(offer: snapshot.allOffersModel.offers[index],)),
+                     itemCount: (snapshot.allOffersModel?.offers ?? []).length,
+                     itemBuilder: (c, index) => HomeOfferCard(offer: (snapshot.allOffersModel?.offers ?? [])[index],)),
                ),
              ),
              SizedBox(height: 40),

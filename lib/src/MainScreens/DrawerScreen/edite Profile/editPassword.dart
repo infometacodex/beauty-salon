@@ -68,11 +68,11 @@ class _EditPasswordState extends State<EditPassword> {
                   child: InkWell(
                     onTap: () {
                       setState(() => autoError = true);
-                      final isValid = _form.currentState.validate();
+                      final isValid = _form.currentState?.validate() ?? false;
                       if (!isValid) {
                         return;
                       }
-                      _form.currentState.save();
+                      _form.currentState?.save();
                       if (editPass.password != editPass.passwordConfirmation){
                         CustomAlert().toast(title: tr("Password does not match"));
                       }else {

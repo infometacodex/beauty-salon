@@ -10,8 +10,8 @@ class ChatScreen extends StatefulWidget {
   final String StoreName;
   final String StoreId;
   const ChatScreen({
-    Key key,
-    @required this.StoreName,this.StoreId
+    Key? key,
+    required this.StoreName, required this.StoreId
   }) : super(key: key);
 
   @override
@@ -31,7 +31,7 @@ class _ChatScreenState extends State<ChatScreen> {
     if (mounted) setState(f);
   }
 
-  Socket socket;
+  late Socket socket;
 
   @override
   void initState() {
@@ -154,7 +154,7 @@ class _ChatScreenState extends State<ChatScreen> {
                                   message: message,
                                 )
                                     .toJson());
-                            Provider.of<ChateProvider>(context, listen: false).sendMessage( NetworkUtil.userModel.member.userId,  widget.StoreId, message);
+                            Provider.of<ChateProvider>(context, listen: false).sendMessage( NetworkUtil.userModel?.member?.userId ?? "",  widget.StoreId, message);
                             setState(() {
                               _messages.add(ChatModel(id: socket.id ,to:"3" ,message: message));
                             });
@@ -180,15 +180,15 @@ class _ChatScreenState extends State<ChatScreen> {
 
 class ChatBubble extends StatelessWidget {
   final bool isMe;
-  final String message;
-  final String date;
+  final String? message;
+  final String? date;
 
-  ChatBubble({
-    Key key,
+  const ChatBubble({
+    Key? key,
     this.message,
     this.isMe = true,
     this.date,
-  });
+  }) : super(key: key);
   @override
   Widget build(BuildContext context) {
     Size size = MediaQuery.of(context).size;

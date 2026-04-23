@@ -11,9 +11,9 @@ class ChatModel {
     this.message,
   });
 
-  String id;
-  String to;
-  String message;
+  String? id;
+  String? to;
+  String? message;
 
   factory ChatModel.fromJson(Map<String, dynamic> json) => ChatModel(
     id: json["id"],

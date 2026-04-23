@@ -13,7 +13,12 @@ import 'package:flutter/material.dart';
 class HomeProvider extends ChangeNotifier {
   NetworkUtil _util = new NetworkUtil();
 
-  AllBarbersModel allBarbersModel;
+  AllBarbersModel? allBarbersModel;
+  AllOffersModel? allOffersModel;
+  ContactUsModel? contactUsModel;
+  AllCommentsRatesModel? allCommentsRatesModel;
+  GetServicesModel? getServicesModel;
+
   allBarbersAPI() async {
     Response res = await _util.get("Api/get_all_barbers");
     if (res.statusCode == 200) {
@@ -26,7 +31,7 @@ class HomeProvider extends ChangeNotifier {
       return allBarbersModel;
     }
   }
-  AllOffersModel allOffersModel;
+  
   allOffersAPI() async {
     Response res = await _util.get("Api/get_all_offers");
     if (res.statusCode == 200) {
@@ -39,7 +44,7 @@ class HomeProvider extends ChangeNotifier {
       return allOffersModel;
     }
   }
-  ContactUsModel contactUsModel;
+  
   addRateApi(String storeId,String userId,String rate,String comment) async {
     CustomProgressDialog().showProgressDialog();
     Response res = await _util.post("Api/add_rate",
@@ -49,16 +54,16 @@ class HomeProvider extends ChangeNotifier {
       CustomProgressDialog().hidePr();
       print("add_rate success");
       contactUsModel = ContactUsModel.fromJson(res.data);
-      CustomAlert().toast(title: contactUsModel.message);
-      return ContactUsModel.fromJson(res.data);
+      CustomAlert().toast(title: contactUsModel?.message ?? "");
+      return contactUsModel;
     } else {
       CustomProgressDialog().hidePr();
       print("add_rate error");
       contactUsModel = ContactUsModel.fromJson(res.data);
-      return ContactUsModel.fromJson(res.data);
+      return contactUsModel;
     }
   }
-  AllCommentsRatesModel allCommentsRatesModel;
+  
   AllCommentsRatesAPI(String store_id_fk) async {
     Response res = await _util.post("Api/store_comments_rate",
         body: FormData.fromMap(
@@ -75,7 +80,9 @@ class HomeProvider extends ChangeNotifier {
   }
 
   List<Store> searchBarberList = [];
-  String searchWord;
+  String? searchWord;
+  String? service_id_fk;// selected from category
+  
   searchBarberAPI() async {
     searchBarberList = [];
     // CustomProgressDialog().showProgressDialog();
@@ -86,35 +93,33 @@ class HomeProvider extends ChangeNotifier {
     if (res.statusCode == 200) {
       print("search_barber success");
       allBarbersModel = AllBarbersModel.fromJson(res.data);
-      searchBarberList = allBarbersModel.stores;
+      searchBarberList = allBarbersModel?.stores ?? [];
       notifyListeners();
       // CustomProgressDialog().hidePr();
-      return AllBarbersModel.fromJson(res.data);;
+      return allBarbersModel;
     } else {
       print("search_barber error");
       allBarbersModel = AllBarbersModel.fromJson(res.data);
       // CustomProgressDialog().hidePr();
-      return AllBarbersModel.fromJson(res.data);;
+       return allBarbersModel;
     }
   }
 
-  GetServicesModel getServicesModel;
   List<Service> ServiceList = [];
-  String service_id_fk;// selected from category
   getServicesAPI() async {
     ServiceList = [];
     Response res = await _util.get("Api/get_services");
     if (res.statusCode == 200) {
       print("get_services success");
       getServicesModel = GetServicesModel.fromJson(res.data);
-      ServiceList = getServicesModel.services;
+      ServiceList = getServicesModel?.services ?? [];
       print("get_services success"+ServiceList.length.toString());
 
-      return GetServicesModel.fromJson(res.data);
+      return getServicesModel;
     } else {
       print("get_services error");
       getServicesModel = GetServicesModel.fromJson(res.data);
-      return GetServicesModel.fromJson(res.data);
+      return getServicesModel;
     }
   }
 }

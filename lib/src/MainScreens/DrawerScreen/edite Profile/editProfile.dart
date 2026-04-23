@@ -17,13 +17,13 @@ class EditProfile extends StatefulWidget {
 }
 
 class _EditProfileState extends State<EditProfile>
-    with TickerProviderStateMixin, ImagePickerListener {
+    with TickerProviderStateMixin implements ImagePickerListener {
   ImageProvider imageProvider = AssetImage("assets/avatar.jpg");
 
-  File _image;
+  File? _image;
 
-  AnimationController _controller;
-  ImagePickerHandler imagePicker;
+  late AnimationController _controller;
+  late ImagePickerHandler imagePicker;
 
   @override
   void initState() {
@@ -127,7 +127,7 @@ class _EditProfileState extends State<EditProfile>
                                         borderRadius:
                                             BorderRadius.circular(100),
                                         child: NetworkUtil
-                                                    .userModel.member.mImage ==
+                                                    .userModel?.member?.mImage ==
                                                 null
                                             ? const CustomImageNetwork(
                                                 image:
@@ -135,8 +135,8 @@ class _EditProfileState extends State<EditProfile>
                                             : CustomImageNetwork(
                                                 image:
                                                     AppConfig.MAIN_UserImage_URL +
-                                                        NetworkUtil.userModel
-                                                            .member.mImage),
+                                                        NetworkUtil.userModel!
+                                                            .member!.mImage!),
                                       ),
                                     ),
                                   ),
@@ -161,14 +161,14 @@ class _EditProfileState extends State<EditProfile>
                               )
                             : CircleAvatar(
                                 radius: 60,
-                                backgroundImage: Image.file(_image).image,
+                                backgroundImage: Image.file(_image!).image,
                               ),
                       ),
                     ),
                   ),
                   const SizedBox(height: 20),
                   RegisterTextField(
-                    init: "${NetworkUtil.userModel.member.userName}",
+                    init: "${NetworkUtil.userModel?.member?.userName ?? ""}",
                     prefixIcon: const Icon(
                       Icons.person,
                       color: Color(0xff8a8a8a),
@@ -193,7 +193,7 @@ class _EditProfileState extends State<EditProfile>
                   // ),
                   RegisterTextField(
                     hint: tr("phone number"),
-                    init: "${NetworkUtil.userModel.member.userPhone}",
+                    init: "${NetworkUtil.userModel?.member?.userPhone ?? ""}",
                     onChange: (v) => editProfile.phone = v,
                     textStyle: const TextStyle(
                       fontFamily: 'DINNextLTW232',
@@ -209,11 +209,11 @@ class _EditProfileState extends State<EditProfile>
                     child: InkWell(
                       onTap: () {
                         setState(() => autoError = true);
-                        final isValid = _form.currentState.validate();
+                        final isValid = _form.currentState?.validate() ?? false;
                         if (!isValid) {
                           return;
                         }
-                        _form.currentState.save();
+                        _form.currentState?.save();
                         editProfile.editUserData();
                       },
                       child: Container(

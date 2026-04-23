@@ -10,7 +10,7 @@ import 'package:flutter/material.dart';
 class SearchCard extends StatelessWidget {
   final Store model;
   final String lang;
-  const SearchCard({Key key,this.model,this.lang}) : super(key: key);
+  const SearchCard({Key? key, required this.model, required this.lang}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -47,7 +47,7 @@ class SearchCard extends StatelessWidget {
                     //   fit: BoxFit.fill,
                     // ),
                     CustomImageNetwork(
-                        image:AppConfig.MAIN_Image_URL + model.mainImage),
+                        image:AppConfig.MAIN_Image_URL + (model.mainImage ?? "")),
                   ),
                 ),
               ),
@@ -68,12 +68,12 @@ class SearchCard extends StatelessWidget {
                           child: ClipRRect(
                             borderRadius: BorderRadius.circular(11.0),
                             child:CustomImageNetwork(
-                                image:AppConfig.MAIN_Image_URL + model.mainImage),
+                                image:AppConfig.MAIN_Image_URL + (model.mainImage ?? "")),
                             // Image.asset("assets/images/4.png", fit: BoxFit.fill,),
                           )
                         ),
                         const SizedBox(width: 5,),
-                         Text(lang == "ar" ? model.storeName :  model.storeNameEn,
+                         Text(lang == "ar" ? (model.storeName ?? "") :  (model.storeNameEn ?? ""),
                             style: TextStyle(
                               fontFamily: 'DINNextLTW232',
                               color: Color(0xff46095c),
@@ -93,7 +93,7 @@ class SearchCard extends StatelessWidget {
                             child:Image.asset("assets/images/rate.png",fit: BoxFit.fill,)
                          ),
                           const SizedBox(width: 5),
-                           Text(model.rating.toString(),
+                           Text((model.rating ?? 0).toString(),
                              style: TextStyle(
                                fontFamily: 'DINNextLTW232',
                                color: Color(0xffffad1e),
@@ -129,7 +129,7 @@ class SearchCard extends StatelessWidget {
                           )
                         ),
                         const SizedBox(width: 5,),
-                        Text(lang == "ar" ? model.address : model.addressEn,
+                        Text(lang == "ar" ? (model.address ?? "") : (model.addressEn ?? ""),
                             style: TextStyle(
                               fontFamily: 'DINNextLTW23',
                               color: Color(0xff3a3a3a),

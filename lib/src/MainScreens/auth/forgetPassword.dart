@@ -143,11 +143,11 @@ class _ForgetPasswordState extends State<ForgetPassword> {
                         // onTap: () {push(ChangePassword());},
                         onTap: () {
                           setState(() => autoError = true);
-                          final isValid = _form.currentState.validate();
+                          final isValid = _form.currentState?.validate() ?? false;
                           if (!isValid) {
                             return;
                           }
-                          _form.currentState.save();
+                          _form.currentState?.save();
                           login.forgetPassword();
                         },
                         // CustomAlert().toast(title: "تم ارسال كلمه المرور علي بريدك الالكتروني"),

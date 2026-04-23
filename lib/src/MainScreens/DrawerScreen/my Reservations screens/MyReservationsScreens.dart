@@ -3,7 +3,7 @@ import 'package:beauty_salon/src/MainWidgets/app_empty.dart';
 import 'package:beauty_salon/src/MainWidgets/customScaffold.dart';
 import 'package:beauty_salon/src/MainWidgets/route.dart';
 import 'package:beauty_salon/src/provider/Reservations/ReservationsProvider.dart';
-import 'package:dropdown_button2/custom_dropdown_button2.dart';
+import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -12,7 +12,7 @@ import '../../../app.dart';
 
 
 class MyReservationsScreens extends StatefulWidget {
-  const MyReservationsScreens({Key key}) : super(key: key);
+  const MyReservationsScreens({Key? key}) : super(key: key);
 
   @override
   _MyReservationsScreensState createState() => _MyReservationsScreensState();
@@ -30,7 +30,7 @@ class _MyReservationsScreensState extends State<MyReservationsScreens> {
 
   final List<String> items = [tr('neworder'), tr('inprogress'), tr('cancelled'), tr('completed')];
  var lang = appContext.locale.languageCode;
-  String selectedValue;
+  String? selectedValue;
   @override
   Widget build(BuildContext context) {
     return CustomScaffold(
@@ -96,9 +96,20 @@ class _MyReservationsScreensState extends State<MyReservationsScreens> {
               child: Container(
                 height: 44,
                 width: MediaQuery.of(context).size.width,
-                child: CustomDropdownButton2(
-                  hint: tr("status"),
-                  dropdownItems: items,
+                child: DropdownButton2<String>(
+                  isExpanded: true,
+                  hint: Text(tr("status")),
+                  items: items
+                      .map((String item) => DropdownMenuItem<String>(
+                    value: item,
+                    child: Text(
+                      item,
+                      style: const TextStyle(
+                        fontSize: 14,
+                      ),
+                    ),
+                  ))
+                      .toList(),
                   value: selectedValue,
                   onChanged: (value) {
                     setState(() {
@@ -131,12 +142,12 @@ class _MyReservationsScreensState extends State<MyReservationsScreens> {
             ),
             Expanded(
               child:
-              snapshot.getUserOrdersModel.orders.length == 0 ? AppEmpty():
+              (snapshot.getUserOrdersModel?.orders?.length ?? 0) == 0 ? AppEmpty():
               ListView.builder(
                   addAutomaticKeepAlives: true,
-                  itemCount: snapshot.getUserOrdersModel.orders.length,
+                  itemCount: snapshot.getUserOrdersModel?.orders?.length ?? 0,
                   itemBuilder: (c, index) =>
-                      MyReservationCard(order: snapshot.getUserOrdersModel.orders[index],)),
+                      MyReservationCard(order: snapshot.getUserOrdersModel!.orders![index],)),
             ),
             const SizedBox(height: 20,),
 

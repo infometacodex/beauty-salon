@@ -6,10 +6,10 @@ import '../../common.dart';
 
 // ignore: must_be_immutable
 class AppBottomBar extends StatefulWidget {
-  final Function onTap;
+  final void Function(int)? onTap;
   int inx;
 
-  AppBottomBar({Key key, this.onTap, this.inx}) : super(key: key);
+  AppBottomBar({Key? key, this.onTap, required this.inx}) : super(key: key);
   @override
   _AppBottomBarState createState() => _AppBottomBarState();
 }
@@ -47,12 +47,10 @@ class _AppBottomBarState extends State<AppBottomBar> {
           currentIndex: widget.inx,
           elevation: 100,
           onTap: (index) {
-            // if (index == 4) {
-            //   Scaffold.of(context).openEndDrawer();
-            //   return;
-            // }
             setState(() => widget.inx = index);
-            widget.onTap(index);
+            if (widget.onTap != null) {
+              widget.onTap!(index);
+            }
           },
           items: [
             BottomNavigationBarItem(

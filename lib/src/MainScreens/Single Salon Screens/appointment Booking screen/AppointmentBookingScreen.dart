@@ -13,9 +13,9 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:provider/provider.dart';
 
 class AppointmentBookingScreen extends StatefulWidget {
-  final  List<StoresService> storesServices;
-  final  String storeId;
-  const AppointmentBookingScreen({Key key,this.storesServices,this.storeId}) : super(key: key);
+  final List<StoresService> storesServices;
+  final String storeId;
+  const AppointmentBookingScreen({Key? key, required this.storesServices, required this.storeId}) : super(key: key);
 
   @override
   _AppointmentBookingScreenState createState() => _AppointmentBookingScreenState();
@@ -177,7 +177,7 @@ class _AppointmentBookingScreenState extends State<AppointmentBookingScreen> {
                 ),
                 SimpleTextField(
                   fillColor: Colors.white,
-                  hint:  NetworkUtil.userModel.member == null ?  tr("phone number") :  NetworkUtil.userModel.member.userPhone,
+                  hint:  NetworkUtil.userModel?.member == null ?  tr("phone number") :  NetworkUtil.userModel?.member?.userPhone ?? "",
                   type: TextInputType.number,
                   textStyle:const TextStyle(
                     fontFamily: 'DINNextLTW232',
@@ -280,11 +280,11 @@ class _AppointmentBookingScreenState extends State<AppointmentBookingScreen> {
                   child: InkWell(
                     onTap: () {
                       setState(() => autoError = true);
-                      final isValid = _form.currentState.validate();
+                      final isValid = _form.currentState?.validate() ?? false;
                       if (!isValid) {
                         return;
                       }
-                      _form.currentState.save();
+                      _form.currentState?.save();
                       if(snapshot.selectedTimeVall== null){
                         CustomAlert().toast(title:tr("The time of the visit must be determined"));
                         return;
@@ -335,12 +335,12 @@ class _AppointmentBookingScreenState extends State<AppointmentBookingScreen> {
     );
   }
   Future<void> _selectTime(BuildContext context) async {
-    final TimeOfDay picked_s = await showTimePicker(
+    final TimeOfDay? picked_s = await showTimePicker(
         context: context,
-        initialTime: selectedTime, builder: (BuildContext context, Widget child) {
+        initialTime: selectedTime, builder: (BuildContext context, Widget? child) {
       return MediaQuery(
         data: MediaQuery.of(context).copyWith(alwaysUse24HourFormat: false),
-        child: child,
+        child: child!,
       );});
 
     if (picked_s != null && picked_s != selectedTime )
@@ -351,7 +351,7 @@ class _AppointmentBookingScreenState extends State<AppointmentBookingScreen> {
       });
   }
   _selectDate(BuildContext context) async {
-    final DateTime selected = await showDatePicker(
+    final DateTime? selected = await showDatePicker(
       context: context,
       initialDate: selectedDate,
       firstDate: DateTime(selectedDate.year,selectedDate.month,selectedDate.day),

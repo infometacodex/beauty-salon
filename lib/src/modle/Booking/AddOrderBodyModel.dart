@@ -24,18 +24,18 @@ class AddOrderBodyModel {
     this.serviceDetails,
   });
 
-  String barberName;
-  String storeIdFk;
-  String orderTime;
-  String orderDate;
-  String customerId;
-  String customerMob;
-  String customerName;
-  String customerAddress;
-  String numPersons;
-  String typeVisit;
-  String total;
-  List<ServiceDetail> serviceDetails;
+  String? barberName;
+  String? storeIdFk;
+  String? orderTime;
+  String? orderDate;
+  String? customerId;
+  String? customerMob;
+  String? customerName;
+  String? customerAddress;
+  String? numPersons;
+  String? typeVisit;
+  String? total;
+  List<ServiceDetail>? serviceDetails;
 
   factory AddOrderBodyModel.fromJson(Map<String, dynamic> json) => AddOrderBodyModel(
     barberName: json["barber_name"] == null ? null : json["barber_name"],
@@ -53,18 +53,18 @@ class AddOrderBodyModel {
   );
 
   Map<String, dynamic> toJson() => {
-    "barber_name": barberName == null ? null : barberName,
-    "store_id_fk": storeIdFk == null ? null : storeIdFk,
-    "order_time": orderTime == null ? null : orderTime,
-    "order_date": orderDate == null ? null : orderDate,
-    "customer_id": customerId == null ? null : customerId,
-    "customer_mob": customerMob == null ? null : customerMob,
-    "customer_name": customerName == null ? null : customerName,
-    "customer_address": customerAddress == null ? null : customerAddress,
-    "num_persons": numPersons == null ? null : numPersons,
-    "type_visit": typeVisit == null ? null : typeVisit,
-    "total": total == null ? null : total,
-    "service_details": serviceDetails == null ? null : List<dynamic>.from(serviceDetails.map((x) => x.toJson())),
+    "barber_name": barberName,
+    "store_id_fk": storeIdFk,
+    "order_time": orderTime,
+    "order_date": orderDate,
+    "customer_id": customerId,
+    "customer_mob": customerMob,
+    "customer_name": customerName,
+    "customer_address": customerAddress,
+    "num_persons": numPersons,
+    "type_visit": typeVisit,
+    "total": total,
+    "service_details": serviceDetails == null ? null : List<dynamic>.from(serviceDetails!.map((x) => x.toJson())),
   };
 }
 
@@ -74,8 +74,8 @@ class ServiceDetail {
     this.servicePrice,
   });
 
-  String serviceIdFk;
-  String servicePrice;
+  String? serviceIdFk;
+  String? servicePrice;
 
   factory ServiceDetail.fromJson(Map<String, dynamic> json) => ServiceDetail(
     serviceIdFk: json["service_id_fk"] == null ? null : json["service_id_fk"],
@@ -83,7 +83,7 @@ class ServiceDetail {
   );
 
   Map<String, dynamic> toJson() => {
-    "service_id_fk": serviceIdFk == null ? null : serviceIdFk,
-    "service_price": servicePrice == null ? null : servicePrice,
+    "service_id_fk": serviceIdFk,
+    "service_price": servicePrice,
   };
 }

@@ -16,7 +16,6 @@ import 'package:beauty_salon/src/MainWidgets/custom_alert.dart';
 import 'package:beauty_salon/src/MainWidgets/register_secure_text_field.dart';
 import 'package:beauty_salon/src/MainWidgets/register_text_field.dart';
 import 'package:beauty_salon/src/MainWidgets/route.dart';
-import 'package:beauty_salon/src/MainWidgets/terms_dialog.dart';
 import 'package:flutter/widgets.dart';
 import 'package:provider/provider.dart';
 import '../mainPage.dart';
@@ -28,13 +27,13 @@ class SignUpScreen extends StatefulWidget {
 }
 
 class _SignUpScreenState extends State<SignUpScreen>
-    with TickerProviderStateMixin, ImagePickerListener {
+    with TickerProviderStateMixin implements ImagePickerListener {
   ImageProvider imageProvider = const AssetImage("assets/avatar.jpg");
 
-  File _image;
+  File? _image;
 
-  AnimationController _controller;
-  ImagePickerHandler imagePicker;
+  late AnimationController _controller;
+  late ImagePickerHandler imagePicker;
 
   @override
   void initState() {
@@ -211,7 +210,7 @@ class _SignUpScreenState extends State<SignUpScreen>
                                 )
                                     : CircleAvatar(
                                   radius: 60,
-                                  backgroundImage: Image.file(_image).image,
+                                  backgroundImage: Image.file(_image!).image,
                                 ),
                               ))
                         ],
@@ -227,11 +226,11 @@ class _SignUpScreenState extends State<SignUpScreen>
                           return;
                         }
                         setState(() => autoError = true);
-                        final isValid = _form.currentState.validate();
+                        final isValid = _form.currentState?.validate() ?? false;
                         if (!isValid) {
                           return;
                         }
-                        _form.currentState.save();
+                        _form.currentState?.save();
                         login.singUp();
                       },
                       child:  Padding(

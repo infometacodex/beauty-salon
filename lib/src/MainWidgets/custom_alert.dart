@@ -5,12 +5,12 @@ import 'customBtn.dart';
 
 class CustomAlert {
   showOptionDialog(
-      {String msg,
-      String btnMsg,
-      Function onClick,
-      BuildContext context,
-      String cancel,
-      Function onCancel}) {
+      {required String msg,
+      required String btnMsg,
+      required void Function() onClick,
+      required BuildContext context,
+      required String cancel,
+      required void Function() onCancel}) {
     showDialog(
         context: context,
         builder: (BuildContext context) {
@@ -51,7 +51,7 @@ class CustomAlert {
   }
 
   showCustomDialog(
-      {String msg, String btnMsg, Function onClick, BuildContext context}) {
+      {required String msg, required String btnMsg, required void Function() onClick, required BuildContext context}) {
     showDialog(
         context: context,
         builder: (BuildContext context) {
@@ -81,7 +81,7 @@ class CustomAlert {
         });
   }
 
-  toast({ String title}) {
+  toast({required String title}) {
     Fluttertoast.showToast(
         msg: title,
         toastLength: Toast.LENGTH_SHORT,

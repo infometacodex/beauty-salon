@@ -3,17 +3,17 @@ import 'package:flutter/material.dart';
 
 class CustomBtn extends StatelessWidget {
   final String text;
-  final Function onTap;
-  final Color color;
-  final Color txtColor;
-  final double heigh;
-  final double width;
-  final EdgeInsetsGeometry padding;
+  final void Function()? onTap;
+  final Color? color;
+  final Color? txtColor;
+  final double? heigh;
+  final double? width;
+  final EdgeInsetsGeometry? padding;
 
   const CustomBtn(
-      {Key key,
-      @required this.text,
-      @required this.onTap,
+      {Key? key,
+      required this.text,
+      required this.onTap,
       this.color,
       this.txtColor,
       this.heigh,

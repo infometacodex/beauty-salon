@@ -6,11 +6,11 @@ import 'package:beauty_salon/src/provider/Home/HomeProvider.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:smooth_star_rating/smooth_star_rating.dart';
+import 'package:smooth_star_rating_null_safety/smooth_star_rating_null_safety.dart';
 
 class CommentsScreen extends StatefulWidget {
   final String storeIdFk;
-  const CommentsScreen({Key key,this.storeIdFk}) : super(key: key);
+  const CommentsScreen({Key? key, required this.storeIdFk}) : super(key: key);
   @override
   _CommentsScreenState createState() => _CommentsScreenState();
 }
@@ -82,7 +82,7 @@ class _CommentsScreenState extends State<CommentsScreen> {
                     left: 8, right: 8, top: 8, bottom: 30),
                 child: ListView.builder(
                     addAutomaticKeepAlives: true,
-                    itemCount: snapshot.allCommentsRatesModel.rating.length,
+                    itemCount: snapshot.allCommentsRatesModel?.rating?.length ?? 0,
                     itemBuilder: (c, index) =>
                         Padding(
                             padding: const EdgeInsets.only(
@@ -108,7 +108,7 @@ class _CommentsScreenState extends State<CommentsScreen> {
                                     Column(
                                       crossAxisAlignment: CrossAxisAlignment.start,
                                       children: [
-                                        Text(snapshot.allCommentsRatesModel.rating[index].userName,
+                                        Text(snapshot.allCommentsRatesModel!.rating![index].userName ?? "",
                                           style: TextStyle(
                                             fontFamily: 'DINNextLTW232',
                                             color: Color(0xff46095c),
@@ -120,7 +120,7 @@ class _CommentsScreenState extends State<CommentsScreen> {
                                           ),
                                         ),
                                         SizedBox(height: 7,),
-                                        Text(snapshot.allCommentsRatesModel.rating[index].comment ?? "",
+                                        Text(snapshot.allCommentsRatesModel!.rating![index].comment ?? "",
                                             style: TextStyle(
                                               fontFamily: 'DINNextLTW232',
                                               color: Color(0xff3a3a3a),
@@ -132,7 +132,7 @@ class _CommentsScreenState extends State<CommentsScreen> {
                                             )
                                         ),
                                         SizedBox(height: 7,),
-                                        Text(snapshot.allCommentsRatesModel.rating[index].date,
+                                        Text(snapshot.allCommentsRatesModel!.rating![index].date ?? "",
                                             style: TextStyle(
                                               fontFamily: 'DINNextLTW232',
                                               color: Color(0xff8a8a8a),
@@ -150,8 +150,7 @@ class _CommentsScreenState extends State<CommentsScreen> {
                                         height: 32,
                                         child: Center(
                                           child: SmoothStarRating(
-                                            rating: double.parse(snapshot.allCommentsRatesModel.rating[index].rate),
-                                            isReadOnly: true,
+                                            rating: double.tryParse(snapshot.allCommentsRatesModel!.rating![index].rate?.toString() ?? "0") ?? 0,
                                             size: 17,
                                             color: Colors.amber,
                                             borderColor: const Color(0xff202020),
@@ -161,9 +160,6 @@ class _CommentsScreenState extends State<CommentsScreen> {
                                             starCount: 5,
                                             allowHalfRating: true,
                                             spacing: 2.0,
-                                            onRated: (value) {
-
-                                            },
                                           ),
                                         )),
                                   ],

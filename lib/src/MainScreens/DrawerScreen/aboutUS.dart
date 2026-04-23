@@ -89,10 +89,16 @@ class _AboutUsState extends State<AboutUs> {
                 padding: const EdgeInsets.all(8.0),
                 child:
                 Html(
-                  data: '${about.aboutModle.appInfo.aboutApp}',
-                  defaultTextStyle:
-                      TextStyle(fontWeight: FontWeight.w400, fontSize: 17, fontFamily: 'DINNextLTW232', color: Color(0xff202020),),
-                  customTextAlign: (c) => TextAlign.right,
+                  data: about.aboutModle?.appInfo?.aboutApp ?? "",
+                  style: {
+                    "body": Style(
+                      fontWeight: FontWeight.w400,
+                      fontSize: FontSize(17),
+                      fontFamily: 'DINNextLTW232',
+                      color: Color(0xff202020),
+                      textAlign: TextAlign.right,
+                    ),
+                  },
                 ),
 
 

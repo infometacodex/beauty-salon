@@ -112,11 +112,11 @@ class _LoginScreenState extends State<LoginScreen> {
                           // onTap: () => push(selectkuafirTypeScreen()),
                           onTap: () {
                             setState(() => autoError = true);
-                            final isValid = _form.currentState.validate();
+                            final isValid = _form.currentState?.validate() ?? false;
                             if (!isValid) {
                               return;
                             }
-                            _form.currentState.save();
+                            _form.currentState?.save();
                             login.login();
                           },
                           child:  Padding(

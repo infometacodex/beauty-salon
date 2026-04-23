@@ -10,7 +10,7 @@ import '../../../../common.dart';
 
 class HomeOfferCard extends StatelessWidget {
   final Offer offer;
-  const HomeOfferCard({Key key,this.offer,}) : super(key: key);
+  const HomeOfferCard({Key? key, required this.offer}) : super(key: key);
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -45,7 +45,7 @@ class HomeOfferCard extends StatelessWidget {
                     //   "assets/images/1.png",
                     //   fit: BoxFit.fill,
                     // ),
-                    CustomImageNetwork(image: AppConfig.MAIN_Image_offer_URL+ offer.offerImg),
+                    CustomImageNetwork(image: AppConfig.MAIN_Image_offer_URL+ (offer.offerImg ?? "")),
 
                   ),
                 ),
@@ -58,7 +58,7 @@ class HomeOfferCard extends StatelessWidget {
                   children: [
                      SizedBox(
                        width: 140,
-                       child: Text(offer.storeName,
+                       child: Text(offer.storeName ?? "",
                           style: TextStyle(
                             fontFamily: 'DINNextLTW232',
                             color: Color(0xff46095c),
@@ -70,7 +70,7 @@ class HomeOfferCard extends StatelessWidget {
                     ),
                      ),
                     SizedBox(height: 10,),
-                     Text(offer.offerPrice +"%خصم ",
+                     Text((offer.offerPrice ?? "") +"%خصم ",
                         style: TextStyle(
                           fontFamily: 'DINNextLTW232',
                           color: Color(0xffd6246a),

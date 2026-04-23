@@ -58,14 +58,14 @@ class _DrawerScreenState extends State<DrawerScreen> {
                   borderRadius: BorderRadius.circular(125),
 
                   child:
-                  NetworkUtil.userModel.member.mImage == null ?
+                  (NetworkUtil.userModel?.member?.mImage ?? "").isEmpty ?
                   const CustomImageNetwork(
                       image:
                       "https://upload.wikimedia.org/wikipedia/commons/a/a0/Andrzej_Person_Kancelaria_Senatu.jpg")
-                :  CustomImageNetwork(image: AppConfig.MAIN_UserImage_URL + NetworkUtil.userModel.member.mImage))),
+                :  CustomImageNetwork(image: AppConfig.MAIN_UserImage_URL + (NetworkUtil.userModel?.member?.mImage ?? "")))),
               SizedBox(height: 17),
               Text(
-                "${NetworkUtil.userModel.member.userName}",
+                "${NetworkUtil.userModel?.member?.userName ?? ""}",
                   style: TextStyle(
                     fontFamily: 'DINNextLTW232',
                     color: Color(0xffffffff),
@@ -94,7 +94,7 @@ class _DrawerScreenState extends State<DrawerScreen> {
                       drawerItem(
                           tr("personal page"), Icons.person, () => push(EditProfile()),
                           visable:
-                          NetworkUtil.userModel.token == null),
+                          NetworkUtil.userModel?.token != null),
                       // drawerItem(
                       //     "الصفحة الشخصية", Icons.person, () => push(EditProfile()),
                       //     visable:
@@ -131,7 +131,7 @@ class _DrawerScreenState extends State<DrawerScreen> {
                             pushAndRemoveUntil(LoginScreen());
                           },
                           visable:
-                          NetworkUtil.userModel.token == null),
+                          NetworkUtil.userModel?.token != null),
                     ],
                   ))
             ],
@@ -144,8 +144,8 @@ class _DrawerScreenState extends State<DrawerScreen> {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     prefs.setString("selectLang", lang);
   }
-  Widget drawerItem(String title, IconData icon, Function onTap,
-          {bool visable}) =>
+  Widget drawerItem(String title, IconData? icon, void Function()? onTap,
+          {bool? visable}) =>
       Visibility(
         visible: visable ?? true,
         child: Padding(

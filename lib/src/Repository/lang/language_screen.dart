@@ -39,18 +39,12 @@ class _LanguageScreenState extends State<LanguageScreen> {
           ItemLanguage(
               name: tr(LocaleKeys.english),
               value: supportedLocales[0].languageCode,
-              groupValue: EasyLocalization
-                  .of(context)
-                  .locale
-                  .languageCode,
+              groupValue: context.locale.languageCode,
               onChanged: onLanguageSelected),
           ItemLanguage(
               name: tr(LocaleKeys.arabic),
               value: supportedLocales[1].languageCode,
-              groupValue: EasyLocalization
-                  .of(context)
-                  .locale
-                  .languageCode,
+              groupValue: context.locale.languageCode,
 
               onChanged: onLanguageSelected),
         ],

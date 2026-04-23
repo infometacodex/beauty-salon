@@ -12,9 +12,9 @@ class AllCommentsRatesModel {
     this.message,
   });
 
-  List<Rating> rating;
-  int success;
-  String message;
+  List<Rating>? rating;
+  int? success;
+  String? message;
 
   factory AllCommentsRatesModel.fromJson(Map<String, dynamic> json) => AllCommentsRatesModel(
     rating: json["rating"] == null ? null : List<Rating>.from(json["rating"].map((x) => Rating.fromJson(x))),
@@ -23,9 +23,9 @@ class AllCommentsRatesModel {
   );
 
   Map<String, dynamic> toJson() => {
-    "rating": rating == null ? null : List<dynamic>.from(rating.map((x) => x.toJson())),
-    "success": success == null ? null : success,
-    "message": message == null ? null : message,
+    "rating": rating == null ? null : List<dynamic>.from(rating!.map((x) => x.toJson())),
+    "success": success,
+    "message": message,
   };
 }
 
@@ -42,15 +42,15 @@ class Rating {
     this.userName,
   });
 
-  String id;
-  String userIdFk;
-  String storeIdFk;
-  String rate;
-  String comment;
-  String date;
-  String storeName;
-  String storeNameEn;
-  String userName;
+  String? id;
+  String? userIdFk;
+  String? storeIdFk;
+  String? rate;
+  String? comment;
+  String? date;
+  String? storeName;
+  String? storeNameEn;
+  String? userName;
 
   factory Rating.fromJson(Map<String, dynamic> json) => Rating(
     id: json["id"] == null ? null : json["id"],
@@ -65,14 +65,14 @@ class Rating {
   );
 
   Map<String, dynamic> toJson() => {
-    "id": id == null ? null : id,
-    "user_id_fk": userIdFk == null ? null : userIdFk,
-    "store_id_fk": storeIdFk == null ? null : storeIdFk,
-    "rate": rate == null ? null : rate,
-    "comment": comment == null ? null : comment,
-    "date": date == null ? null : date,
-    "store_name": storeName == null ? null : storeName,
-    "store_name_en": storeNameEn == null ? null : storeNameEn,
-    "user_name": userName == null ? null : userName,
+    "id": id,
+    "user_id_fk": userIdFk,
+    "store_id_fk": storeIdFk,
+    "rate": rate,
+    "comment": comment,
+    "date": date,
+    "store_name": storeName,
+    "store_name_en": storeNameEn,
+    "user_name": userName,
   };
 }

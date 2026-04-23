@@ -11,7 +11,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:provider/provider.dart';
-import 'package:smooth_star_rating/smooth_star_rating.dart';
+import 'package:smooth_star_rating_null_safety/smooth_star_rating_null_safety.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../common.dart';
@@ -22,7 +22,7 @@ import 'comments Screen/commentsScreen.dart';
 
 class SingleSalonOfferScreen extends StatefulWidget {
   final Offer offer;
-  const SingleSalonOfferScreen({Key key,this.offer}) : super(key: key);
+  const SingleSalonOfferScreen({Key? key, required this.offer}) : super(key: key);
 
   @override
   _SingleSalonOfferScreenState createState() => _SingleSalonOfferScreenState();
@@ -30,12 +30,12 @@ class SingleSalonOfferScreen extends StatefulWidget {
 
 class _SingleSalonOfferScreenState extends State<SingleSalonOfferScreen> {
   var rating = 0.0;
-  double ratingValue;
+  double? ratingValue;
   final rateComment = TextEditingController();
   var lang = appContext.locale.languageCode;
   static void openMap(double latitude,double longitude) async{
     String googleUrl = 'https://www.google.com/maps/search/?api=1&query=$latitude,$longitude';
-    if(await  (googleUrl) != null) {
+    if(await canLaunch(googleUrl)) {
       await launch(googleUrl);
     } else {
       throw 'Could not open the map.';
@@ -43,7 +43,7 @@ class _SingleSalonOfferScreenState extends State<SingleSalonOfferScreen> {
   }
   @override
   Widget build(BuildContext context) {
-    rating = widget.offer.rating.toDouble();
+    rating = (widget.offer.rating ?? 0).toDouble();
     return Scaffold(
         appBar: PreferredSize(
             preferredSize: const Size.fromHeight(105.0),
@@ -61,8 +61,8 @@ class _SingleSalonOfferScreenState extends State<SingleSalonOfferScreen> {
                   child: Align(
                       alignment: Alignment.bottomCenter,
                       child:
-                      Text(lang == "ar" ? widget.offer.storeName.length > 25 ? '${widget.offer.storeName.substring(0, 25)}...' : widget.offer.storeName
-                        : widget.offer.storeNameEn.length > 25 ? '${widget.offer.storeNameEn.substring(0, 25)}...' : widget.offer.storeNameEn,
+                      Text(lang == "ar" ? (widget.offer.storeName?.length ?? 0) > 25 ? '${widget.offer.storeName?.substring(0, 25)}...' : (widget.offer.storeName ?? "")
+                        : (widget.offer.storeNameEn?.length ?? 0) > 25 ? '${widget.offer.storeNameEn?.substring(0, 25)}...' : (widget.offer.storeNameEn ?? ""),
                         style: TextStyle(
                           fontFamily: 'DINNextLTW232',
                           color: Color(0xffffffff),
@@ -113,7 +113,7 @@ class _SingleSalonOfferScreenState extends State<SingleSalonOfferScreen> {
                           child:
                           ClipRRect(
                             borderRadius: BorderRadius.circular(8.0),
-                            child: Image.network(AppConfig.MAIN_Image_URL+widget.offer.mainImage, width: 110,height: 160,fit: BoxFit.fill,),
+                            child: Image.network(AppConfig.MAIN_Image_URL+(widget.offer.mainImage ?? ""), width: 110,height: 160,fit: BoxFit.fill,),
 
                           )
                       ),
@@ -138,7 +138,6 @@ class _SingleSalonOfferScreenState extends State<SingleSalonOfferScreen> {
                               child: Center(
                                 child: SmoothStarRating(
                                   rating: rating,
-                                  isReadOnly: false,
                                   size: 30,
                                   color: Colors.amber,
                                   borderColor: const Color(0xff202020),
@@ -148,7 +147,7 @@ class _SingleSalonOfferScreenState extends State<SingleSalonOfferScreen> {
                                   starCount: 5,
                                   allowHalfRating: true,
                                   spacing: 2.0,
-                                  onRated: (value) {
+                                  onRatingChanged: (value) {
                                     print("rating value -> $value");
                                     ratingValue = value;
                                   },
@@ -203,8 +202,8 @@ class _SingleSalonOfferScreenState extends State<SingleSalonOfferScreen> {
                                 onTap: (){
                                   // rate
                                   if (ratingValue != null) {
-                                    if(NetworkUtil.userModel.member.userId != null ){
-                                      Provider.of<HomeProvider>(context, listen: false).addRateApi(widget.offer.storeId, NetworkUtil.userModel.member.userId, ratingValue.toString(),rateComment.text ?? "");
+                                    if(NetworkUtil.userModel?.member?.userId != null ){
+                                      Provider.of<HomeProvider>(context, listen: false).addRateApi(widget.offer.storeId ?? "", NetworkUtil.userModel!.member!.userId!, ratingValue.toString(),rateComment.text);
                                     }
                                   }else{
                                     CustomAlert().toast(title: "You must evaluate first");
@@ -240,7 +239,7 @@ class _SingleSalonOfferScreenState extends State<SingleSalonOfferScreen> {
                               SizedBox(width: 10,),
                               InkWell(
                                 onTap: (){
-                                  push(CommentsScreen(storeIdFk: widget.offer.storeIdFk,));
+                                  push(CommentsScreen(storeIdFk: widget.offer.storeIdFk ?? "",));
                                 },
                                 child: Container(
                                   width: 90,
@@ -278,7 +277,8 @@ class _SingleSalonOfferScreenState extends State<SingleSalonOfferScreen> {
                                   context,
                                   MaterialPageRoute(
                                       builder: (context) => ChatScreen(
-                                        // username: "mohamed".trim(),
+                                        StoreName: widget.offer.storeName ?? "",
+                                        StoreId: widget.offer.storeId ?? "",
                                       )));
                             },
                             child: Container(
@@ -346,7 +346,7 @@ class _SingleSalonOfferScreenState extends State<SingleSalonOfferScreen> {
                       )
                   ),
                   const SizedBox(width: 15,),
-                  Text(widget.offer.offerPrice +"%خصم ",
+                  Text((widget.offer.offerPrice ?? "") +"%خصم ",
                       style: TextStyle(
                         fontFamily: 'DINNextLTW232',
                         color: Color(0xffd6246a),
@@ -466,7 +466,7 @@ class _SingleSalonOfferScreenState extends State<SingleSalonOfferScreen> {
                   ),
                   const SizedBox(width: 15,),
                   Expanded(
-                    child: Text(widget.offer.offerDetails,
+                    child: Text(widget.offer.offerDetails ?? "",
                       overflow: TextOverflow.ellipsis,
                       textAlign: TextAlign.justify,
                         style: TextStyle(
@@ -519,7 +519,7 @@ class _SingleSalonOfferScreenState extends State<SingleSalonOfferScreen> {
                     ),
                     Flexible(
                         child: Text(lang == "ar" ?
-                        widget.offer.address : widget.offer.addressEn,
+                        (widget.offer.address ?? "") : (widget.offer.addressEn ?? ""),
                             style: TextStyle(
                               fontFamily: 'DINNextLTW23',
                               color: Color(0xff3a3a3a),
@@ -531,7 +531,7 @@ class _SingleSalonOfferScreenState extends State<SingleSalonOfferScreen> {
                     const SizedBox(width: 5,),
                     InkWell(
                       onTap: (){
-                        openMap(double.parse(widget.offer.latitude),double.parse(widget.offer.longtitude));
+                        openMap(double.parse(widget.offer.latitude ?? "0"),double.parse(widget.offer.longtitude ?? "0"));
                       },
                       child: Container(
                         width: 170,
@@ -580,13 +580,13 @@ class _SingleSalonOfferScreenState extends State<SingleSalonOfferScreen> {
                       letterSpacing: 0.528,
                     )),
               ),
-              widget.offer.storesDays.length == 0 ? Container() :
+              (widget.offer.storesDays?.length ?? 0) == 0 ? Container() :
               ListView.builder(
                 shrinkWrap: true,
                 primary: false,
                 physics: const NeverScrollableScrollPhysics(),
                   addAutomaticKeepAlives: true,
-                  itemCount: widget.offer.storesDays.length,
+                  itemCount: widget.offer.storesDays!.length,
                   itemBuilder: (c, index) => Padding(
                     padding: const EdgeInsets.only(left: 30, right: 30, top: 20),
                     child: Row(
@@ -602,8 +602,8 @@ class _SingleSalonOfferScreenState extends State<SingleSalonOfferScreen> {
                          SizedBox(
                           width: 5,
                         ),
-                         Text(lang == "ar" ? widget.offer.storesDays[index].dayN.toString() + " - " + widget.offer.storesDays[index].fromT.toString() + tr("to") + widget.offer.storesDays[index].toT.toString()
-                             : widget.offer.storesDays[index].dayNEn.toString() + " - " + widget.offer.storesDays[index].fromT.toString() + tr("to") + widget.offer.storesDays[index].toT.toString(),
+                         Text(lang == "ar" ? widget.offer.storesDays![index].dayN.toString() + " - " + widget.offer.storesDays![index].fromT.toString() + tr("to") + widget.offer.storesDays![index].toT.toString()
+                             : widget.offer.storesDays![index].dayNEn.toString() + " - " + widget.offer.storesDays![index].fromT.toString() + tr("to") + widget.offer.storesDays![index].toT.toString(),
                              style: TextStyle(
                               fontFamily: 'DINNextLTW23',
                               color: Color(0xff3a3a3a),
@@ -619,7 +619,7 @@ class _SingleSalonOfferScreenState extends State<SingleSalonOfferScreen> {
                 color: Color(0xffe9e8e8),
                 height: 1,
               ),
-              widget.offer.storesServices.length == 0 ? Container():
+              (widget.offer.storesServices?.length ?? 0) == 0 ? Container():
               Padding(
                 padding:
                 const EdgeInsets.only(left: 30, right: 30, top: 20, bottom: 20),
@@ -633,7 +633,7 @@ class _SingleSalonOfferScreenState extends State<SingleSalonOfferScreen> {
                       letterSpacing: 0.528,
                     )),
               ),
-              widget.offer.storesServices.length == 0 ? Container():
+              (widget.offer.storesServices?.length ?? 0) == 0 ? Container():
               Padding(
                 padding: const   EdgeInsets.only(left: 20, right: 20),
                 child: GridView(
@@ -644,7 +644,7 @@ class _SingleSalonOfferScreenState extends State<SingleSalonOfferScreen> {
                     crossAxisCount: 3,
                     mainAxisExtent: 150.0,
                   ),
-                  children: List<Widget>.generate(widget.offer.storesServices.length, (int i) {
+                  children: List<Widget>.generate(widget.offer.storesServices?.length ?? 0, (int i) {
                     return Builder(builder: (BuildContext context) {
                       // Text('$i'),
                       return Padding(
@@ -667,10 +667,10 @@ class _SingleSalonOfferScreenState extends State<SingleSalonOfferScreen> {
                               SizedBox(
                                 height: 60,
                                 // child: Image.asset("assets/images/grooming.png"),
-                                child: Image.network(AppConfig.MAIN_ImageServices_URL + widget.offer.storesServices[i].fe2AImage,fit: BoxFit.fill,),
+                                child: Image.network(AppConfig.MAIN_ImageServices_URL + (widget.offer.storesServices![i].fe2AImage ?? ""),fit: BoxFit.fill,),
                               ),
                               const SizedBox(height: 7,),
-                               Text(lang == "ar" ? widget.offer.storesServices[i].fe2AName:widget.offer.storesServices[i].fe2ANameEn,
+                               Text(lang == "ar" ? (widget.offer.storesServices![i].fe2AName ?? ""):(widget.offer.storesServices![i].fe2ANameEn ?? ""),
                                   style: TextStyle(
                                     fontFamily: 'DINNextLTW232',
                                     color: Color(0xff3a3a3a),
@@ -681,7 +681,7 @@ class _SingleSalonOfferScreenState extends State<SingleSalonOfferScreen> {
                                   )
                               ),
                               const SizedBox(height: 7,),
-                               Text(widget.offer.storesServices[i].servicePrice + " " + tr("SAR"),
+                               Text((widget.offer.storesServices![i].servicePrice ?? "") + " " + tr("SAR"),
                                   style: TextStyle(
                                     fontFamily: 'DINNextLTW23',
                                     color: Color(0xffd6246a),
@@ -704,7 +704,7 @@ class _SingleSalonOfferScreenState extends State<SingleSalonOfferScreen> {
                 color: Color(0xffe9e8e8),
                 height: 1,
               ),
-              widget.offer.storesImages.length == 0 ? Container():
+              (widget.offer.storesImages?.length ?? 0) == 0 ? Container():
               Padding(
                 padding:
                 const EdgeInsets.only(left: 30, right: 30, top: 20, bottom: 20),
@@ -718,7 +718,7 @@ class _SingleSalonOfferScreenState extends State<SingleSalonOfferScreen> {
                       letterSpacing: 0.528,
                     )),
               ),
-              widget.offer.storesImages.length == 0 ? Container():
+              (widget.offer.storesImages?.length ?? 0) == 0 ? Container():
               Padding(
                 padding: const EdgeInsets.only(left: 20, right: 20),
                 child: GridView(
@@ -729,7 +729,7 @@ class _SingleSalonOfferScreenState extends State<SingleSalonOfferScreen> {
                     crossAxisCount: 3,
                     mainAxisExtent: 150.0,
                   ),
-                  children: List<Widget>.generate(widget.offer.storesImages.length, (int i) {
+                  children: List<Widget>.generate(widget.offer.storesImages?.length ?? 0, (int i) {
                     return Builder(builder: (BuildContext context) {
                       // Text('$i'),
                       return Padding(
@@ -748,7 +748,7 @@ class _SingleSalonOfferScreenState extends State<SingleSalonOfferScreen> {
                             ),
                             child: ClipRRect(
                               borderRadius: BorderRadius.circular(10),
-                              child: Image.network(AppConfig.MAIN_Image_URL+widget.offer.storesImages[i].imageName,fit: BoxFit.fill,),
+                              child: Image.network(AppConfig.MAIN_Image_URL+(widget.offer.storesImages![i].imageName ?? ""),fit: BoxFit.fill,),
                             )
                         ),
                       );
@@ -760,7 +760,7 @@ class _SingleSalonOfferScreenState extends State<SingleSalonOfferScreen> {
                 padding: const EdgeInsets.only(top: 35,bottom: 30,left: 20,right: 20),
                 child: InkWell(
                   onTap: (){
-                    push(CreateNewOrderScreen(fromMain: false,storeId: widget.offer.storeId,storesServices: widget.offer.storesServices,));
+                    push(CreateNewOrderScreen(fromMain: false,storeId: widget.offer.storeId ?? "",storesServices: widget.offer.storesServices ?? [],));
                   },
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -794,7 +794,7 @@ class _SingleSalonOfferScreenState extends State<SingleSalonOfferScreen> {
                     ),
                     InkWell(
                       onTap: (){
-                        push(AppointmentBookingScreen(storesServices: widget.offer.storesServices,storeId: widget.offer.storeId,));
+                        push(AppointmentBookingScreen(storesServices: widget.offer.storesServices ?? [],storeId: widget.offer.storeId ?? "",));
                       },
                       child: Container(
                         width: 165,

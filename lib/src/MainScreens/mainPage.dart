@@ -11,7 +11,7 @@ import 'barber request Screen/BarberRequestScreen.dart';
 import 'notifaction/notifactionScreen.dart';
 
 class MainPage extends StatefulWidget {
-  final int index;
+  final int? index;
   MainPage({this.index});
   @override
   _MainPageState createState() => _MainPageState();
@@ -19,7 +19,15 @@ class MainPage extends StatefulWidget {
 
 class _MainPageState extends State<MainPage>
     with SingleTickerProviderStateMixin {
-  var _bottomNavIndex = 0;
+  int _bottomNavIndex = 0;
+
+  @override
+  void initState() {
+    if (widget.index != null) {
+      _bottomNavIndex = widget.index!;
+    }
+    super.initState();
+  }
 
   List<Widget> widgets = [
     HomeScreen(),
@@ -32,7 +40,7 @@ class _MainPageState extends State<MainPage>
 
   void selectedpage() {
     if (widget.index != null) {
-      setState(() => _bottomNavIndex = widget.index);
+      setState(() => _bottomNavIndex = widget.index ?? 0);
     }
   }
 

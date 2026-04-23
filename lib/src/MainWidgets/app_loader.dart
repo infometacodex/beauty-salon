@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
 
 class AppLoader extends StatefulWidget {
-  final String title;
+  final String? title;
 
-  const AppLoader({Key key, this.title}) : super(key: key);
+  const AppLoader({Key? key, this.title}) : super(key: key);
   @override
   _AppLoaderState createState() => _AppLoaderState();
 }

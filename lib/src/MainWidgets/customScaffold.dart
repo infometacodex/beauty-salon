@@ -8,17 +8,17 @@ import 'app_empty.dart';
 import 'app_loader.dart';
 
 class CustomScaffold extends StatefulWidget {
-  final PreferredSizeWidget appBar;
-  final Function onRefresh;
-  final body;
-  final service;
+  final PreferredSizeWidget? appBar;
+  final void Function()? onRefresh;
+  final Widget? body;
+  final Future? service;
 
-  final floatingActionButton;
-  final backgroundColor;
-  final resizeToAvoidBottomInset;
+  final Widget? floatingActionButton;
+  final Color? backgroundColor;
+  final bool? resizeToAvoidBottomInset;
 
   const CustomScaffold(
-      {Key key, this.appBar, this.body, this.service, this.onRefresh, this.floatingActionButton, this.backgroundColor, this.resizeToAvoidBottomInset})
+      {Key? key, this.appBar, this.body, this.service, this.onRefresh, this.floatingActionButton, this.backgroundColor, this.resizeToAvoidBottomInset})
       : super(key: key);
   @override
   _CustomScaffoldState createState() => _CustomScaffoldState();
@@ -32,7 +32,9 @@ class _CustomScaffoldState extends State<CustomScaffold> {
 
     return RefreshIndicator(
       onRefresh: () async {
-        widget.onRefresh();
+        if (widget.onRefresh != null) {
+          widget.onRefresh!();
+        }
         await Future.value({});
       },
       child: Scaffold(
@@ -67,10 +69,10 @@ class _CustomScaffoldState extends State<CustomScaffold> {
                       ),
                       IconButton(
                         icon: Icon(Icons.replay_outlined),
-                        onPressed: () => widget.onRefresh(),)
+                        onPressed: widget.onRefresh,)
                     ],
                   )
-                      : widget.body;
+                      : widget.body ?? Container();
                 }
               }
             },

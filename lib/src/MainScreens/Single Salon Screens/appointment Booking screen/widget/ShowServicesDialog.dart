@@ -11,7 +11,7 @@ import '../../../../app.dart';
 
 class ShowServicesDialog extends StatefulWidget {
   final  List<StoresService> storesServices;
-  const ShowServicesDialog({Key key,this.storesServices}) : super(key: key);
+  const ShowServicesDialog({Key? key,required this.storesServices}) : super(key: key);
   @override
   _ShowServicesDialogState createState() => new _ShowServicesDialogState();
 }
@@ -123,8 +123,8 @@ class _ShowServicesDialogState extends State<ShowServicesDialog> {
                               checkColor: Colors.white,
                               dense: true,
                               title:  Text( lang == "ar" ?
-                              widget.storesServices[index].fe2AName + "   " +  widget.storesServices[index].servicePrice + tr("SAR"):
-                              widget.storesServices[index].fe2ANameEn + "   " +  widget.storesServices[index].servicePrice + tr("SAR"),
+                              widget.storesServices[index].fe2AName! + "   " +  (widget.storesServices[index].servicePrice ?? "") + tr("SAR"):
+                              widget.storesServices[index].fe2ANameEn! + "   " +  (widget.storesServices[index].servicePrice ?? "") + tr("SAR"),
                                   style: TextStyle(
                                     fontFamily: 'DINNextLTW232',
                                     color: Color(0xff3a3a3a),

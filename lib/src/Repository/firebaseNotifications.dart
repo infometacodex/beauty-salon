@@ -15,22 +15,23 @@ class LocalNotificationService {
     InitializationSettings(
         android: AndroidInitializationSettings("@mipmap/ic_launcher"));
 
-    _notificationsPlugin.initialize(initializationSettings,onSelectNotification: (String route) async{
-      if(route != null){
-        Navigator.of(context).pushNamed(route);
+    _notificationsPlugin.initialize(initializationSettings,
+        onDidReceiveNotificationResponse: (NotificationResponse response) async {
+      if (response.payload != null) {
+        Navigator.of(context).pushNamed(response.payload!);
       }
     });
   }
   static void  getFirebaseToken() async {
     final _firebaseMessaging = FirebaseMessaging.instance;
     // With this token you can test it easily on your phone
-    final token =
-    _firebaseMessaging.getToken().then((value) => print('TokenFirebase: $value'));
-    if (NetworkUtil.userModel.member.userId != null){
+    final token = await _firebaseMessaging.getToken();
+    print('TokenFirebase: $token');
+    if (NetworkUtil.userModel?.member?.userId != null){
       NetworkUtil _utils = new NetworkUtil();
       UpdateTokenModel updateTokenModel;
         Response response = await _utils.post("Auth/update_token",
-            body: FormData.fromMap({"user_id": NetworkUtil.userModel.member.userId, "token": token}));
+            body: FormData.fromMap({"user_id": NetworkUtil.userModel?.member?.userId, "token": token}));
         if (response.statusCode == 200) {
           updateTokenModel = UpdateTokenModel.fromJson(response.data);
           if (updateTokenModel.success == 1) {
@@ -59,8 +60,8 @@ class LocalNotificationService {
 
       await _notificationsPlugin.show(
         id,
-        message.notification.title,
-        message.notification.body,
+        message.notification?.title,
+        message.notification?.body,
         notificationDetails,
         payload: message.data["route"],
       );

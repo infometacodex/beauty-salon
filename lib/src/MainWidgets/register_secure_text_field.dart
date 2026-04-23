@@ -3,22 +3,23 @@ import 'package:flutter/material.dart';
 import '../../common.dart';
 
 class RegisterSecureTextField extends StatefulWidget {
-  final String label;
-  final Function onChange;
-  final TextStyle hintStyle;
-  final TextStyle textStyle;
-  final Color fillColor;
-  final Color borderSideColor;
+  final String? label;
+  final void Function(String)? onChange;
+  final TextStyle? hintStyle;
+  final TextStyle? textStyle;
+  final Color? fillColor;
+  final Color? borderSideColor;
 
 
   const RegisterSecureTextField({
+    Key? key,
     this.label,
     this.onChange,
     this.hintStyle,
     this.textStyle,
     this.fillColor,
     this.borderSideColor,
-  });
+  }) : super(key: key);
 
   @override
   _RegisterSecureTextFieldState createState() =>
@@ -43,8 +44,8 @@ class _RegisterSecureTextFieldState extends State<RegisterSecureTextField> {
           onChanged: widget.onChange,
           obscureText: see,
           validator: (value) {
-            if (value.isEmpty) {
-              return "${widget.label} مطلوب";
+            if (value == null || value.isEmpty) {
+              return "${widget.label ?? ''} مطلوب";
             }
             return null;
           },

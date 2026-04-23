@@ -13,8 +13,8 @@ class SplashPage extends StatefulWidget {
 
 class _SplashPageState extends State<SplashPage>
     with SingleTickerProviderStateMixin {
-  Animation _animation;
-  AnimationController _animationController;
+  late Animation _animation;
+  late AnimationController _animationController;
 
   @override
   void initState() {
@@ -59,7 +59,7 @@ class _SplashPageState extends State<SplashPage>
           'assets/images/logo.png',
           fit: BoxFit.contain,
         ),
-        nextScreen: NetworkUtil.userModel.member.userId == null ? LoginScreen() : selectkuafirTypeScreen(),
+        nextScreen: NetworkUtil.userModel?.member?.userId == null ? LoginScreen() : selectkuafirTypeScreen(),
         )
 
     );

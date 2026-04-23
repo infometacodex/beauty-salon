@@ -2,17 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 
 class CustomMoveList extends StatelessWidget {
-  final List<Widget> data;
+  final List<Widget>? data;
 
-  const CustomMoveList({Key key, this.data}) : super(key: key);
+  const CustomMoveList({Key? key, this.data}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return AnimationLimiter(
-      child: ListView.builder(
+      child: data == null ? Container() : ListView.builder(
         physics: ScrollPhysics(),
         shrinkWrap: true,
-        itemCount: data.length,
+        itemCount: data!.length,
         itemBuilder: (_, index) {
           return AnimationConfiguration.staggeredList(
             position: index,
@@ -20,7 +20,7 @@ class CustomMoveList extends StatelessWidget {
             child: SlideAnimation(
               duration: Duration(milliseconds: 200),
               verticalOffset: 300.0,
-              child: FadeInAnimation(child: data[index]),
+              child: FadeInAnimation(child: data![index]),
             ),
           );
         },

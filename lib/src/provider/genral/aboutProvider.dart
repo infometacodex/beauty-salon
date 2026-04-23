@@ -9,14 +9,14 @@ import 'package:flutter/cupertino.dart';
 class AboutProvider extends ChangeNotifier {
   NetworkUtil _util = new NetworkUtil();
   int itemSelect = 1;
-  AboutModle aboutModle;
+  AboutModle? aboutModle;
 
   aboutApp() async {
     Response res = await _util.get("Api/getAppinfo");
     if (res.statusCode == 200) {
       print("getAppinfo success");
       aboutModle = AboutModle.fromJson(res.data);
-      print("jhgfd"+ aboutModle.appInfo.aboutApp);
+      print("jhgfd"+ (aboutModle?.appInfo?.aboutApp ?? ""));
       return AboutModle.fromJson(res.data);
     } else {
       print("getAppinfo error");

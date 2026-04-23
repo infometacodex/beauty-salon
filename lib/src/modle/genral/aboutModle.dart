@@ -4,14 +4,14 @@ class AboutModle {
     this.appInfo,
   });
 
-  AppInfo appInfo;
+  AppInfo? appInfo;
 
   factory AboutModle.fromJson(Map<String, dynamic> json) => AboutModle(
     appInfo: json["app_info"] == null ? null : AppInfo.fromJson(json["app_info"]),
   );
 
   Map<String, dynamic> toJson() => {
-    "app_info": appInfo == null ? null : appInfo.toJson(),
+    "app_info": appInfo?.toJson(),
   };
 }
 
@@ -34,21 +34,21 @@ class AppInfo {
     this.googleMap,
   });
 
-  String nameweb;
-  String abbreviationName;
-  String slogan;
+  String? nameweb;
+  String? abbreviationName;
+  String? slogan;
   dynamic aboutApp;
-  String website;
-  String email;
+  String? website;
+  String? email;
   dynamic address;
-  String telepon;
-  String mobile;
-  String fax;
-  String logo;
-  String facebook;
-  String twitter;
-  String instagram;
-  String googleMap;
+  String? telepon;
+  String? mobile;
+  String? fax;
+  String? logo;
+  String? facebook;
+  String? twitter;
+  String? instagram;
+  String? googleMap;
 
   factory AppInfo.fromJson(Map<String, dynamic> json) => AppInfo(
     nameweb: json["nameweb"] == null ? null : json["nameweb"],
@@ -69,20 +69,20 @@ class AppInfo {
   );
 
   Map<String, dynamic> toJson() => {
-    "nameweb": nameweb == null ? null : nameweb,
-    "abbreviation_name": abbreviationName == null ? null : abbreviationName,
-    "slogan": slogan == null ? null : slogan,
-    "about_app": aboutApp == null ? null : aboutApp,
-    "website": website == null ? null : website,
-    "email": email == null ? null : email,
-    "address": address == null ? null : address,
-    "telepon": telepon == null ? null : telepon,
-    "mobile": mobile == null ? null : mobile,
-    "fax": fax == null ? null : fax,
-    "logo": logo == null ? null : logo,
-    "facebook": facebook == null ? null : facebook,
-    "twitter": twitter == null ? null : twitter,
-    "instagram": instagram == null ? null : instagram,
-    "google_map": googleMap == null ? null : googleMap,
+    "nameweb": nameweb,
+    "abbreviation_name": abbreviationName,
+    "slogan": slogan,
+    "about_app": aboutApp,
+    "website": website,
+    "email": email,
+    "address": address,
+    "telepon": telepon,
+    "mobile": mobile,
+    "fax": fax,
+    "logo": logo,
+    "facebook": facebook,
+    "twitter": twitter,
+    "instagram": instagram,
+    "google_map": googleMap,
   };
 }

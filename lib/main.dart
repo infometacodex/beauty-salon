@@ -29,8 +29,8 @@ Future<void> main() async {
   // }
   await EasyLocalization.ensureInitialized();
   SharedPreferences _prefs = await SharedPreferences.getInstance();
-  String data = _prefs.getString("userData");
-  String selectLang = _prefs.getString('selectLang');
+  String? data = _prefs.getString("userData");
+  String? selectLang = _prefs.getString('selectLang');
   print(data);
   print(selectLang);
   if (selectLang != null) {
@@ -40,7 +40,7 @@ Future<void> main() async {
   }
   if (data != null) {
     NetworkUtil.userModel = UserModel.fromJson(json.decode(data));
-    print(" user data ${NetworkUtil.userModel.member} done");
+    print(" user data ${NetworkUtil.userModel?.member} done");
   } else {
     NetworkUtil.userModel = UserModel(token: null,success: null,message: null,member: Member(userId: null,userCity: null,userEmail: null,userName: null,userPhone: null,status: null));
   }

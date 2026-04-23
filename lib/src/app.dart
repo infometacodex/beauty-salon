@@ -5,7 +5,7 @@ import 'package:beauty_salon/src/provider/Reservations/ReservationsProvider.dart
 import 'package:beauty_salon/src/provider/chat/chateProvider.dart';
 import 'package:beauty_salon/src/provider/genral/aboutProvider.dart';
 import 'package:beauty_salon/src/splach_page.dart';
-import 'package:country_code_picker/country_localizations.dart';
+import 'package:country_code_picker/country_code_picker.dart';
 import 'package:easy_localization/src/public_ext.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -14,7 +14,7 @@ import '../main.dart';
 import 'Helpers/connectivity_service.dart';
 import 'Repository/networkUtlis.dart';
 import 'provider/auth/authProvider.dart';
-BuildContext appContext ;
+late BuildContext appContext;
 class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
@@ -33,11 +33,12 @@ class MyApp extends StatelessWidget {
           StreamProvider<ConnectivityStatus>(
               create: (_) =>
               ConnectivityService().connectionStatusController.stream,
-              initialData: null),
+              initialData: ConnectivityStatus.Offline),
         ],
         child: MaterialApp(
           localizationsDelegates: [
-            CountryLocalizations.delegate, ...context.localizationDelegates,
+            ...context.localizationDelegates,
+            CountryLocalizations.delegate,
           ],
           supportedLocales: context.supportedLocales,
           locale: context.locale,

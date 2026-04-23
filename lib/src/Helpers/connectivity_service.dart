@@ -1,19 +1,19 @@
 import 'dart:async';
 
-import 'package:connectivity/connectivity.dart';
+import 'package:connectivity_plus/connectivity_plus.dart';
 // import 'package:data_connection_checker/data_connection_checker.dart';
 
 class ConnectivityService {
   // Create our public controller
   StreamController<ConnectivityStatus> connectionStatusController =
-      StreamController<ConnectivityStatus>();
+      StreamController<ConnectivityStatus>.broadcast();
 
   ConnectivityService() {
-    // Subscribe to the connectivity Chanaged Steam
-    Connectivity().onConnectivityChanged.listen((ConnectivityResult result) {
-      // Use Connectivity() here to gather Offers info if you need t
-      //  DataConnectionChecker().onStatusChange.listen((event) { });
-      connectionStatusController.add(_getStatusFromResult(result));
+    // Subscribe to the connectivity Changed Stream
+    Connectivity().onConnectivityChanged.listen((List<ConnectivityResult> results) {
+      if (results.isNotEmpty) {
+        connectionStatusController.add(_getStatusFromResult(results.first));
+      }
     });
   }
 
